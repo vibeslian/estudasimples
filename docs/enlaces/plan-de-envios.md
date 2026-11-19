@@ -124,4 +124,6 @@ Olá! Só passando para saber se tiveram a chance de ver a sugestão abaixo. Se 
 |---|---|---|---|---|---|---|---|
 | | 9 | UFPR | e-mail | | | | |
 | | 10 | UFC | e-mail | | | | |
-| | 11 | UFU | formulario | | | | |
+| | 11 | UFU | formulario (bibliotecas.ufu.br/fale-conosco, categoria «Sugestões e críticas») | | | | |
+
+Comprobado el 18/11/2026: las páginas de UFPR, UFC y UFU siguen recomendando el MORE (y ZoteroBib en la UFU, UKEssays/APA en UFPR y UFC), con los mismos contactos.
