@@ -28,8 +28,8 @@
 |---|---|---|---|---|---|---|
 | 1 | 9 | UFPR · Normalização | sibi@ufpr.br | A (listo en `mensajes-bibliotecas-1.md`) | gerador de referências | Alta |
 | 1 | 10 | UFC · Normalização de trabalhos | direcao@sibi.ufc.br | A (listo) | gerador de referências | Media-alta |
-| 2 | 14 | UFJF · Serviços | bibliotecas.central@ufjf.br | A | gerador de referências | Media-alta |
-| 2 | 13 | USP FFLCH · Gerador de referência | bibfflch@usp.br | A | gerador de referências | Media |
+| 2 | 14 | UFJF · Serviços | biblioteca.central@ufjf.br (el que más aparece en la página) | A | gerador de referências | Media-alta |
+| 2 | 13 | USP FFLCH · Gerador de referência | satfflch@usp.br (Serviço de Apoio Técnico; bibfflch@ es de la Dirección) | A | gerador de referências | Media |
 | 3 | 15 | UFRJ Letras · Trabalho acadêmico | biblioteca@letras.ufrj.br | A | gerador de referências | Media |
 | 3 | 2 | UFRGS · Biblioteca Central | bcentral@bc.ufrgs.br | B | los 4 generadores | Media |
 | 4 | 4 | UFRGS · Enfermagem (normalização) | bibenf@ufrgs.br | B | los 4 generadores | Media |
