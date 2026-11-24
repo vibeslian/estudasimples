@@ -1,5 +1,7 @@
 # Plan de envíos para conseguir enlaces (desde el 19/11/2026)
 
+**Página con los 16 mensajes finales, fechas, paso a paso, botones de copiar y casillas de «Enviado»:** https://claude.ai/artifact/2vAZFGpmKDofPrP6KnHgoW (24/11/2026; páginas de las bibliotecas comprobadas el 23 y el 24/11; las de enero se dejan para después del receso de fin de año).
+
 **Objetivo:** que bibliotecas y sitios educativos enlacen a las herramientas GRATUITAS del sitio. Un enlace de una universidad es lo que más sube a EstudaSimples en Google.
 
 **Desde dónde:** contato@estudasimples.com.br (Gmail → «De: Lian · Estuda Simples»).
