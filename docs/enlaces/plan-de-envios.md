@@ -124,8 +124,14 @@ Olá! Só passando para saber se tiveram a chance de ver a sugestão abaixo. Se 
 ## Seguimiento
 | Fecha | # | Lugar | Canal | Enviado | Recordatorio | Respuesta | ¿Pusieron el enlace? |
 |---|---|---|---|---|---|---|---|
-| | 9 | UFPR | e-mail | | | | |
-| | 10 | UFC | e-mail | | | | |
-| | 11 | UFU | formulario (bibliotecas.ufu.br/fale-conosco, categoria «Sugestões e críticas») | | | | |
+| 24/11 | 9 | UFPR | e-mail (sibi@ufpr.br) | Sí | No hace falta | 24/11: Vanessa Outuki (secretaría del SiBi) agradece y lo pasa a la Seção de Apoio ao Usuário (saubc@ufpr.br) para evaluarlo | Pendiente |
+| 24/11 | 10 | UFC | e-mail (direcao@sibi.ufc.br, desde el Gmail personal) | Sí | No hace falta | 25/11: la directora del SiBi lo reenvió a Eliene Moura (eliene@ufc.br) para analizarlo con la comisión de normalización | Pendiente |
+| 24/11 | 11 | UFU | e-mail (secretaria@dirbi.ufu.br) | Sí | 4/12 | | |
+| 24/11 | 14 | UFJF | e-mail (bibliotecacentral@ufjf.br; la página dice biblioteca.central@: si rebota, reenviar ahí) | Sí | 4/12 | | |
+| 24/11 | 13 | USP FFLCH | e-mail (satfflch@usp.br) | Sí | 4/12 | | |
+| 24/11 | 15 | UFRJ Letras | e-mail (biblioteca@letras.ufrj.br) | Sí | 4/12 | | |
+| 24/11 | 2 | UFRGS Central | e-mail (bcentral@bc.ufrgs.br) | Sí | 4/12 | | |
+
+**UFPR y UFC** respondieron y lo pasaron al equipo que decide: no se les manda el recordatorio R. Si el 9/12 no hay novedades, se revisa en vivo si pusieron el enlace (las páginas de normalización de cada una); solo si no está, una línea amable preguntando si pudieron evaluarlo. Revisado el 29/11: ningún rebote en los 7 envíos.
 
 Comprobado el 18/11/2026: las páginas de UFPR, UFC y UFU siguen recomendando el MORE (y ZoteroBib en la UFU, UKEssays/APA en UFPR y UFC), con los mismos contactos.
