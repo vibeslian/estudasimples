@@ -44,8 +44,8 @@ export function preparaGuias(config, guias, parceiroDaGuia = () => "", afiliados
     const artigo = {
       "@context": "https://schema.org", "@type": "Article", headline: g.h1, description: g.descricao, inLanguage: "pt-BR",
       datePublished: g.publicado || g.atualizado, dateModified: g.atualizado,
-      author: { "@type": "Person", name: "Lian Martínez", url: `${siteUrl}/sobre/` },
-      publisher: { "@type": "Organization", name: config.siteName, url: `${siteUrl}/` },
+      author: { "@type": "Person", "@id": `${siteUrl}/sobre/#lian`, name: "Lian Martínez", url: `${siteUrl}/sobre/` },
+      publisher: { "@type": "Organization", "@id": `${siteUrl}/#organizacao`, name: config.siteName, url: `${siteUrl}/` },
       mainEntityOfPage: { "@type": "WebPage", "@id": url(slug) },
       image: [`${siteUrl}/assets/og.png`],
     };
