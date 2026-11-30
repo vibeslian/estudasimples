@@ -7,7 +7,7 @@ Hoy el correo del sitio solo RECIBE: Cloudflare Email Routing (registros MX `rou
 	- Registros en Cloudflare: TXT `@` brevo-code, CNAME `brevo1._domainkey` y `brevo2._domainkey` (DNS only) y TXT `_dmarc` = `v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com`.
 	- El SPF no se tocó: FériasClaras funciona igual, con DKIM alineado.
 - HECHO: remitente «Lian · Estuda Simples <contato@estudasimples.com.br>» **Verificado** (DKIM del dominio + DMARC).
-- HECHO (18/11, con el «sí» de Lian): regla de Cloudflare Email Routing «contato@estudasimples.com.br → lianmarcosmartinez@gmail.com», activa.
+- HECHO (18/11, con el «sí» de Lian): regla de Cloudflare Email Routing «contato@estudasimples.com.br → el Gmail de Lian», activa.
 	- Antes había 0 reglas: contato@ rebotaba con «endereço não encontrado», y por eso el código de Gmail no llegaba.
 	- El catch-all sigue desactivado.
 - FALTA (Lian): el paso 6, Gmail «Enviar e-mail como» con la chave SMTP («Gmail estudasimples»). Pedir de nuevo el código de confirmación.
