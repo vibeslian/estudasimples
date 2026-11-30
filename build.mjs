@@ -14,6 +14,7 @@ import { preparaKit } from "./build-kit.mjs";
 import { preparaAfiliados } from "./build-afiliados.mjs";
 import { preparaAdsense } from "./build-adsense.mjs";
 import { preparaAvaliacoes } from "./build-avaliacoes.mjs";
+import { preparaConviteGuias } from "./build-convite-guias.mjs";
 
 const SRC = "src";
 const OUT = process.env.BUILD_OUT || "dist"; // BUILD_OUT e SITE_CONFIG só servem para as provas montarem uma versão de teste
@@ -46,6 +47,7 @@ const kit = preparaKit(config);
 const avaliacoes = preparaAvaliacoes(kit.ativo); // opiniões reais e autorizadas (conteudo/avaliacoes.json) // Kit TCC, produto pago na Hotmart (a página /kit-tcc/ nem existe enquanto kit.ativo for false)
 const afiliados = preparaAfiliados(config, guiasLista, { numTermos: kit.ativo ? 13 : 12 }); // "Recomendado para o seu trabalho" (apagado enquanto afiliados.ativo for false)
 const gb = preparaGuias(config, guiasLista, anuncie.parceiroDaGuia, afiliados.daGuia);
+const conviteGuia = preparaConviteGuias(SRC);
 const mensagens = { ...gb.mensagens(sv.modeloMensagem), ...mensagensWhatsapp(sv) }; // guia-<slug>, as de site.config.json e as de página-componente (capa-proximo...)
 const adsense = preparaAdsense(config); // Google AdSense (apagado enquanto anuncios.adsenseAtivo for false; o ads.txt e a etiqueta de verificação existem sempre)
 const conexoes = preparaConexoes(config, adsense);
@@ -173,6 +175,7 @@ function render(text, origem = "servico", rel = "") {
     const marcas = (text.match(/\{\{GUIA_AFILIADOS\}\}/g) || []).length;
     if (marcas > 1) throw new Error(`src/guias/${guia}: o marcador {{GUIA_AFILIADOS}} aparece ${marcas} vezes (deve ser 1)`);
     if (marcas === 0 && gb.afiliados(guia)) throw new Error(`src/guias/${guia}: a guia tem produtos de afiliado em site.config.json, mas falta o marcador {{GUIA_AFILIADOS}} no HTML (sem ele o bloco não aparece)`);
+    text = conviteGuia(text, guia); // caixa do serviço no meio das guias de TCC (build-convite-guias.mjs)
   }
   text = text
     .replace(/\{\{FAQ_HTML:([\w-]+)\}\}/g, (_, n) => faq(n).html)
@@ -273,6 +276,8 @@ writeFileSync(
   join(OUT, "_headers"),
   `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n\n` +
     CSP_PEDIDOS +
+    // a amostra do Kit (PDF e Word) baixa normalmente pela página /kit-tcc/, mas não aparece sozinha no Google (junta de 30/11/2026)
+    `/assets/downloads/*\n  X-Robots-Tag: noindex\n\n` +
     `/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/assets/js/vendor/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/assets/css/*\n  Cache-Control: public, max-age=31536000, immutable\n`
 );
 
