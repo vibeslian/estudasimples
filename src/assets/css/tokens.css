@@ -73,6 +73,7 @@
   --acento-hover: #f07b61;
   --acento-claro: #fce6de;   /* fundo suave de destaque */
   --acento-texto: #c4472b;   /* quando o coral precisa ser texto (4,6:1) */
+  --acento-escuro: #a8391f;  /* coral como texto sobre o fundo --acento-claro (5,3:1) */
 
   /* ---- Erro comum x forma certa ---- */
   --erro-bg: #fbebe6;

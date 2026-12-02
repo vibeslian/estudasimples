@@ -6,6 +6,8 @@ import fs from "node:fs";
 const BASE = process.env.BASE_URL || "http://localhost:3000";
 const SERVICO = "/formatacao-abnt-tcc/";
 const cfg = JSON.parse(fs.readFileSync("../site.config.json", "utf8")).servico;
+const lancOn = !!cfg.lancamento && cfg.lancamento.ativo === true && cfg.lancamento.usadas < cfg.lancamento.vagas; // precio de lanzamiento encendido (lo prueba a fondo probar-lancamento.mjs)
+const vigente = lancOn ? cfg.lancamento.precos : cfg.precos; // lo que vale hoy para la Formatação ABNT
 const brl = (n) => "R$\u00a0" + n.toLocaleString("pt-BR");
 const urlDe = (id) => `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(cfg.mensagens[id])}`;
 const esperadoUrl = urlDe("servico");
@@ -99,7 +101,7 @@ marca(!/\b\d+\s*a\s*\d+\s*horas/.test(fuenteTexto) && !fuenteTexto.includes("wa.
     return { tipos: todos.map((x) => x["@type"]), service: todos.find((x) => x["@type"] === "Service"), faq: faq?.mainEntity.map((m) => ({ q: m.name, a: m.acceptedAnswer.text })), vis };
   });
   marca(["Service", "FAQPage", "BreadcrumbList"].every((x) => ld.tipos.includes(x)), `JSON-LD válido: ${ld.tipos.join(", ")}`);
-  marca(ld.service.offers.map((o) => o.price).join() === `${cfg.precos.ate30},${cfg.precos.de31a60},${cfg.precosBanca.ate30},${cfg.precosBanca.de31a60}` && ld.service.offers.every((o) => o.priceCurrency === "BRL"), `Service: ofertas ${ld.service.offers.map((o) => o.name + " = " + o.price + " " + o.priceCurrency).join(" | ")} (iguales a la configuración)`);
+  marca(ld.service.offers.map((o) => o.price).join() === `${vigente.ate30},${vigente.de31a60},${cfg.precosBanca.ate30},${cfg.precosBanca.de31a60}` && ld.service.offers.every((o) => o.priceCurrency === "BRL"), `Service: ofertas ${ld.service.offers.map((o) => o.name + " = " + o.price + " " + o.priceCurrency).join(" | ")} (iguales a la configuración)`);
   marca(!ld.service.aggregateRating && !ld.service.review, "sin reseñas ni calificaciones inventadas");
   marca(ld.faq.length === ld.vis.length && ld.faq.length >= 10 && ld.faq.every((f, i) => norm(f.q) === norm(ld.vis[i].q) && norm(f.a) === norm(ld.vis[i].a)), `FAQPage: ${ld.faq.length} preguntas, idénticas al texto visible`);
   marca(ld.faq.some((f) => norm(f.a).includes(norm(brl(cfg.precos.ate30)))) && ld.faq.some((f) => f.a.includes(cfg.prazo)), "el FAQ también toma precios y plazo de la configuración");
@@ -213,7 +215,7 @@ console.log("\n== 6) Política de Privacidade y Termos ==");
   marca(/WhatsApp/.test(r.txt) && /inteligência artificial/.test(r.txt) && /apago do meu computador os arquivos/i.test(r.txt) && /só para prestar o serviço/i.test(r.txt) && /Pix/.test(r.txt) && /art\. 7º, V/.test(r.txt), "explica: WhatsApp, IA, uso solo para el servicio, borrado, Pix y base legal");
   marca(/WhatsApp \(Meta\)/.test(r.txt) && /Anthropic/.test(r.txt), "sección 5 (con quién se comparte) menciona WhatsApp, proveedores de IA y el banco");
   // la fecha es 14 de outubro (como siempre) o, desde que los links de afiliado están encendidos, la de afiliados.legalAtualizadoEm (21 de outubro de 2026, el curso de Hotmart)
-  marca(/17 de novembro de 2026|16 de novembro de 2026|12 de novembro de 2026|10 de novembro de 2026|14 de outubro de 2026|20 de outubro de 2026|21 de outubro de 2026|27 de outubro de 2026|28 de outubro de 2026|2 de novembro de 2026|7 de novembro de 2026/.test(r.fecha), `fecha actualizada: ${r.fecha}`);
+  marca(/2 de dezembro de 2026|17 de novembro de 2026|16 de novembro de 2026|12 de novembro de 2026|10 de novembro de 2026|14 de outubro de 2026|20 de outubro de 2026|21 de outubro de 2026|27 de outubro de 2026|28 de outubro de 2026|2 de novembro de 2026|7 de novembro de 2026/.test(r.fecha), `fecha actualizada: ${r.fecha}`);
   marca(/15 dias depois da entrega/.test(r.txt) && !/Quando o serviço termina, apago/.test(r.txt), "Política: los archivos se borran 15 días después de la entrega (resumen, 2.4 y 6)");
   marca(/De qual página você veio/.test(r.txt) && /mensagem já escrita/.test(r.txt), "Política: explica que el mensaje de WhatsApp dice de qué página viene el visitante");
   const ancla = new URL("/politica-de-privacidade/#servico-formatacao", BASE).href;

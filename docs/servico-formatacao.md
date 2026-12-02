@@ -18,6 +18,24 @@ Todo en `site.config.json`, bloque `servico`, y luego `npm run build`:
 
 `build.mjs` convierte la configuración en marcadores `{{WHATSAPP_URL}}`, `{{WHATSAPP_EXIBICAO}}`, `{{PRAZO}}`, `{{PRECO_ATE30}}`, `{{PRECO_31A60}}` y las versiones numéricas `{{PRECO_ATE30_NUM}}` / `{{PRECO_31A60_NUM}}` (para el JSON-LD). Ningún precio, plazo ni número está escrito a mano en el código fuente (lo comprueba `pruebas/probar-servico.mjs`). El "R$ 80" lleva espacio sin quebra para no partirse en dos líneas.
 
+## Precio de lanzamiento (desde el 2/12/2026)
+Decisión de Lian: los **5 primeros pedidos pagados** del paquete Formatação ABNT pagan **R$ 60** (hasta 30 páginas) y **R$ 100** (31 a 60), para conseguir las primeras opiniones reales. Todo sale de `site.config.json > servico.lancamento` y de `build-lancamento.mjs`:
+
+| Clave | Qué es |
+|---|---|
+| `ativo` | `true` = encendido. Con `false` no queda nada del lanzamiento en el sitio |
+| `vagas` | Cuántos pedidos tienen el precio (5) |
+| `usadas` | Cuántos ya pagaron con ese precio. **Se sube a mano** |
+| `precos.ate30`, `precos.de31a60` | Los precios de lanzamiento (el build exige que sean menores que los normales) |
+
+- **Cada vez que un cliente paga con el precio de lanzamiento** (por el sitio o por WhatsApp): sumar 1 en `usadas`, `npm run build`, publicar e IndexNow `--todas` (cambia el texto «Restam X de 5 vagas» y los precios en muchas páginas). El aviso tiene que decir siempre la verdad.
+- Cuando `usadas` llega a `vagas`, el build siguiente quita solo el aviso, los precios tachados y la cláusula de los Termos, y vuelve el precio normal en todo el sitio (también en el panel de pedidos, que sugiere el valor a cobrar).
+- No vale para el «Pronto para a banca» ni para más de 60 páginas; el urgente sigue en + R$ 50.
+- El descuento **no depende** de que el cliente dé su opinión ni de que sea buena. La opinión se pide al final, es opcional y solo se publica con su autorización.
+- Si el aviso estaba en la página cuando el cliente envió el pedido, se le respeta el precio de lanzamiento (lo dicen los Termos de Uso, 5.2).
+- En el HTML: lo que va entre `<!--LANC:ON-->` y `<!--/LANC:ON-->` solo existe con el lanzamiento encendido; entre `<!--LANC:OFF-->` y `<!--/LANC:OFF-->`, solo apagado. `{{PRECO_VIGENTE_ATE30}}` / `{{PRECO_VIGENTE_31A60}}` dan el precio que vale hoy (se usan en los textos «a partir de…»). El porcentaje se redondea hacia abajo (28,57 % → 28 %).
+- Prueba: `node pruebas/probar-lancamento.mjs` (sin Chrome). Capturas: `pruebas/capturas-lancamento.mjs`.
+
 ## De dónde viene cada cliente
 Las herramientas y la portada enlazan a la página del servicio con `#origem=capa` (o `folha`, `sumario`, `inicio`). `assets/js/servico.js` lee ese valor del hash (y también `?origem=`, que usan Pinterest y el botón de compartir) y cambia el enlace de todos los botones de WhatsApp (los que llevan `data-whatsapp`) por el mensaje de esa página; el build deja los enlaces en `<script type="application/json" id="whatsapp-origens">`. Reglas:
 - Sin `#origem`, con un valor desconocido o sin JavaScript, vale el mensaje de la página del servicio (`servico`).

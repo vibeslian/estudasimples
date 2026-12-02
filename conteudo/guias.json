@@ -245,7 +245,7 @@
     "ferramenta": {
       "nome": "Formatação ABNT de TCC",
       "selo": "Serviço do Estuda Simples",
-      "texto": "Prefere receber o trabalho já formatado, em Word e PDF? Eu cuido da forma e você só escreve. Você vê uma prévia antes de pagar. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_ATE30}}.",
+      "texto": "Prefere receber o trabalho já formatado, em Word e PDF? Eu cuido da forma e você só escreve. Você vê uma prévia antes de pagar. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_DESDE}}.",
       "botao": "Conhecer o serviço",
       "url": "/formatacao-abnt-tcc/"
     },
@@ -378,7 +378,7 @@
     "ferramenta": {
       "nome": "Formatação ABNT de TCC",
       "selo": "Serviço do Estuda Simples",
-      "texto": "Prefere que eu formate o resumo e o resto do trabalho nas normas da ABNT? Você vê uma prévia antes de pagar. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_ATE30}}.",
+      "texto": "Prefere que eu formate o resumo e o resto do trabalho nas normas da ABNT? Você vê uma prévia antes de pagar. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_DESDE}}.",
       "botao": "Conhecer o serviço",
       "url": "/formatacao-abnt-tcc/"
     },
@@ -651,7 +651,7 @@
     "ferramenta": {
       "nome": "Formatação ABNT de TCC",
       "selo": "Serviço do Estuda Simples",
-      "texto": "Prefere que eu deixe todas as páginas iniciais do trabalho no formato da ABNT? Você vê uma prévia antes de pagar. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_ATE30}}.",
+      "texto": "Prefere que eu deixe todas as páginas iniciais do trabalho no formato da ABNT? Você vê uma prévia antes de pagar. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_DESDE}}.",
       "botao": "Conhecer o serviço",
       "url": "/formatacao-abnt-tcc/"
     },
@@ -691,7 +691,7 @@
     "ferramenta": {
       "nome": "Formatação ABNT de TCC",
       "selo": "Serviço do Estuda Simples",
-      "texto": "Quer ajuda para deixar o texto no formato da ABNT, com citações e referências? Eu cuido da forma. Você vê uma prévia antes de pagar. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_ATE30}}.",
+      "texto": "Quer ajuda para deixar o texto no formato da ABNT, com citações e referências? Eu cuido da forma. Você vê uma prévia antes de pagar. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_DESDE}}.",
       "botao": "Conhecer o serviço",
       "url": "/formatacao-abnt-tcc/"
     },
@@ -735,7 +735,7 @@
     "ferramenta": {
       "nome": "Formatação ABNT de TCC",
       "selo": "Serviço do Estuda Simples",
-      "texto": "Prefere que eu formate o trabalho inteiro nas normas da ABNT enquanto você cuida do texto? Você vê uma prévia antes de pagar. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_ATE30}}.",
+      "texto": "Prefere que eu formate o trabalho inteiro nas normas da ABNT enquanto você cuida do texto? Você vê uma prévia antes de pagar. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_DESDE}}.",
       "botao": "Conhecer o serviço",
       "url": "/formatacao-abnt-tcc/"
     },
@@ -783,7 +783,7 @@
     "ferramenta": {
       "nome": "Formatação ABNT de TCC",
       "selo": "Serviço do Estuda Simples",
-      "texto": "Terminou o texto? Eu posso deixar o trabalho inteiro no formato da ABNT, em Word e PDF. Você vê uma prévia antes de pagar. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_ATE30}}.",
+      "texto": "Terminou o texto? Eu posso deixar o trabalho inteiro no formato da ABNT, em Word e PDF. Você vê uma prévia antes de pagar. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_DESDE}}.",
       "botao": "Conhecer o serviço",
       "url": "/formatacao-abnt-tcc/"
     },
@@ -1001,7 +1001,7 @@
     "ferramenta": {
       "nome": "Formatação ABNT de TCC",
       "selo": "Serviço do Estuda Simples",
-      "texto": "Prefere que eu deixe as citações e as referências do trabalho no formato da ABNT? Você vê uma prévia antes de pagar. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_ATE30}}.",
+      "texto": "Prefere que eu deixe as citações e as referências do trabalho no formato da ABNT? Você vê uma prévia antes de pagar. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_DESDE}}.",
       "botao": "Conhecer o serviço",
       "url": "/formatacao-abnt-tcc/"
     },
@@ -1090,7 +1090,7 @@
     "ferramenta": {
       "nome": "Formatação ABNT de TCC",
       "selo": "Serviço do Estuda Simples",
-      "texto": "Vai usar as fichas no seu trabalho? Eu posso conferir as citações e as referências e deixar tudo no formato da ABNT. Você vê uma prévia antes de pagar. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_ATE30}}.",
+      "texto": "Vai usar as fichas no seu trabalho? Eu posso conferir as citações e as referências e deixar tudo no formato da ABNT. Você vê uma prévia antes de pagar. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_DESDE}}.",
       "botao": "Conhecer o serviço",
       "url": "/formatacao-abnt-tcc/"
     },
@@ -1228,7 +1228,7 @@
     "ferramenta": {
       "nome": "Formatação ABNT de TCC",
       "selo": "Serviço do Estuda Simples",
-      "texto": "Vai enviar um artigo e quer o texto no formato da ABNT, com citações e referências? Você vê uma prévia antes de pagar. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_ATE30}}.",
+      "texto": "Vai enviar um artigo e quer o texto no formato da ABNT, com citações e referências? Você vê uma prévia antes de pagar. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_DESDE}}.",
       "botao": "Conhecer o serviço",
       "url": "/formatacao-abnt-tcc/"
     },
@@ -1450,7 +1450,7 @@
     "ferramenta": {
       "nome": "Formatação ABNT de TCC",
       "selo": "Serviço do Estuda Simples",
-      "texto": "Fontes conferidas e trabalho pronto? Eu posso conferir se as citações e as referências estão no formato da ABNT e formatar o trabalho inteiro. Não faço análise de plágio nem de IA: cuido só da forma. Você vê uma prévia antes de pagar. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_ATE30}}.",
+      "texto": "Fontes conferidas e trabalho pronto? Eu posso conferir se as citações e as referências estão no formato da ABNT e formatar o trabalho inteiro. Não faço análise de plágio nem de IA: cuido só da forma. Você vê uma prévia antes de pagar. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_DESDE}}.",
       "botao": "Conhecer o serviço",
       "url": "/formatacao-abnt-tcc/"
     },

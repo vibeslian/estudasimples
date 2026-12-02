@@ -5,7 +5,10 @@
   var ROTULO = { recebido: "Recebido", em_andamento: "Em andamento", pronto: "Pronto, aguarda pagamento", pago: "Pago", reembolsado: "Reembolsado" };
   var TAM = { ate30: "até 30 páginas", de31a60: "31 a 60 páginas", mais60: "mais de 60 páginas" };
   // Valor sugerido pela tabela do site (o Lian pode mudar antes de mandar o link)
-  var TABELA = { formatacao: { ate30: 80, de31a60: 140 }, banca: { ate30: 129, de31a60: 189 } }, URGENTE = 50;
+  // valores sugeridos: vêm de site.config.json no build (a Formatação ABNT já com o preço de lançamento, enquanto ele valer)
+  var TABELA = { formatacao: { ate30: {{PRECO_VIGENTE_ATE30_NUM}}, de31a60: {{PRECO_VIGENTE_31A60_NUM}} }, banca: { ate30: {{PRECO_BANCA_ATE30_NUM}}, de31a60: {{PRECO_BANCA_31A60_NUM}} } }, URGENTE = {{PRECO_URGENTE_NUM}};
+  // mensagens para pedir a opinião do cliente depois do pagamento (site.config.json > servico.opiniao)
+  var OPINIAO = {{OPINIAO_MENSAGENS}};
   function sugerido(p) { var t = (TABELA[p.pacote] || TABELA.formatacao)[p.tamanho]; return t ? (t + (p.urgente ? URGENTE : 0)).toFixed(2) : ""; }
   var atual = null;
 
@@ -101,6 +104,17 @@
           el("a", { class: "btn btn-acento", id: "pnZap", href: "https://wa.me/" + p.whatsapp + "?text=" + encodeURIComponent("Oi" + (p.nome ? ", " + p.nome.split(" ")[0] : "") + "! Aqui é o Lian, do Estuda Simples. O seu trabalho está pronto. Veja a prévia e pague (Pix ou cartão) neste link: " + d.link), target: "_blank", rel: "noopener", texto: "Abrir WhatsApp com a mensagem" }),
           el("button", { type: "button", class: "btn", texto: "Copiar o link do cliente", onclick: function () { navigator.clipboard.writeText(d.link).then(function () { msg.textContent = "Link copiado."; }); } })]));
         if (p.baixou_docx_em || p.baixou_pdf_em) corpo.push(el("p", { class: "pd-nota", texto: "Descargas do cliente: " + (p.baixou_docx_em ? "Word em " + quando(p.baixou_docx_em) : "Word ainda não") + "; " + (p.baixou_pdf_em ? "PDF em " + quando(p.baixou_pdf_em) : "PDF ainda não") + "." }));
+        if (p.status === "pago" && p.whatsapp) {
+          // pedir a opinião: só depois do pagamento; é opcional para o cliente e não muda o preço (o Lian confere o texto e toca em enviar)
+          var primeiro = String(p.nome || "").trim().split(/\s+/)[0].replace(/[,.;:!]+$/, ""); // primeiro nome, sem pontuação no fim
+          var oi = "Oi" + (primeiro ? ", " + primeiro : "") + "!";
+          var zapOpiniao = function (qual) { return "https://wa.me/" + String(p.whatsapp).replace(/\D/g, "") + "?text=" + encodeURIComponent(OPINIAO[qual].replace("{oi}", function () { return oi; })); };
+          corpo.push(el("div", { class: "pn-boas" }, [
+            el("p", { texto: "Pedido pago. Quando o cliente já tiver baixado o trabalho, peça a opinião dele (abre o WhatsApp com o texto pronto; confira e toque em enviar). É opcional para o cliente e não muda o preço." }),
+            el("div", { class: "pn-botoes" }, [
+              el("a", { class: "btn btn-acento", id: "pnOpiniao", href: zapOpiniao("pedido"), target: "_blank", rel: "noopener", texto: "Pedir a opinião no WhatsApp" }),
+              el("a", { class: "btn", id: "pnOpiniaoLembrete", href: zapOpiniao("lembrete"), target: "_blank", rel: "noopener", texto: "Lembrete (só uma vez, 3 dias depois)" })])]));
+        }
         corpo.push(el("p", { class: "pd-nota", texto: "Valor: " + reais(p.valor_centavos) + (p.pago_em ? " · pago em " + quando(p.pago_em) : "") + ". Apago os arquivos em " + quando(p.apagar_em) + "." }));
       }
       corpo.push(msg, el("div", { class: "pn-botoes pn-perigo" }, [

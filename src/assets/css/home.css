@@ -126,3 +126,7 @@
 .enem-destaque strong { display: block; margin-bottom: 8px; font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.1rem; color: var(--erro-texto); }
 .enem-destaque ul { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; padding: 0; list-style: none; }
 .enem-destaque a { display: inline-block; padding: 6px 0; font-weight: 700; color: var(--erro-texto); }
+
+/* Preço de lançamento na faixa do serviço (só com servico.lancamento ligado) */
+.servico-precos s { opacity: .75; font-weight: 600; }
+.servico-precos .servico-precos-lanc { background: var(--acento); border-color: var(--acento); color: var(--texto); }

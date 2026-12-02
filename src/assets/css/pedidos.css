@@ -92,3 +92,9 @@
 .pd-arquivo--opcional .pd-arquivo-caixa { border-color: var(--salvia-200); }
 .pd-duvida { margin: 4px 0 0; }
 .pd-precos-aviso { font-weight: 400; font-size: .92rem; color: var(--texto-suave); }
+
+/* Preço de lançamento no formulário do pedido (só com servico.lancamento ligado) */
+.pd-lanc { margin: 4px 0 0; padding: 12px 16px; border-radius: 14px; border: 1.5px solid var(--acento); background: var(--acento-claro); font-size: .97rem; line-height: 1.5; }
+.pd-lanc[hidden] { display: none; }
+.pd-lanc s { color: var(--texto-suave); }
+.pd-lanc b { font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.1rem; color: var(--acento-escuro); white-space: nowrap; }

@@ -40,9 +40,12 @@
         <label class="pd-urgente"><input type="checkbox" name="urgente" value="sim"><span>Urgente: TCC formatado em 24 horas (+ {{PRECO_URGENTE}}). Eu confirmo o prazo antes de você pagar.</span></label>
         <fieldset class="pd-tamanhos">
           <legend>Tamanho do trabalho <span class="pd-precos-aviso" aria-live="polite" id="pdPrecosAviso"></span></legend>
-          <label class="pd-op"><input type="radio" name="tamanho" value="ate30" checked><span>Até 30 páginas</span><b data-formatacao="{{PRECO_ATE30}}" data-banca="{{PRECO_BANCA_ATE30}}">{{PRECO_ATE30}}</b></label>
-          <label class="pd-op"><input type="radio" name="tamanho" value="de31a60"><span>De 31 a 60 páginas</span><b data-formatacao="{{PRECO_31A60}}" data-banca="{{PRECO_BANCA_31A60}}">{{PRECO_31A60}}</b></label>
+          <label class="pd-op"><input type="radio" name="tamanho" value="ate30" checked><span>Até 30 páginas</span><b data-formatacao="{{PRECO_VIGENTE_ATE30}}" data-banca="{{PRECO_BANCA_ATE30}}">{{PRECO_VIGENTE_ATE30}}</b></label>
+          <label class="pd-op"><input type="radio" name="tamanho" value="de31a60"><span>De 31 a 60 páginas</span><b data-formatacao="{{PRECO_VIGENTE_31A60}}" data-banca="{{PRECO_BANCA_31A60}}">{{PRECO_VIGENTE_31A60}}</b></label>
           <label class="pd-op"><input type="radio" name="tamanho" value="mais60"><span>Mais de 60 páginas</span><em>A consultar</em></label>
+<!--LANC:ON-->
+          <p class="pd-lanc" id="pdLanc"><strong>Preço de lançamento</strong> para os {{LANC_VAGAS}} primeiros pedidos pagos da Formatação ABNT: até 30 páginas, de <s>{{PRECO_ATE30}}</s> por <b>{{LANC_ATE30}}</b>; de 31 a 60 páginas, de <s>{{PRECO_31A60}}</s> por <b>{{LANC_31A60}}</b>. Dar opinião no fim é opcional e não muda o preço.</p>
+<!--/LANC:ON-->
         </fieldset>
         <div class="pd-linha">
           <div><label for="pdNome">Seu nome (opcional)</label><input id="pdNome" name="nome" type="text" autocomplete="name" maxlength="80"></div>

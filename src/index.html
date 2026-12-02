@@ -261,8 +261,15 @@
           <h2>Sem tempo? Eu formato o seu TCC</h2>
           <p>Você manda o arquivo e eu ajusto margens, fonte, espaçamento, numeração e sumário nas normas da ABNT, sem mudar uma palavra do seu texto.</p>
           <ul class="servico-precos">
+<!--LANC:ON-->
+            <li>até 30 páginas · de <s>{{PRECO_ATE30}}</s> por {{LANC_ATE30}}</li>
+            <li>31 a 60 páginas · de <s>{{PRECO_31A60}}</s> por {{LANC_31A60}}</li>
+            <li class="servico-precos-lanc">preço de lançamento · {{LANC_VAGAS}} primeiros pedidos pagos</li>
+<!--/LANC:ON-->
+<!--LANC:OFF-->
             <li>até 30 páginas · {{PRECO_ATE30}}</li>
             <li>31 a 60 páginas · {{PRECO_31A60}}</li>
+<!--/LANC:OFF-->
             <li>prazo de {{PRAZO}}</li>
           </ul>
           <a class="btn btn-acento btn-grande" href="/formatacao-abnt-tcc/#origem={{ORIGEM}}">Conhecer o serviço</a>

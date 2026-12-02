@@ -2,7 +2,7 @@
   {
     "p": "Quanto custa a formatação de um TCC?",
     "r": [
-      "Até 30 páginas, {{PRECO_ATE30}}; de 31 a 60 páginas, {{PRECO_31A60}}; acima de 60 páginas, o valor é combinado caso a caso. Você sabe o valor final no orçamento, antes de pagar: o valor da tabela vale para o tamanho combinado, e se o trabalho precisar de mais do que o combinado (mais páginas ou um manual muito diferente), eu aviso antes de você pagar."
+      "Até 30 páginas, {{PRECO_ATE30}}; de 31 a 60 páginas, {{PRECO_31A60}}; acima de 60 páginas, o valor é combinado caso a caso.{{LANC_FAQ}} Você sabe o valor final no orçamento, antes de pagar: o valor da tabela vale para o tamanho combinado, e se o trabalho precisar de mais do que o combinado (mais páginas ou um manual muito diferente), eu aviso antes de você pagar."
     ]
   },
   {

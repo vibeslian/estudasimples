@@ -7,7 +7,7 @@
     "_ajuda": "Serviço de formatação (página /formatacao-abnt-tcc/). Para mudar o WhatsApp, as mensagens, o prazo ou os preços, edite só aqui e rode o build: o site inteiro se atualiza. Cada mensagem diz de qual página o cliente veio (id = servico, inicio, capa, folha, sumario).",
     "whatsapp": "5563992167482",
     "whatsappExibicao": "(63) 99216-7482",
-    "legalAtualizadoEm": "2026-11-17",
+    "legalAtualizadoEm": "2026-12-02",
     "mensagens": {
       "servico": "Olá! Vim pelo site Estuda Simples (página de formatação) e quero formatar meu trabalho nas normas ABNT.",
       "inicio": "Olá! Vim pelo site Estuda Simples (página inicial) e quero formatar meu trabalho nas normas ABNT.",
@@ -27,6 +27,21 @@
       "de31a60": 189
     },
     "precoUrgente": 50,
+    "lancamento": {
+      "_ajuda": "Preço de lançamento do pacote Formatação ABNT (decisão do Lian, 2/12/2026): os primeiros pedidos PAGOS pagam menos, para conseguir as primeiras opiniões reais. 'vagas' = quantos pedidos têm o preço; 'usadas' = quantos já pagaram com ele. A CADA pedido pago com o preço de lançamento (pelo site ou pelo WhatsApp), some 1 em 'usadas', rode o build e publique: o aviso 'Restam X de N vagas' tem de ser sempre verdade. Quando 'usadas' chega a 'vagas', o aviso e o preço de lançamento somem sozinhos de todo o site e volta o preço normal. Para desligar antes, ponha 'ativo': false. Não vale para o Pronto para a banca nem para mais de 60 páginas. O desconto NÃO depende de o cliente dar opinião (nem de a opinião ser boa).",
+      "ativo": true,
+      "vagas": 5,
+      "usadas": 0,
+      "precos": {
+        "ate30": 60,
+        "de31a60": 100
+      }
+    },
+    "opiniao": {
+      "_ajuda": "Mensagens do botão 'Pedir a opinião no WhatsApp' do painel (/painel/), que aparece em cada pedido JÁ PAGO. {oi} vira 'Oi, Maria!' (ou só 'Oi!' se o pedido não tem nome). 'pedido' é a mensagem principal; 'lembrete' é o lembrete único, uns 3 dias depois. Regra: a opinião é opcional, pode ser boa ou ruim, não muda o preço e só é publicada com autorização.",
+      "pedido": "{oi} Aqui é o Lian, do Estuda Simples. Que bom que o seu trabalho ficou pronto! Posso te pedir um favor? Se tiver 1 minutinho, me conta com sinceridade o que achou: o que foi bom e o que posso melhorar. Pode ser uma opinião boa ou ruim. É totalmente opcional, e o preço que você pagou não muda, responda ou não. Se topar, me diz também se posso publicar no site e como prefere aparecer: com seu nome, só com as iniciais ou sem identificação. Obrigado e boa sorte com o seu trabalho!",
+      "lembrete": "{oi} Só um lembrete, e é o último: se quiser me contar o que achou do serviço, responda aqui em uma ou duas frases. Se não quiser, tudo bem, sem problema nenhum. Boa sorte com o trabalho!"
+    },
     "modeloMensagem": "Olá! Vim pelo site Estuda Simples ({pagina} · {componente}) e quero formatar meu trabalho nas normas ABNT.",
     "origens": {
       "_ajuda": "As mensagens por página + componente (capa-proximo, inicio-percurso, folha-oferta...) saem deste modelo. Para uma mensagem diferente, ponha a chave em servico.mensagens.",
@@ -129,19 +144,19 @@
         "paginas": {
           "capa": {
             "titulo": "Capa pronta. E o resto do trabalho?",
-            "texto": "Posso deixar o trabalho inteiro nas normas da ABNT: margens, fonte, sumário, citações e referências. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_ATE30}}."
+            "texto": "Posso deixar o trabalho inteiro nas normas da ABNT: margens, fonte, sumário, citações e referências. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_DESDE}}."
           },
           "folha": {
             "titulo": "Folha de rosto pronta. Quer o trabalho todo formatado?",
-            "texto": "Eu cuido da forma do trabalho inteiro, do começo ao fim, e você só escreve. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_ATE30}}."
+            "texto": "Eu cuido da forma do trabalho inteiro, do começo ao fim, e você só escreve. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_DESDE}}."
           },
           "sumario": {
             "titulo": "Sumário pronto. Falta o resto?",
-            "texto": "Posso conferir e formatar todo o trabalho: títulos numerados, páginas, citações e referências. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_ATE30}}."
+            "texto": "Posso conferir e formatar todo o trabalho: títulos numerados, páginas, citações e referências. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_DESDE}}."
           },
           "referencias": {
             "titulo": "Referências prontas. E o resto do trabalho?",
-            "texto": "Posso conferir as suas referências e formatar o trabalho inteiro nas normas da ABNT: margens, fonte, sumário e citações. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_ATE30}}."
+            "texto": "Posso conferir as suas referências e formatar o trabalho inteiro nas normas da ABNT: margens, fonte, sumário e citações. Peça pelo site ou pelo WhatsApp, a partir de {{PRECO_DESDE}}."
           }
         }
       },

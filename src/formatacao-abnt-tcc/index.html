@@ -2,18 +2,29 @@
 <html lang="pt-BR">
 <head>
   {{include:head-common}}
+<!--LANC:ON-->
+  <title>Formatação de TCC ABNT a partir de {{LANC_ATE30}}: preço de lançamento</title>
+  <meta name="description" content="Preço de lançamento nos {{LANC_VAGAS}} primeiros pedidos pagos: {{LANC_ATE30}} até 30 páginas e {{LANC_31A60}} até 60. Prévia antes de pagar (Pix ou cartão) e entrega em {{PRAZO}}.">
+<!--/LANC:ON-->
+<!--LANC:OFF-->
   <title>Formatação de TCC ABNT: de {{PRECO_ATE30}} a {{PRECO_31A60}} e prévia antes de pagar</title>
   <meta name="description" content="Formatação de TCC nas normas ABNT: {{PRECO_ATE30}} até 30 páginas, entrega em {{PRAZO}} e prévia antes de pagar (Pix ou cartão). Peça pelo site ou WhatsApp.">
+<!--/LANC:OFF-->
   <link rel="canonical" href="{{SITE_URL}}/formatacao-abnt-tcc/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="{{SITE_NAME}}">
+<!--LANC:ON-->
+  <meta property="og:title" content="Formatação de TCC ABNT a partir de {{LANC_ATE30}} (preço de lançamento), com prévia antes de pagar">
+<!--/LANC:ON-->
+<!--LANC:OFF-->
   <meta property="og:title" content="Formatação de TCC ABNT de {{PRECO_ATE30}} a {{PRECO_31A60}}, com prévia antes de pagar">
+<!--/LANC:OFF-->
   <meta property="og:description" content="Você escreve, eu formato nas normas da ABNT. Prévia antes de pagar, Pix ou cartão e entrega em {{PRAZO}}.">
   <meta property="og:url" content="{{SITE_URL}}/formatacao-abnt-tcc/">
   <link rel="stylesheet" href="/assets/css/servico.css?v={{BUILD}}">
   <script src="/assets/js/servico.js?v={{BUILD}}" defer></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Formatação ABNT de TCC","serviceType":"Formatação de trabalhos acadêmicos nas normas da ABNT","url":"{{SITE_URL}}/formatacao-abnt-tcc/","inLanguage":"pt-BR","areaServed":{"@type":"Country","name":"Brasil"},"provider":{"@type":"Organization","name":"{{SITE_NAME}}","url":"{{SITE_URL}}/"},"description":"Formatação de TCC nas normas da ABNT: margens, fonte, espaçamento, títulos numerados, sumário, paginação, capa, folha de rosto, citações, referências, tabelas e figuras. Pedido pelo site ou pelo WhatsApp, prévia antes de pagar, pagamento por Pix ou cartão e entrega em {{PRAZO}}.","offers":[{"@type":"Offer","name":"Formatação ABNT (seu TCC nas normas da ABNT), até 30 páginas","price":"{{PRECO_ATE30_NUM}}","priceCurrency":"BRL"},{"@type":"Offer","name":"Formatação ABNT (seu TCC nas normas da ABNT), de 31 a 60 páginas","price":"{{PRECO_31A60_NUM}}","priceCurrency":"BRL"},{"@type":"Offer","name":"Pronto para a banca (formatação + revisão das citações e referências), até 30 páginas","price":"{{PRECO_BANCA_ATE30_NUM}}","priceCurrency":"BRL"},{"@type":"Offer","name":"Pronto para a banca (formatação + revisão das citações e referências), de 31 a 60 páginas","price":"{{PRECO_BANCA_31A60_NUM}}","priceCurrency":"BRL"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Formatação ABNT de TCC","serviceType":"Formatação de trabalhos acadêmicos nas normas da ABNT","url":"{{SITE_URL}}/formatacao-abnt-tcc/","inLanguage":"pt-BR","areaServed":{"@type":"Country","name":"Brasil"},"provider":{"@type":"Organization","name":"{{SITE_NAME}}","url":"{{SITE_URL}}/"},"description":"Formatação de TCC nas normas da ABNT: margens, fonte, espaçamento, títulos numerados, sumário, paginação, capa, folha de rosto, citações, referências, tabelas e figuras. Pedido pelo site ou pelo WhatsApp, prévia antes de pagar, pagamento por Pix ou cartão e entrega em {{PRAZO}}.","offers":[{"@type":"Offer","name":"Formatação ABNT (seu TCC nas normas da ABNT), até 30 páginas","price":"{{PRECO_VIGENTE_ATE30_NUM}}","priceCurrency":"BRL"},{"@type":"Offer","name":"Formatação ABNT (seu TCC nas normas da ABNT), de 31 a 60 páginas","price":"{{PRECO_VIGENTE_31A60_NUM}}","priceCurrency":"BRL"},{"@type":"Offer","name":"Pronto para a banca (formatação + revisão das citações e referências), até 30 páginas","price":"{{PRECO_BANCA_ATE30_NUM}}","priceCurrency":"BRL"},{"@type":"Offer","name":"Pronto para a banca (formatação + revisão das citações e referências), de 31 a 60 páginas","price":"{{PRECO_BANCA_31A60_NUM}}","priceCurrency":"BRL"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"{{SITE_NAME}}","item":"{{SITE_URL}}/"},{"@type":"ListItem","position":2,"name":"Formatação ABNT de TCC","item":"{{SITE_URL}}/formatacao-abnt-tcc/"}]}</script>
   {{FAQ_JSONLD:servico}}
 </head>
@@ -26,13 +37,25 @@
       <span class="etiqueta">Formatação ABNT de TCC · serviço pago</span>
       <h1>Formatação de TCC: eu deixo o seu trabalho nas normas da ABNT</h1>
       <p class="lead">Você escreve o trabalho, eu deixo o trabalho nas normas da ABNT. Mande o arquivo pelo site ou pelo WhatsApp, veja uma prévia antes de pagar e receba o trabalho formatado, em Word e PDF, em {{PRAZO}}.</p>
+<!--LANC:ON-->
+      <a class="lanc-faixa" href="#prazo-e-precos">
+        <span class="lanc-selo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="8" cy="9" r="1.4"/></svg>Preço de lançamento</span>
+        <span class="lanc-faixa-preco">Formatação ABNT de <s>{{PRECO_ATE30}}</s> por <b>{{LANC_ATE30}}</b> <em class="lanc-menos">−{{LANC_PCT_ATE30}}%</em></span>
+        <span class="lanc-faixa-nota">{{LANC_NOTA}}.</span>
+      </a>
+<!--/LANC:ON-->
       <div class="hero-botoes">
         <a class="btn btn-acento btn-grande" href="/pedir-formatacao/">Enviar meu TCC e ver a prévia</a>
         <a class="btn btn-grande" href="{{WHATSAPP_URL}}" data-whatsapp target="_blank" rel="noopener">Falar comigo no WhatsApp</a>
       </div>
-      <p class="hero-aviso">Você só paga depois de ver a prévia. <a href="#prazo-e-precos">Ver preços e garantias</a></p>
+      <p class="hero-aviso">Você só paga depois de ver a prévia. Se não gostar, não paga nada. <a href="#prazo-e-precos">Ver preços e garantias</a></p>
       <ul class="confianca">
+<!--LANC:ON-->
+        <li>Valor fechado antes de pagar</li>
+<!--/LANC:ON-->
+<!--LANC:OFF-->
         <li>De {{PRECO_ATE30}} a {{PRECO_31A60}}, valor fechado antes de pagar</li>
+<!--/LANC:OFF-->
         <li>Entrega em {{PRAZO}}</li>
         <li>Prévia antes de pagar</li>
       </ul>
@@ -41,8 +64,15 @@
     <div class="hero-mini hero-resumo" aria-hidden="true">
       <div class="resumo-cartao">
         <b class="resumo-titulo">Preço por tamanho</b>
+<!--LANC:ON-->
+        <span class="resumo-lanc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="8" cy="9" r="1.4"/></svg>Lançamento · {{LANC_VAGAS}} primeiros pedidos</span>
+        <span class="resumo-linha"><span>Até 30 páginas</span><b><s>{{PRECO_ATE30}}</s> <i>{{LANC_ATE30}}</i></b></span>
+        <span class="resumo-linha"><span>De 31 a 60 páginas</span><b><s>{{PRECO_31A60}}</s> <i>{{LANC_31A60}}</i></b></span>
+<!--/LANC:ON-->
+<!--LANC:OFF-->
         <span class="resumo-linha"><span>Até 30 páginas</span><b>{{PRECO_ATE30}}</b></span>
         <span class="resumo-linha"><span>De 31 a 60 páginas</span><b>{{PRECO_31A60}}</b></span>
+<!--/LANC:OFF-->
         <span class="resumo-linha"><span>Mais de 60 páginas</span><b>No orçamento</b></span>
         <span class="resumo-nota">Você sabe o valor final antes de pagar. Pix, só depois de aceitar o orçamento.</span>
         <span class="resumo-nota"><b>Quem presta o serviço:</b> Lian Marcos Martinez Navarro, MEI, CNPJ 67.704.102/0001-69.</span>
@@ -59,15 +89,41 @@
         <h2>Escolha como quer entregar o seu TCC</h2>
         <p class="lead">Entrega em {{PRAZO}} (24 horas na opção urgente). Você vê o valor final e uma prévia antes de pagar. Se o trabalho precisar de mais do que o combinado (mais páginas ou um manual muito diferente), eu aviso antes de você pagar.</p>
       </div>
-      <div class="pacotes revelar">
-        <div class="cartao preco pacote">
+<!--LANC:ON-->
+      <aside class="lanc-banner revelar" aria-labelledby="lanc-titulo">
+        <div class="lanc-banner-texto">
+          <span class="lanc-selo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="8" cy="9" r="1.4"/></svg>Preço de lançamento</span>
+          <h3 id="lanc-titulo">{{LANC_ATE30}} e {{LANC_31A60}} para os {{LANC_VAGAS}} primeiros pedidos pagos</h3>
+          <p>Estou começando a oferecer a formatação pelo site e quero ouvir os primeiros clientes. Por isso, os {{LANC_VAGAS}} primeiros pedidos pagos da Formatação ABNT saem mais baratos, e eu acompanho cada um deles pelo WhatsApp. No fim, se você quiser, me conta com sinceridade o que achou: é opcional e não muda o preço.</p>
+        </div>
+        <div class="lanc-vagas">
+          {{LANC_PONTOS}}
+          <b>{{LANC_VAGAS_TITULO}}</b>
+          <span>Depois, volta o preço normal.</span>
+        </div>
+      </aside>
+<!--/LANC:ON-->
+      <div class="pacotes<!--LANC:ON--> pacotes--lanc<!--/LANC:ON--> revelar">
+        <div class="cartao preco pacote<!--LANC:ON--> pacote--lanc<!--/LANC:ON-->">
+<!--LANC:ON-->
+          <span class="pacote-selo pacote-selo--lanc">Preço de lançamento</span>
+<!--/LANC:ON-->
           <p class="pacote-oficial">Formatação ABNT</p>
           <h3>Seu TCC nas normas da ABNT</h3>
           <p class="pacote-sub">Para deixar o trabalho no formato da norma.</p>
+<!--LANC:ON-->
+          <div class="pacote-precos pacote-precos--lanc">
+            <p><span>Até 30 páginas</span><span class="preco-de">de <s>{{PRECO_ATE30}}</s> por</span><b class="preco-valor preco-valor--lanc">{{LANC_ATE30}}</b><span class="preco-economia"><b>−{{LANC_PCT_ATE30}}%</b> você economiza {{LANC_ECON_ATE30}}</span></p>
+            <p><span>De 31 a 60 páginas</span><span class="preco-de">de <s>{{PRECO_31A60}}</s> por</span><b class="preco-valor preco-valor--lanc">{{LANC_31A60}}</b><span class="preco-economia"><b>−{{LANC_PCT_31A60}}%</b> você economiza {{LANC_ECON_31A60}}</span></p>
+          </div>
+          <p class="preco-por-pagina">Num TCC de 30 páginas, sai a {{LANC_PAG_ATE30}} por página; num de 60 páginas, a {{LANC_PAG_31A60}}.</p>
+<!--/LANC:ON-->
+<!--LANC:OFF-->
           <div class="pacote-precos">
             <p><span>Até 30 páginas</span><b class="preco-valor">{{PRECO_ATE30}}</b></p>
             <p><span>De 31 a 60 páginas</span><b class="preco-valor">{{PRECO_31A60}}</b></p>
           </div>
+<!--/LANC:OFF-->
           <ul class="pacote-lista">
             <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Margens, fonte, espaçamento e títulos numerados</span></li>
             <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Sumário automático e números de página</span></li>
@@ -75,7 +131,12 @@
             <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Segue o manual da sua faculdade, se você mandar</span></li>
             <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>1 rodada de ajustes</span></li>
           </ul>
+<!--LANC:ON-->
+          <a class="btn btn-acento btn-grande pacote-botao" href="/pedir-formatacao/?pacote=formatacao">Pedir com o preço de lançamento</a>
+<!--/LANC:ON-->
+<!--LANC:OFF-->
           <a class="btn btn-grande pacote-botao" href="/pedir-formatacao/?pacote=formatacao">Pedir a formatação</a>
+<!--/LANC:OFF-->
         </div>
         <div class="cartao preco pacote pacote--destaque">
           <span class="pacote-selo">Mais completo</span>
@@ -86,6 +147,9 @@
             <p><span>Até 30 páginas</span><b class="preco-valor">{{PRECO_BANCA_ATE30}}</b></p>
             <p><span>De 31 a 60 páginas</span><b class="preco-valor">{{PRECO_BANCA_31A60}}</b></p>
           </div>
+<!--LANC:ON-->
+          <p class="preco-por-pagina">Preço normal: o preço de lançamento vale só para a Formatação ABNT.</p>
+<!--/LANC:ON-->
           <ul class="pacote-lista">
             <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span><strong>Tudo da Formatação ABNT, e mais:</strong></span></li>
             <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><strong>Revisão das citações e referências:</strong> aponto o autor citado que falta nas referências e a referência que não foi citada</span></li>
@@ -93,7 +157,7 @@
             <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Relatório do que foi corrigido, para mostrar ao orientador</span></li>
             <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>2 rodadas de ajustes</span></li>
           </ul>
-          <a class="btn btn-acento btn-grande pacote-botao" href="/pedir-formatacao/?pacote=banca">Pedir o Pronto para a banca</a>
+          <a class="btn<!--LANC:OFF--> btn-acento<!--/LANC:OFF--> btn-grande pacote-botao" href="/pedir-formatacao/?pacote=banca">Pedir o Pronto para a banca</a>
         </div>
       </div>
       <ul class="garantias revelar">

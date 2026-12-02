@@ -15,6 +15,7 @@ import { preparaAfiliados } from "./build-afiliados.mjs";
 import { preparaAdsense } from "./build-adsense.mjs";
 import { preparaAvaliacoes } from "./build-avaliacoes.mjs";
 import { preparaConviteGuias } from "./build-convite-guias.mjs";
+import { preparaLancamento } from "./build-lancamento.mjs";
 
 const SRC = "src";
 const OUT = process.env.BUILD_OUT || "dist"; // BUILD_OUT e SITE_CONFIG só servem para as provas montarem uma versão de teste
@@ -61,6 +62,9 @@ const waUrl = (id) => {
 const ORIGEM_POR_PAGINA = { "index.html": "inicio", "gerador-de-capa-abnt/index.html": "capa", "gerador-de-folha-de-rosto-abnt/index.html": "folha", "gerador-de-sumario-abnt/index.html": "sumario", "gerador-de-referencias-abnt/index.html": "referencias" };
 for (const id of Object.values(ORIGEM_POR_PAGINA).concat("servico")) waUrl(id);
 const brl = (n) => "R$\u00a0" + n.toLocaleString("pt-BR"); // espaço sem quebra: "R$" e o valor nunca ficam em linhas diferentes
+// mensagens do botão "Pedir a opinião" do painel (servico.opiniao): {oi} vira a saudação com o primeiro nome do cliente
+for (const k of ["pedido", "lembrete"]) if (!sv.opiniao || typeof sv.opiniao[k] !== "string" || !sv.opiniao[k].startsWith("{oi} ") || sv.opiniao[k].length > 900) throw new Error(`site.config.json: servico.opiniao.${k} deve ser um texto que começa com "{oi} " (até 900 letras)`);
+const lanc = preparaLancamento(sv, brl); // preço de lançamento da Formatação ABNT (N primeiros pedidos; desliga sozinho quando as vagas acabam)
 const values = {
   "{{REF_TIPOS}}": refForms.opcoes,
   "{{REF_FORMS}}": refForms.forms,
@@ -79,6 +83,7 @@ const values = {
   "{{PRECO_BANCA_31A60_NUM}}": String(sv.precosBanca.de31a60),
   "{{PRECO_URGENTE}}": brl(sv.precoUrgente),
   "{{PRECO_URGENTE_NUM}}": String(sv.precoUrgente),
+  "{{OPINIAO_MENSAGENS}}": JSON.stringify({ pedido: sv.opiniao.pedido, lembrete: sv.opiniao.lembrete }),
   "{{SITE_NAME}}": config.siteName,
   "{{SITE_URL}}": siteUrl,
   "{{CONTACT_EMAIL}}": config.contactEmail,
@@ -91,6 +96,7 @@ const values = {
   ...afiliados.valores,
   ...adsense.valores,
   ...kit.valores,
+  ...lanc.valores,
 };
 // "Última atualização" dos Termos e da Política: a mais recente entre os links de afiliado (se há produtos à mostra), o AdSense (se ligado) e o Kit TCC (se ligado)
 const datasLegais = [afiliados.visiveis > 0 ? config.afiliados.legalAtualizadoEm : null, adsense.legalAtualizadoEm, kit.legalAtualizadoEm, config.servico.legalAtualizadoEm].filter(Boolean).sort();
@@ -196,6 +202,7 @@ function render(text, origem = "servico", rel = "") {
   text = text.split("{{GUIA_SLUG}}").join(guia || ""); // de qual guia veio o clique no cartão do kit (vai no #origem=guia-<nome>)
   text = adsense.marcas(text); // <!--ADS:OFF--> / <!--ADS:ON-->: textos que mudam quando o AdSense é ligado
   text = kit.marcas(text); // <!--KIT:OFF--> / <!--KIT:ON-->: textos que mudam quando o Kit TCC é ligado
+  text = lanc.marcas(text); // <!--LANC:ON--> / <!--LANC:OFF-->: preço de lançamento do serviço (site.config.json > servico.lancamento)
   text = enemMarcas(text); // <!--ENEM:ON-->: avisos da semana da prova; somem sozinhos depois de enem.ate (site.config.json)
   for (const [key, val] of Object.entries({ ...values, "{{ORIGEM}}": origem })) text = text.split(key).join(val);
   // nos dados estruturados o "R$ 80" leva espaço comum (na página fica o espaço sem quebra)

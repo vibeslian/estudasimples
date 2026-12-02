@@ -63,6 +63,7 @@ try {
     await p.goto(BASE + "/pedir-formatacao/", { waitUntil: "networkidle0" });
     ok(await sinScrollH(p), `${nombre}: la página del pedido no tiene scroll horizontal`);
     await p.screenshot({ path: path.join(SALIDA, `pedir-${nombre}.png`), fullPage: true });
+    await new Promise((r) => setTimeout(r, 600)); // la captura de página entera cambia el tamaño de la vista un instante: sin esta espera, el clic siguiente a veces no acierta (falla intermitente en celular)
     // validaciones del navegador
     await p.type("#pdWhats", "123"); await (await p.$("#pdEnviar")).click(); await new Promise((r) => setTimeout(r, 300));
     ok(await p.$eval("#pdErro", (e) => !e.hidden && /WhatsApp/.test(e.textContent)), `${nombre}: WhatsApp inválido muestra el aviso`);
@@ -131,6 +132,25 @@ try {
   await cl.screenshot({ path: path.join(SALIDA, "cliente-pago.png"), fullPage: true });
   ok(cl.errores.length === 0, "cliente: sin errores en la consola " + cl.errores.join(" | "));
   await cl.close();
+
+  console.log("== Panel: pedir la opinión cuando el cliente ya pagó ==");
+  {
+    const po = await abre(1280, 900);
+    await po.goto(BASE + "/painel/", { waitUntil: "networkidle0" });
+    await po.waitForSelector(".pn-item.pn-pago");
+    await (await po.$(".pn-item.pn-pago")).click(); await po.waitForSelector("#pnOpiniao");
+    const op = await po.$eval("#pnOpiniao", (a) => ({ href: a.href, target: a.target, rel: a.rel, texto: a.textContent }));
+    const msgOp = decodeURIComponent(op.href.split("?text=")[1] || "");
+    ok(/^https:\/\/wa\.me\/55\d{10,11}\?text=/.test(op.href) && op.target === "_blank" && /noopener/.test(op.rel) && /Pedir a opinião/.test(op.texto), "pedido pagado: aparece el botón «Pedir a opinião no WhatsApp», que abre el WhatsApp del cliente en otra pestaña");
+    ok(/^Oi, Maria! Aqui é o Lian, do Estuda Simples\./.test(msgOp) && /opcional/.test(msgOp) && /boa ou ruim/.test(msgOp) && /não muda/.test(msgOp) && /publicar no site/.test(msgOp) && !msgOp.includes("{oi}"), "el mensaje saluda por el primer nombre y dice que es opcional, buena o mala, que no cambia el precio y pide permiso para publicar");
+    const lem = decodeURIComponent((await po.$eval("#pnOpiniaoLembrete", (a) => a.href)).split("?text=")[1] || "");
+    ok(/^Oi, Maria! Só um lembrete, e é o último/.test(lem), "hay un segundo botón con el recordatorio único");
+    await (await po.$(".pn-item:not(.pn-pago)")).click(); await new Promise((r) => setTimeout(r, 1200));
+    ok((await po.$("#pnOpiniao")) === null, "un pedido que todavía no pagó NO muestra el botón de pedir opinión");
+    await po.screenshot({ path: path.join(SALIDA, "painel-opiniao.png"), fullPage: true });
+    ok(po.errores.length === 0, "panel (opinión): sin errores en la consola " + po.errores.join(" | "));
+    await po.close();
+  }
   const sinCodigo = await abre(390, 844); await sinCodigo.goto(BASE + "/pedido/", { waitUntil: "networkidle0" });
   ok(/Link incompleto/.test(await sinCodigo.$eval("#pedidoApp", (e) => e.textContent)), "abrir /pedido/ sin código muestra «Link incompleto»");
   await sinCodigo.close();

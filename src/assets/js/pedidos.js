@@ -44,6 +44,8 @@
       Array.prototype.forEach.call(form.querySelectorAll("b[data-banca]"), function (b) { b.textContent = b.getAttribute("data-" + pacote); });
       var aviso = document.getElementById("pdPrecosAviso");
       if (aviso) aviso.textContent = pacote === "banca" ? "(preços do Pronto para a banca)" : "(preços da Formatação ABNT)";
+      var lanc = document.getElementById("pdLanc"); // aviso do preço de lançamento: só vale para a Formatação ABNT
+      if (lanc) lanc.hidden = pacote === "banca";
     };
     var pedido = /[?&]pacote=(banca|formatacao)\b/.exec(location.search);
     if (pedido) { var op = form.querySelector('input[name="pacote"][value="' + pedido[1] + '"]'); if (op) op.checked = true; }
