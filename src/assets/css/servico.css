@@ -181,9 +181,7 @@
 .lanc-vagas { display: grid; gap: 8px; justify-items: start; padding: 18px 22px; border-radius: 18px; background: var(--superficie); box-shadow: var(--sombra); }
 .lanc-vagas b { font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.2rem; white-space: nowrap; }
 .lanc-vagas span:last-child { font-size: .92rem; color: var(--texto-suave); }
-.lanc-pontos { display: flex; gap: 8px; }
-.lanc-pontos i { width: 24px; height: 24px; border-radius: 50%; border: 2.5px solid var(--acento); }
-.lanc-pontos i.livre { background: var(--acento); box-shadow: inset 0 -3px 0 rgba(30, 41, 36, .12); }
+.lanc-vagas .lanc-menos { margin: 0 6px 0 0; vertical-align: 1px; }
 /* no cartão do pacote: preço normal riscado, preço novo grande e quanto se economiza */
 .pacote--lanc { border: 2.5px solid var(--acento); box-shadow: var(--sombra-forte); }
 .pacote-selo--lanc { background: var(--acento); color: var(--texto); }

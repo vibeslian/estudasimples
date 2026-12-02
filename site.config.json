@@ -28,7 +28,7 @@
     },
     "precoUrgente": 50,
     "lancamento": {
-      "_ajuda": "Preço de lançamento do pacote Formatação ABNT (decisão do Lian, 2/12/2026): os primeiros pedidos PAGOS pagam menos, para conseguir as primeiras opiniões reais. 'vagas' = quantos pedidos têm o preço; 'usadas' = quantos já pagaram com ele. A CADA pedido pago com o preço de lançamento (pelo site ou pelo WhatsApp), some 1 em 'usadas', rode o build e publique: o aviso 'Restam X de N vagas' tem de ser sempre verdade. Quando 'usadas' chega a 'vagas', o aviso e o preço de lançamento somem sozinhos de todo o site e volta o preço normal. Para desligar antes, ponha 'ativo': false. Não vale para o Pronto para a banca nem para mais de 60 páginas. O desconto NÃO depende de o cliente dar opinião (nem de a opinião ser boa).",
+      "_ajuda": "Preço de lançamento do pacote Formatação ABNT (decisão do Lian, 2/12/2026), para conseguir as primeiras opiniões reais. O site mostra SÓ o desconto (preço normal riscado, preço novo e porcentagem), com 'por tempo limitado': não fala em número de pedidos nem em vagas. 'vagas' e 'usadas' são uma META INTERNA: quantos pedidos pagos se quer com este preço e quantos já houve. A cada pedido pago com o preço de lançamento (pelo site ou pelo WhatsApp), some 1 em 'usadas'. Quando 'usadas' chega a 'vagas', o próximo build tira o preço de lançamento de todo o site e volta o preço normal. Para desligar antes, ponha 'ativo': false. Não vale para o Pronto para a banca nem para mais de 60 páginas. O desconto NÃO depende de o cliente dar opinião (nem de a opinião ser boa).",
       "ativo": true,
       "vagas": 5,
       "usadas": 0,

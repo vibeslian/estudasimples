@@ -4,7 +4,7 @@
   {{include:head-common}}
 <!--LANC:ON-->
   <title>Formatação de TCC ABNT a partir de {{LANC_ATE30}}: preço de lançamento</title>
-  <meta name="description" content="Preço de lançamento nos {{LANC_VAGAS}} primeiros pedidos pagos: {{LANC_ATE30}} até 30 páginas e {{LANC_31A60}} até 60. Prévia antes de pagar (Pix ou cartão) e entrega em {{PRAZO}}.">
+  <meta name="description" content="Preço de lançamento: {{LANC_ATE30}} até 30 páginas e {{LANC_31A60}} até 60 páginas (antes, {{PRECO_ATE30}} e {{PRECO_31A60}}). Prévia antes de pagar (Pix ou cartão) e entrega em {{PRAZO}}.">
 <!--/LANC:ON-->
 <!--LANC:OFF-->
   <title>Formatação de TCC ABNT: de {{PRECO_ATE30}} a {{PRECO_31A60}} e prévia antes de pagar</title>
@@ -41,7 +41,7 @@
       <a class="lanc-faixa" href="#prazo-e-precos">
         <span class="lanc-selo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="8" cy="9" r="1.4"/></svg>Preço de lançamento</span>
         <span class="lanc-faixa-preco">Formatação ABNT de <s>{{PRECO_ATE30}}</s> por <b>{{LANC_ATE30}}</b> <em class="lanc-menos">−{{LANC_PCT_ATE30}}%</em></span>
-        <span class="lanc-faixa-nota">{{LANC_NOTA}}.</span>
+        <span class="lanc-faixa-nota">Você economiza {{LANC_ECON_ATE30}}. Por tempo limitado.</span>
       </a>
 <!--/LANC:ON-->
       <div class="hero-botoes">
@@ -65,7 +65,7 @@
       <div class="resumo-cartao">
         <b class="resumo-titulo">Preço por tamanho</b>
 <!--LANC:ON-->
-        <span class="resumo-lanc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="8" cy="9" r="1.4"/></svg>Lançamento · {{LANC_VAGAS}} primeiros pedidos</span>
+        <span class="resumo-lanc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="8" cy="9" r="1.4"/></svg>Preço de lançamento</span>
         <span class="resumo-linha"><span>Até 30 páginas</span><b><s>{{PRECO_ATE30}}</s> <i>{{LANC_ATE30}}</i></b></span>
         <span class="resumo-linha"><span>De 31 a 60 páginas</span><b><s>{{PRECO_31A60}}</s> <i>{{LANC_31A60}}</i></b></span>
 <!--/LANC:ON-->
@@ -93,12 +93,12 @@
       <aside class="lanc-banner revelar" aria-labelledby="lanc-titulo">
         <div class="lanc-banner-texto">
           <span class="lanc-selo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="8" cy="9" r="1.4"/></svg>Preço de lançamento</span>
-          <h3 id="lanc-titulo">{{LANC_ATE30}} e {{LANC_31A60}} para os {{LANC_VAGAS}} primeiros pedidos pagos</h3>
-          <p>Estou começando a oferecer a formatação pelo site e quero ouvir os primeiros clientes. Por isso, os {{LANC_VAGAS}} primeiros pedidos pagos da Formatação ABNT saem mais baratos, e eu acompanho cada um deles pelo WhatsApp. No fim, se você quiser, me conta com sinceridade o que achou: é opcional e não muda o preço.</p>
+          <h3 id="lanc-titulo">Formatação ABNT a partir de {{LANC_ATE30}}, por tempo limitado</h3>
+          <p>Estou começando a oferecer a formatação pelo site e quero ouvir os primeiros clientes. Por isso, a Formatação ABNT está mais barata por tempo limitado, e eu acompanho cada pedido pelo WhatsApp. No fim, se você quiser, me conta com sinceridade o que achou: é opcional e não muda o preço.</p>
         </div>
         <div class="lanc-vagas">
-          {{LANC_PONTOS}}
-          <b>{{LANC_VAGAS_TITULO}}</b>
+          <b><em class="lanc-menos">−{{LANC_PCT_ATE30}}%</em> até 30 páginas</b>
+          <b><em class="lanc-menos">−{{LANC_PCT_31A60}}%</em> de 31 a 60 páginas</b>
           <span>Depois, volta o preço normal.</span>
         </div>
       </aside>

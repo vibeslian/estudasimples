@@ -19,21 +19,22 @@ Todo en `site.config.json`, bloque `servico`, y luego `npm run build`:
 `build.mjs` convierte la configuración en marcadores `{{WHATSAPP_URL}}`, `{{WHATSAPP_EXIBICAO}}`, `{{PRAZO}}`, `{{PRECO_ATE30}}`, `{{PRECO_31A60}}` y las versiones numéricas `{{PRECO_ATE30_NUM}}` / `{{PRECO_31A60_NUM}}` (para el JSON-LD). Ningún precio, plazo ni número está escrito a mano en el código fuente (lo comprueba `pruebas/probar-servico.mjs`). El "R$ 80" lleva espacio sin quebra para no partirse en dos líneas.
 
 ## Precio de lanzamiento (desde el 2/12/2026)
-Decisión de Lian: los **5 primeros pedidos pagados** del paquete Formatação ABNT pagan **R$ 60** (hasta 30 páginas) y **R$ 100** (31 a 60), para conseguir las primeras opiniones reales. Todo sale de `site.config.json > servico.lancamento` y de `build-lancamento.mjs`:
+Decisión de Lian: por tiempo limitado, el paquete Formatação ABNT cuesta **R$ 60** (hasta 30 páginas) y **R$ 100** (31 a 60), para conseguir las primeras opiniones reales. El sitio muestra **solo el descuento** (precio normal tachado, precio nuevo, porcentaje y «por tempo limitado»). **No habla de número de pedidos ni de vacantes:** la primera versión decía «5 primeiros pedidos pagos» y Lian vio que se entendía como «5 oportunidades para el mismo cliente» (2/12/2026). Todo sale de `site.config.json > servico.lancamento` y de `build-lancamento.mjs`:
 
 | Clave | Qué es |
 |---|---|
 | `ativo` | `true` = encendido. Con `false` no queda nada del lanzamiento en el sitio |
-| `vagas` | Cuántos pedidos tienen el precio (5) |
+| `vagas` | **Meta interna** (no se muestra): cuántos pedidos pagados se quieren con este precio (5) |
 | `usadas` | Cuántos ya pagaron con ese precio. **Se sube a mano** |
 | `precos.ate30`, `precos.de31a60` | Los precios de lanzamiento (el build exige que sean menores que los normales) |
 
-- **Cada vez que un cliente paga con el precio de lanzamiento** (por el sitio o por WhatsApp): sumar 1 en `usadas`, `npm run build`, publicar e IndexNow `--todas` (cambia el texto «Restam X de 5 vagas» y los precios en muchas páginas). El aviso tiene que decir siempre la verdad.
-- Cuando `usadas` llega a `vagas`, el build siguiente quita solo el aviso, los precios tachados y la cláusula de los Termos, y vuelve el precio normal en todo el sitio (también en el panel de pedidos, que sugiere el valor a cobrar).
-- No vale para el «Pronto para a banca» ni para más de 60 páginas; el urgente sigue en + R$ 50.
-- El descuento **no depende** de que el cliente dé su opinión ni de que sea buena. La opinión se pide al final, es opcional y solo se publica con su autorización.
+- **Cada vez que un cliente paga con el precio de lanzamiento** (por el sitio o por WhatsApp): sumar 1 en `usadas`. Mientras no llegue a `vagas`, no cambia nada visible (no hace falta publicar).
+- Cuando `usadas` llega a `vagas`, el build siguiente quita solo el aviso, los precios tachados y la cláusula de los Termos, y vuelve el precio normal en todo el sitio (también en el panel de pedidos, que sugiere el valor a cobrar). Ese día: publicar e IndexNow `--todas`.
+- «Por tempo limitado» tiene que ser verdad: si pasan varias semanas sin llegar a la meta, o se pone una fecha de fin («até DD/MM») o se apaga el lanzamiento. Revisarlo en cada junta semanal.
+- No vale para el «Pronto para a banca» ni para más de 60 páginas (decisión de Lian); el urgente sigue en + R$ 50.
+- El descuento **no depende** de que el cliente dé su opinión ni de que sea buena. La opinión se pide al final con el botón del panel («Pedir a opinião no WhatsApp», en cada pedido pagado; textos en `servico.opiniao`), es opcional y solo se publica con su autorización.
 - Si el aviso estaba en la página cuando el cliente envió el pedido, se le respeta el precio de lanzamiento (lo dicen los Termos de Uso, 5.2).
-- En el HTML: lo que va entre `<!--LANC:ON-->` y `<!--/LANC:ON-->` solo existe con el lanzamiento encendido; entre `<!--LANC:OFF-->` y `<!--/LANC:OFF-->`, solo apagado. `{{PRECO_VIGENTE_ATE30}}` / `{{PRECO_VIGENTE_31A60}}` dan el precio que vale hoy (se usan en los textos «a partir de…»). El porcentaje se redondea hacia abajo (28,57 % → 28 %).
+- En el HTML: lo que va entre `<!--LANC:ON-->` y `<!--/LANC:ON-->` solo existe con el lanzamiento encendido; entre `<!--LANC:OFF-->` y `<!--/LANC:OFF-->`, solo apagado. `{{PRECO_VIGENTE_ATE30}}` / `{{PRECO_VIGENTE_31A60}}` dan el precio que vale hoy; `{{PRECO_DESDE}}` es para los textos «a partir de…» y ya lleva la etiqueta «(preço de lançamento)». El porcentaje se redondea hacia abajo (28,57 % → 28 %).
 - Prueba: `node pruebas/probar-lancamento.mjs` (sin Chrome). Capturas: `pruebas/capturas-lancamento.mjs`.
 
 ## De dónde viene cada cliente

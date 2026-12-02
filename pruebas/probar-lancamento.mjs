@@ -33,42 +33,41 @@ const PAGINAS = ["formatacao-abnt-tcc/index.html", "pedir-formatacao/index.html"
 const N = base.servico.precos; // precio normal
 const L = { ate30: 60, de31a60: 100 };
 
-console.log("== 1) Lanzamiento encendido: 5 vacantes, 0 usadas ==");
+console.log("== 1) Lanzamiento encendido (meta interna: 5 pedidos, 0 usados) ==");
 {
   const s = arma({ ativo: true, vagas: 5, usadas: 0, precos: L });
   ok(s.status === 0, "el build termina sin error", s.error);
   const html = norm(s.lee("formatacao-abnt-tcc/index.html"));
   const texto = sinEtiquetas(html);
-  ok(/Preço de lançamento/.test(texto) && /R\$ 60 e R\$ 100 para os 5 primeiros pedidos pagos/.test(texto), "página del servicio: aviso «R$ 60 e R$ 100 para os 5 primeiros pedidos pagos»");
+  ok(/Preço de lançamento/.test(texto) && /Formatação ABNT a partir de R\$ 60, por tempo limitado/.test(texto), "página del servicio: aviso «Formatação ABNT a partir de R$ 60, por tempo limitado»");
   ok(html.includes(`<s>R$ ${N.ate30}</s>`) && html.includes(`<s>R$ ${N.de31a60}</s>`), "el precio normal aparece tachado (R$ 80 y R$ 140)");
   ok(html.includes('<b class="preco-valor preco-valor--lanc">R$ 60</b>') && html.includes('<b class="preco-valor preco-valor--lanc">R$ 100</b>'), "el precio de lanzamiento aparece en grande (R$ 60 y R$ 100)");
   ok(/−25% você economiza R\$ 20/.test(texto) && /−28% você economiza R\$ 40/.test(texto), "porcentajes y ahorro: −25 % (R$ 20) y −28 % (R$ 40); 28,57 % se redondea hacia abajo");
   ok(/sai a R\$ 2,00 por página; num de 60 páginas, a R\$ 1,67/.test(texto), "precio por página: R$ 2,00 (30 páginas) y R$ 1,67 (60 páginas)");
-  ok((html.match(/<i class="livre"><\/i>/g) || []).length === 5 && /5 vagas de lançamento/.test(texto) && !/Restam? \d/.test(texto), "5 vacantes libres dibujadas, «5 vagas de lançamento» y SIN contador mientras nadie haya pagado");
+  ok(/−25% até 30 páginas/.test(texto) && /−28% de 31 a 60 páginas/.test(texto) && /Você economiza R\$ 20\. Por tempo limitado\./.test(texto), "el aviso muestra los dos porcentajes y, arriba, «Você economiza R$ 20. Por tempo limitado.»");
+  ok(!/primeiros pedidos|vagas|Restam? \d/i.test(PAGINAS.map((p) => sinEtiquetas(s.lee(p))).join("\n")), "ninguna página habla de «5 primeiros pedidos» ni de vacantes (pedido de Lian: solo el descuento)");
   const cabeza = html.slice(0, html.indexOf("</head>"));
-  ok(/<title>Formatação de TCC ABNT a partir de R\$ 60: preço de lançamento<\/title>/.test(cabeza) && !/R\$ 80|R\$ 140/.test(cabeza.replace(/<script[\s\S]*?<\/script>/g, "")), "título, descripción y título para compartir: el precio de lanzamiento con su condición, sin el precio normal suelto");
+  ok(/<title>Formatação de TCC ABNT a partir de R\$ 60: preço de lançamento<\/title>/.test(cabeza) && !/R\$ 80|R\$ 140/.test(cabeza.replace(/<script[\s\S]*?<\/script>/g, "").replace("(antes, R$ 80 e R$ 140)", "")), "título, descripción y título para compartir: el precio de lanzamiento, y el precio normal solo como «antes, R$ 80 e R$ 140»");
   ok(/Preço normal: o preço de lançamento vale só para a Formatação ABNT/.test(texto) && (html.match(/class="btn btn-acento btn-grande pacote-botao"/g) || []).length === 1, "el «Pronto para a banca» dice que va a precio normal y solo el botón del lanzamiento es naranja");
   ok(/é opcional e não muda o preço/.test(texto), "honestidad: la opinión es opcional y no cambia el precio");
   const ofertas = JSON.parse(html.match(/<script type="application\/ld\+json">(\{"@context":"https:\/\/schema\.org","@type":"Service"[\s\S]*?)<\/script>/)[1]).offers.map((o) => o.price).join();
   ok(ofertas === `60,100,${base.servico.precosBanca.ate30},${base.servico.precosBanca.de31a60}`, "datos estructurados: las ofertas de la Formatação ABNT llevan el precio que vale hoy", ofertas);
-  ok(/No preço de lançamento, os 5 primeiros pedidos pagos do pacote Formatação ABNT saem por R\$ 60/.test(texto), "el FAQ «Quanto custa?» explica el precio de lanzamiento");
+  ok(/No preço de lançamento, por tempo limitado, o pacote Formatação ABNT sai por R\$ 60/.test(texto), "el FAQ «Quanto custa?» explica el precio de lanzamiento");
   const pedir = norm(s.lee("pedir-formatacao/index.html"));
   ok(pedir.includes('data-formatacao="R$ 60"') && pedir.includes('data-formatacao="R$ 100"') && pedir.includes(`data-banca="R$ ${base.servico.precosBanca.ate30}"`) && /id="pdLanc"/.test(pedir), "formulario de pedido: R$ 60 y R$ 100 en la Formatação ABNT, el Pronto para a banca sin cambio, y el aviso de lanzamiento");
-  ok(/Preço de lançamento\.<\/strong> Os 5 primeiros pedidos pagos/.test(norm(s.lee("termos-de-uso/index.html"))), "los Termos de Uso explican el precio de lanzamiento");
-  ok(/a partir de R\$ 60 no preço de lançamento \(5 primeiros pedidos pagos\)\./.test(sinEtiquetas(s.lee("gerador-de-capa-abnt/index.html"))) && /R\$ 60 até 30 págs\., R\$ 100 até 60 \(5 primeiros pedidos pagos\)/.test(sinEtiquetas(s.lee("guias/como-fazer-tcc/index.html"))), "las cajas del servicio (generadores y guías) muestran el precio de lanzamiento SIEMPRE con su condición (5 primeros pedidos pagados)");
-  ok(!/a partir de R\$ 60[.,]/i.test(PAGINAS.map((p) => sinEtiquetas(s.lee(p))).join("\n")), "ninguna página dice «a partir de R$ 60» sin la condición");
+  ok(/Preço de lançamento\.<\/strong> Por tempo limitado, o pacote Formatação ABNT/.test(norm(s.lee("termos-de-uso/index.html"))), "los Termos de Uso explican el precio de lanzamiento");
+  ok(/a partir de R\$ 60 \(preço de lançamento\)\./.test(sinEtiquetas(s.lee("gerador-de-capa-abnt/index.html"))) && /Preço de lançamento\s*R\$ 60 até 30 págs\., R\$ 100 até 60/.test(sinEtiquetas(s.lee("guias/como-fazer-tcc/index.html"))), "las cajas del servicio (generadores y guías) muestran el precio de lanzamiento SIEMPRE con su etiqueta «preço de lançamento»");
+  ok(!/a partir de R\$ 60(?! \(preço de lançamento\)|, por tempo limitado|: preço de lançamento)/i.test(PAGINAS.map((p) => sinEtiquetas(s.lee(p))).join("\n")), "ninguna página dice «a partir de R$ 60» sin la etiqueta de lanzamiento");
   ok(/de <s>R\$ 80<\/s> por R\$ 60/.test(norm(s.lee("index.html"))), "portada: el precio tachado va con «de … por …» (se entiende con lector de pantalla)");
   ok(/formatacao: \{ ate30: 60, de31a60: 100 \}/.test(s.lee("assets/js/painel.js")), "el panel de Lian sugiere R$ 60 y R$ 100 al cobrar");
   ok(PAGINAS.every((p) => !/LANC:|\{\{/.test(s.lee(p))), "no queda ninguna marca LANC ni {{...}} sin reemplazar");
 }
 
-console.log("\n== 2) Vacantes a medias ==");
+console.log("\n== 2) Meta interna a medias (3 de 5 pedidos pagados) ==");
 {
   const s = arma({ ativo: true, vagas: 5, usadas: 3, precos: L });
-  const html = s.lee("formatacao-abnt-tcc/index.html");
-  ok(s.status === 0 && /Restam 2 de 5 vagas/.test(html) && (html.match(/<i class="livre"><\/i>/g) || []).length === 2 && (html.match(/<i><\/i>/g) || []).length === 3, "3 usadas: «Restam 2 de 5 vagas», 2 puntos llenos y 3 vacíos", s.error);
-  const u = arma({ ativo: true, vagas: 5, usadas: 4, precos: L });
-  ok(u.status === 0 && /Resta 1 de 5 vagas/.test(u.lee("formatacao-abnt-tcc/index.html")), "4 usadas: «Resta 1 de 5 vagas» (singular)", u.error);
+  const html = norm(s.lee("formatacao-abnt-tcc/index.html"));
+  ok(s.status === 0 && html.includes('<b class="preco-valor preco-valor--lanc">R$ 60</b>') && !/Restam? \d|vagas/i.test(sinEtiquetas(html)), "el lanzamiento sigue encendido y la página no muestra ningún contador", s.error);
 }
 
 console.log("\n== 3) Sin lanzamiento: vacantes agotadas, apagado o sin configurar ==");
