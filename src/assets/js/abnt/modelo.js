@@ -412,5 +412,26 @@ export function interpretaLista(texto) {
   return { entradas: entradas.slice(0, 300), ignorados };
 }
 
-// Estrutura de exemplo (um TCC típico) para o estudante só trocar os títulos e as páginas
-export const sumarioDeExemplo = () => EXEMPLO_SUMARIO.map((e) => ({ ...e }));
+// Estruturas prontas ("Comece com uma estrutura pronta"): ponto de partida para o estudante trocar os títulos e preencher as páginas.
+// As páginas ficam em branco de propósito: só o trabalho pronto diz em que página cada parte começa.
+const sec = (nivel, titulo) => ({ tipo: "num", nivel, titulo, pagina: "" });
+const REF = { tipo: "sem", titulo: "Referências", pagina: "" };
+export const ESTRUTURAS_SUMARIO = {
+  tcc: {
+    nome: "TCC",
+    itens: [
+      sec(1, "Introdução"), sec(2, "Objetivos"), sec(3, "Objetivo geral"), sec(3, "Objetivos específicos"), sec(2, "Justificativa"),
+      sec(1, "Referencial teórico"), sec(2, "Conceitos principais"), sec(2, "Estudos sobre o tema"),
+      sec(1, "Metodologia"), sec(1, "Resultados e discussão"), sec(1, "Considerações finais"), REF,
+    ],
+  },
+  artigo: {
+    nome: "artigo científico",
+    itens: [sec(1, "Introdução"), sec(1, "Referencial teórico"), sec(1, "Metodologia"), sec(1, "Resultados e discussão"), sec(1, "Considerações finais"), REF],
+  },
+  escolar: {
+    nome: "trabalho escolar",
+    itens: [sec(1, "Introdução"), sec(1, "Desenvolvimento"), sec(1, "Conclusão"), REF],
+  },
+};
+export const estruturaSumario = (id) => (ESTRUTURAS_SUMARIO[id] ? ESTRUTURAS_SUMARIO[id].itens.map((e) => ({ ...e })) : []);

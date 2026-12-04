@@ -89,7 +89,7 @@ seccion("3) folha de rosto y sumário");
   ok(await f.p.$eval("#advisor", (e) => e.value) === "Prof. Dr. João Silva", "folha de rosto: también se completa el orientador");
   await f.ctx.close();
   const s = await abre("/gerador-de-sumario-abnt/");
-  ok(await s.p.$("#exemploRapido") === null && await s.p.$("#btnExemplo") !== null, "sumário: no se duplica el botón (ya tenía el suyo)");
+  ok(await s.p.$("#exemploRapido") === null && await s.p.$(".estruturas [data-estrutura]") !== null, "sumário: no se duplica el botón (ya tiene las estructuras prontas)");
   await s.ctx.close();
 }
 

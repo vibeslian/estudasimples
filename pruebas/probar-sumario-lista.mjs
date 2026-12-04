@@ -16,6 +16,36 @@ const texto = (id = "sheetSumario1") => page.evaluate((id) => document.getElemen
 // 1) vacío: la vista previa muestra un ejemplo en gris
 marca((await badges()) === "" && /INTRODUÇÃO/.test(await texto()) && (await page.evaluate(() => document.querySelectorAll("#sheetSumario1 p.fantasma").length)) > 3, "sin ítems: la vista previa muestra un ejemplo en gris");
 
+// 1b) estructura lista con un clic (lista vacía: sin preguntar)
+const pos = await page.evaluate(() => { const e = document.querySelector(".estruturas"), f = document.getElementById("form"); return { arriba: f.firstElementChild === e, y: Math.round(e.getBoundingClientRect().top) }; });
+marca(pos.arriba && pos.y < 900, `los 3 botones de estructura son lo primero del formulario y se ven sin bajar (y=${pos.y})`);
+await page.$eval('[data-estrutura="artigo"]', (e) => e.click());
+marca((await badges()) === "1 | 2 | 3 | 4 | 5 | sem nº" && (await page.$eval("#estruturaConfirma", (e) => e.hidden)), `artigo: 6 ítems sin preguntar (${await badges()})`);
+marca(/6 itens/.test(await page.$eval("#estruturaInfo", (e) => e.textContent)) && /revista normalmente não tem sumário/.test(await page.$eval("#estruturaInfo", (e) => e.textContent)), "artigo: avisa que en revista normalmente no lleva sumário");
+marca(await page.evaluate(() => document.activeElement.id) === "sumTitulo-0", "después de la estructura, el foco va al primer título");
+marca(/1INTRODUÇÃO/.test(await texto()) && /REFERÊNCIAS/.test(await texto()) && !(await page.evaluate(() => document.querySelectorAll("#sheetSumario1 p.fantasma").length)), "la vista previa muestra la estructura (ya no el ejemplo en gris)");
+// con ítems: pregunta antes de cambiar
+await page.$eval('[data-estrutura="escolar"]', (e) => e.click());
+marca(!(await page.$eval("#estruturaConfirma", (e) => e.hidden)) && /6 itens/.test(await page.$eval("#estruturaPergunta", (e) => e.textContent)) && (await badges()).split(" | ").length === 6, "con ítems: pregunta antes de cambiar y no toca la lista");
+marca(await page.evaluate(() => document.activeElement.id) === "estruturaTrocar", "el foco va al botón «Trocar a lista»");
+await clic("estruturaCancelar");
+marca((await page.$eval("#estruturaConfirma", (e) => e.hidden)) && (await badges()).split(" | ").length === 6 && (await page.evaluate(() => document.activeElement.dataset.estrutura)) === "escolar", "Cancelar: deja la lista igual y devuelve el foco al botón");
+await page.$eval('[data-estrutura="tcc"]', (e) => e.click());
+await clic("addRef");
+marca((await page.$eval("#estruturaConfirma", (e) => e.hidden)) && (await badges()).split(" | ").length === 7, "si la lista cambia con la pregunta abierta, la pregunta se cierra (no queda con el número viejo)");
+await accion(6, "remove");
+marca(await page.$eval("#estruturaTrocar", (e) => e.getAttribute("aria-describedby") === "estruturaPergunta"), "el botón «Trocar a lista» lleva la pregunta como descripción (lector de pantalla)");
+await page.$eval('[data-estrutura="tcc"]', (e) => e.click());
+await clic("estruturaTrocar");
+marca((await badges()) === "1 | 1.1 | 1.1.1 | 1.1.2 | 1.2 | 2 | 2.1 | 2.2 | 3 | 4 | 5 | sem nº", `TCC completo: 12 ítems con objetivos y subniveles (${await badges()})`);
+marca((await page.evaluate(() => [...document.querySelectorAll(".sum-pag")].every((e) => e.value === ""))), "las páginas quedan en blanco para que el estudiante las complete");
+await page.$eval('[data-estrutura="escolar"]', (e) => e.click());
+await clic("btnNova");
+marca((await badges()) === "" && (await page.$eval("#estruturaConfirma", (e) => e.hidden)), "Novo sumário limpia la lista y cierra la pregunta pendiente");
+await page.$eval('[data-estrutura="escolar"]', (e) => e.click());
+marca((await titulos()) === "Introdução | Desenvolvimento | Conclusão | Referências", `trabalho escolar: ${await titulos()}`);
+await clic("btnNova");
+
 // 2) agregar y numerar
 await clic("addSecao"); await insumo("#sumTitulo-0", "Introdução"); await insumo(".sum-item[data-i='0'] .sum-pag", "7");
 await clic("addSubsecao"); await insumo("#sumTitulo-1", "Contexto");
@@ -87,8 +117,6 @@ marca((await titulos()) === "INTRODUÇÃO | Contexto | DESENVOLVIMENTO" && /3 it
 marca((await badges()) === "1 | 1.1 | 2", `pegar: niveles por recuo y por número (${await badges()})`);
 await page.evaluate(() => { document.getElementById("colarLista").value = "Resumo\nAgradecimentos"; }); await clic("btnColarAdd");
 marca(/pré-textuais/.test(await page.$eval("#colarInfo", (e) => e.textContent)) && (await titulos()) === "INTRODUÇÃO | Contexto | DESENVOLVIMENTO", "solo pré-textuais: no agrega nada y lo explica");
-await clic("btnExemplo");
-marca((await page.evaluate(() => document.querySelectorAll(".sum-item").length)) === 10, "estructura de ejemplo: se agrega al final (3 + 7)");
 
 await page.evaluate(() => { document.getElementById("colarLista").value = ["1 Capítulo um ..... 5", "  Seção sem número", "    Subseção sem número", "2 Capítulo dois ..... 9", "  Outra seção"].join("\n"); });
 await clic("btnColarSub");

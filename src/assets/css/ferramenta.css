@@ -150,6 +150,31 @@ dialog.zoom::backdrop { background: rgba(34, 54, 43, .6); }
 .btn-icone { min-width: 44px; padding: 8px 10px; font-size: 1.05rem; line-height: 1; }
 .btn-icone:disabled { opacity: .35; cursor: default; }
 .sum-adicionar { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+
+/* Sumário: "Comece com uma estrutura pronta" (um clique monta a lista). Sem deslocamento, como os outros botões da ferramenta. */
+.estruturas { margin: 0 0 24px; padding: 16px 16px 12px; border: 1px solid var(--salvia-200); border-radius: var(--raio-pequeno);
+  background: linear-gradient(160deg, var(--acento-claro) 0%, var(--superficie) 55%, var(--salvia-50) 100%); box-shadow: var(--sombra); }
+.estruturas-titulo { margin: 0; font-size: 1.2rem; }
+.estruturas-dica { margin: 4px 0 12px; font-size: .95rem; color: var(--texto-suave); }
+.estruturas-botoes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.btn-estrutura { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-height: 104px; padding: 12px; text-align: left;
+  font: inherit; color: var(--texto); background: var(--superficie); border: 2px solid var(--salvia-200); border-radius: 12px; cursor: pointer;
+  box-shadow: 0 1px 2px rgba(34, 54, 43, .08); }
+.btn-estrutura svg { width: 30px; height: 30px; color: var(--acento-texto); flex: none; }
+.btn-estrutura-nome { font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.02rem; line-height: 1.2; }
+.btn-estrutura-info { font-size: .85rem; color: var(--texto-suave); }
+.btn-estrutura:hover { border-color: var(--principal); background: var(--salvia-50); }
+.btn-estrutura:active { background: var(--salvia-100); }
+.btn-estrutura:focus-visible { outline: 3px solid var(--principal); outline-offset: 2px; }
+.estrutura-confirma { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--superficie); border: 1px solid var(--acento); }
+.estrutura-confirma[hidden] { display: none; }
+.estrutura-confirma p { flex: 1 1 100%; margin: 0; font-weight: 600; }
+@media (max-width: 420px) {
+  .estruturas { padding: 14px 12px 10px; }
+  .estruturas-botoes { gap: 8px; }
+  .btn-estrutura { padding: 10px 8px; min-height: 96px; }
+  .btn-estrutura-nome { font-size: .95rem; }
+}
 .linha-sumario { position: relative; }
 
 /* Sumário em computador largo: cada item numa só linha (número, título, página, tipo e botões), para uma lista de 20 ou 30 títulos não ficar tão comprida.

@@ -35,6 +35,34 @@
   <div class="tool-grid">
     <section id="painelForm" class="painel ativo cartao" aria-label="Dados do sumário">
       <form id="form" autocomplete="off" novalidate>
+        <div class="estruturas" role="group" aria-labelledby="estruturasTitulo">
+          <h2 class="estruturas-titulo" id="estruturasTitulo">Comece com uma estrutura pronta</h2>
+          <p class="estruturas-dica">Um clique monta o sumário. Depois é só trocar os títulos e preencher as páginas.</p>
+          <div class="estruturas-botoes">
+            <button type="button" class="btn-estrutura" data-estrutura="tcc">
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 6 3 12.5 16 19l13-6.5L16 6Z" fill="currentColor" opacity=".18"/><path d="M16 6 3 12.5 16 19l13-6.5L16 6Z M8 15v6.5c0 2 3.6 4 8 4s8-2 8-4V15 M29 12.5v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+              <span class="btn-estrutura-nome">TCC completo</span>
+              <span class="btn-estrutura-info">12 itens</span>
+            </button>
+            <button type="button" class="btn-estrutura" data-estrutura="artigo">
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M8 4h11l6 6v18H8Z" fill="currentColor" opacity=".18"/><path d="M8 4h11l6 6v18H8Z M19 4v6h6 M12 15h9 M12 19h9 M12 23h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+              <span class="btn-estrutura-nome">Artigo científico</span>
+              <span class="btn-estrutura-info">6 itens</span>
+            </button>
+            <button type="button" class="btn-estrutura" data-estrutura="escolar">
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="7" y="4" width="18" height="24" rx="2" fill="currentColor" opacity=".18"/><path d="M9 4h14a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M11 4v24 M15 11h6 M15 15h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+              <span class="btn-estrutura-nome">Trabalho escolar</span>
+              <span class="btn-estrutura-info">4 itens</span>
+            </button>
+          </div>
+          <div class="estrutura-confirma" id="estruturaConfirma" role="group" aria-labelledby="estruturaPergunta" hidden>
+            <p id="estruturaPergunta"></p>
+            <button type="button" class="btn btn-acento btn-pequeno" id="estruturaTrocar" aria-describedby="estruturaPergunta">Trocar a lista</button>
+            <button type="button" class="btn btn-pequeno" id="estruturaCancelar">Cancelar</button>
+          </div>
+          <p class="dica-campo" id="estruturaInfo" role="status" aria-live="polite"></p>
+        </div>
+
 {{include:form-fonte}}
 
         <h2 class="titulo-form titulo-form--primeiro">Itens do sumário</h2>
@@ -60,7 +88,6 @@
             <div class="sum-adicionar">
               <button type="button" class="btn btn-pequeno" id="btnColarSub">Substituir a lista</button>
               <button type="button" class="btn btn-pequeno" id="btnColarAdd">Adicionar ao final</button>
-              <button type="button" class="btn btn-pequeno" id="btnExemplo">Inserir uma estrutura de exemplo</button>
             </div>
             <p class="dica-campo" id="colarInfo" role="status" aria-live="polite"></p>
           </div>
@@ -201,7 +228,7 @@
       <section id="passo-a-passo">
         <h2 class="revelar">Como fazer o sumário ABNT, passo a passo</h2>
         <ol class="passos revelar">
-          <li><div><h3>Liste as partes do trabalho</h3><p>Clique em "+ Seção" para cada título principal e em "+ Subseção" para os que ficam dentro dele. Se você já tem a lista pronta, cole tudo de uma vez em "Colar uma lista de títulos".</p></div></li>
+          <li><div><h3>Liste as partes do trabalho</h3><p>O jeito mais rápido é clicar em uma estrutura pronta ("TCC completo", "Artigo científico" ou "Trabalho escolar") e trocar os títulos pelos seus. Também dá para montar item por item, com "+ Seção" e "+ Subseção", ou colar a lista inteira em "Colar uma lista de títulos".</p></div></li>
           <li><div><h3>Confira os níveis</h3><p>Use as setas para mudar a ordem e os botões de nível para transformar um item em subseção (ou o contrário). A numeração se refaz sozinha.</p></div></li>
           <li><div><h3>Preencha as páginas</h3><p>Escreva a página em que cada parte começa, como aparece no trabalho pronto. Dá para baixar com as páginas em branco e completar no Word depois.</p></div></li>
           <li><div><h3>Baixe</h3><p>PDF para entregar ou Word para ajustar. Se o seu trabalho pede capa, folha de rosto e sumário no mesmo arquivo, marque as caixas "Baixar no mesmo arquivo".</p></div></li>
@@ -278,7 +305,7 @@
       {{GUIAS_DA_FERRAMENTA:sumario}}
 
       <section id="fontes" class="artigo-meta">
-        <p>Atualizado em 15 de outubro de 2026. Para escrever esta página, li o texto da ABNT NBR 6027:2012, da NBR 6024:2012 e da NBR 14724:2024, e manuais de normalização de bibliotecas universitárias de 2025 e 2026, como os da <a href="https://www.bbt.ufv.br/wp-content/uploads/2025/02/Normalizacao-de-trabalhos-academicos-2025-UFV.pdf" rel="noopener" target="_blank">UFV</a> e da <a href="https://portal.uern.br/dsib/wp-content/uploads/sites/2/2025/02/MANUAL-DE-NORMALIZACAO-SIBUERN-2025.pdf" rel="noopener" target="_blank">UERN</a>.</p>
+        <p>Atualizado em 4 de dezembro de 2026. Para escrever esta página, li o texto da ABNT NBR 6027:2012, da NBR 6024:2012 e da NBR 14724:2024, e manuais de normalização de bibliotecas universitárias de 2025 e 2026, como os da <a href="https://www.bbt.ufv.br/wp-content/uploads/2025/02/Normalizacao-de-trabalhos-academicos-2025-UFV.pdf" rel="noopener" target="_blank">UFV</a> e da <a href="https://portal.uern.br/dsib/wp-content/uploads/sites/2/2025/02/MANUAL-DE-NORMALIZACAO-SIBUERN-2025.pdf" rel="noopener" target="_blank">UERN</a>.</p>
         <p>As normas são documentos pagos da ABNT. Aqui eu explico, com palavras minhas, o que importa para o sumário. O Estuda Simples não tem ligação com a ABNT, e na dúvida o manual da sua faculdade manda.</p>
       </section>
 

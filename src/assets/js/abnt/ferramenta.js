@@ -2,7 +2,7 @@
 // As três páginas usam este mesmo arquivo; <body data-modo="capa|folha|sumario"> diz qual está aberta.
 import {
   montaCapa, montaFolha, montaSumario, textoNatureza, ESTILO_PADRAO, TAMANHO_TITULO_PADRAO, TIPOS_TRABALHO,
-  ESTILO_NIVEL_PADRAO, NIVEIS_SUMARIO, TIPOS_ITEM, numeraSumario, interpretaLista, sumarioDeExemplo,
+  ESTILO_NIVEL_PADRAO, NIVEIS_SUMARIO, TIPOS_ITEM, numeraSumario, interpretaLista, estruturaSumario, ESTRUTURAS_SUMARIO,
 } from "./modelo.js";
 import { calculaLayout } from "./layout.js";
 import { calculaSumario } from "./sumario.js";
@@ -241,6 +241,8 @@ function nivelMaximo(nums, i) {
 function renderLista(foco) {
   const cont = $("listaSumario");
   if (!cont) return;
+  // a lista mudou (item adicionado, removido, movido, colado...): uma pergunta "Trocar a lista?" aberta ficaria com o número antigo
+  if (estruturaPendente) { estruturaPendente = null; $("estruturaConfirma").hidden = true; }
   cont.textContent = "";
   cont.setAttribute("role", sumarioEstado.entradas.length ? "list" : "group"); // uma lista vazia não pode ter role=list sem itens
   const nums = numeraSumario(sumarioEstado.entradas);
@@ -400,12 +402,33 @@ function colar(substitui) {
   info.textContent = `${entradas.length} ${entradas.length === 1 ? "item adicionado" : "itens adicionados"}.` + (ignorados.length ? ` Não entraram, por serem elementos pré-textuais: ${ignorados.join(", ")}.` : "") + " Confira os níveis e as páginas.";
   render();
 }
-function inserirExemplo() {
-  const novos = sumarioDeExemplo();
-  sumarioEstado.entradas = sumarioEstado.entradas.concat(novos);
-  renderLista({ i: sumarioEstado.entradas.length - novos.length, acao: "titulo" });
-  $("colarInfo").textContent = "Estrutura de exemplo adicionada. Troque os títulos e as páginas pelos do seu trabalho.";
+/* "Comece com uma estrutura pronta": um clique monta a lista (se já há itens, pergunta antes de trocar) */
+let estruturaPendente = null;
+function aplicaEstrutura(id) {
+  const novos = estruturaSumario(id);
+  sumarioEstado.entradas = novos;
+  estruturaPendente = null;
+  $("estruturaConfirma").hidden = true;
+  renderLista({ i: 0, acao: "titulo" });
+  $("estruturaInfo").textContent = `Estrutura de ${ESTRUTURAS_SUMARIO[id].nome} pronta, com ${novos.length} itens. Troque os títulos pelos do seu trabalho, apague o que não usar e preencha as páginas.` + (id === "artigo" ? " Artigo publicado em revista normalmente não tem sumário; use se o professor ou a faculdade pedir." : "");
   render();
+}
+function pedeEstrutura(id) {
+  if (!ESTRUTURAS_SUMARIO[id]) return;
+  const n = sumarioEstado.entradas.length;
+  if (!n) { aplicaEstrutura(id); return; }
+  estruturaPendente = id;
+  $("estruturaInfo").textContent = "";
+  $("estruturaPergunta").textContent = `Sua lista já tem ${n} ${n === 1 ? "item" : "itens"}. Trocar tudo pela estrutura de ${ESTRUTURAS_SUMARIO[id].nome}?`;
+  $("estruturaConfirma").hidden = false;
+  $("estruturaTrocar").focus();
+}
+function cancelaEstrutura() {
+  const id = estruturaPendente;
+  estruturaPendente = null;
+  $("estruturaConfirma").hidden = true;
+  const b = document.querySelector(`[data-estrutura="${id}"]`);
+  if (b) b.focus();
 }
 
 /* ---------- Prévia ---------- */
@@ -766,6 +789,9 @@ function novaCapa() {
   if (MODO === "sumario") {
     // limpa só a lista de itens: os dados, o estilo e o logo ficam
     sumarioEstado.entradas = [];
+    estruturaPendente = null;
+    $("estruturaConfirma").hidden = true;
+    $("estruturaInfo").textContent = "";
     renderLista(null);
     render();
     mensagem("Pronto! A lista do sumário foi limpa. Adicione os itens do novo trabalho.");
@@ -819,7 +845,14 @@ if (lista) {
   $("addAnexo").addEventListener("click", () => adicionaItem({ tipo: "anexo", titulo: "", pagina: "" }));
   $("btnColarSub").addEventListener("click", () => colar(true));
   $("btnColarAdd").addEventListener("click", () => colar(false));
-  $("btnExemplo").addEventListener("click", inserirExemplo);
+  document.querySelectorAll("[data-estrutura]").forEach((b) => {
+    const est = ESTRUTURAS_SUMARIO[b.dataset.estrutura];
+    const info = b.querySelector(".btn-estrutura-info");
+    if (est && info) info.textContent = `${est.itens.length} itens`; // o número no botão sempre igual ao da lista
+    b.addEventListener("click", () => pedeEstrutura(b.dataset.estrutura));
+  });
+  $("estruturaTrocar").addEventListener("click", () => { if (estruturaPendente) aplicaEstrutura(estruturaPendente); });
+  $("estruturaCancelar").addEventListener("click", cancelaEstrutura);
 }
 $("form").addEventListener("input", (e) => {
   const alvo = e.target;
