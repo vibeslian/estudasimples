@@ -1566,5 +1566,46 @@
       }
     ],
     "publicado": "2026-10-29"
+  },
+  {
+    "slug": "quanto-custa-formatar-tcc",
+    "prioridade": 20,
+    "categoria": "Formatação do trabalho",
+    "rotulo": "Quanto custa formatar um TCC",
+    "ferramentas": [],
+    "titulo": "Quanto custa formatar um TCC em 2026? Tabela e calculadora",
+    "h1": "Quanto custa formatar um TCC em 2026?",
+    "descricao": "Formatar um TCC custa de R$ 1 a R$ 5 por página: de R$ 30 a R$ 150 com 30 páginas. Veja a tabela de preços de 2026 e calcule o valor do seu.",
+    "lead": "Só a formatação ABNT sai de R$ 1 a R$ 5 por página. Coloque as páginas do seu trabalho e veja quanto custa no mercado e comigo.",
+    "resumoIndice": "A faixa de preço do mercado em 2026, uma calculadora por número de páginas e o que conferir antes de pagar.",
+    "metaTexto": "Preços vistos em 7 serviços em 1º/12/2026",
+    "atualizado": "2026-12-04",
+    "publicado": "2026-12-04",
+    "ferramenta": {
+      "selo": "Serviço",
+      "nome": "Formatação ABNT do seu TCC",
+      "texto": "Eu formato o trabalho inteiro nas normas da ABNT, com preço fechado e prévia antes de você pagar. Eu não mudo uma palavra do seu texto.",
+      "botao": "Ver a formatação de TCC",
+      "url": "/formatacao-abnt-tcc/"
+    },
+    "relacionadas": [
+      "normas-abnt-tcc",
+      "margens-abnt",
+      "normas-abnt-no-word"
+    ],
+    "fontes": [
+      {
+        "titulo": "Código de Defesa do Consumidor (Lei 8.078/1990), art. 6º, III: informação clara sobre o preço",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm"
+      },
+      {
+        "titulo": "Decreto 5.903/2006, art. 2º: o preço de produtos e serviços deve ser informado com correção e clareza",
+        "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2006/decreto/d5903.htm"
+      },
+      {
+        "titulo": "UFV, Normalização de trabalhos acadêmicos (2025), com a NBR 14724:2024",
+        "url": "https://www.bbt.ufv.br/wp-content/uploads/2025/02/Normalizacao-de-trabalhos-academicos-2025-UFV.pdf"
+      }
+    ]
   }
 ]

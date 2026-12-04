@@ -187,7 +187,7 @@ function render(text, origem = "servico", rel = "") {
     .replace(/\{\{FAQ_HTML:([\w-]+)\}\}/g, (_, n) => faq(n).html)
     .replace(/\{\{FAQ_JSONLD:([\w-]+)\}\}/g, (_, n) => faq(n).jsonld)
     .replace(/[{][{]ESPACO:([a-z0-9-]+)[}][}]/g, (_, slot) => conexoes.espaco(slot))
-    .replace(/[{][{]GUIA_(HEAD|HERO|FERRAMENTA|RELACIONADAS|FONTES|AFILIADOS)[}][}]/g, (_, k) => { if (!guia) throw new Error(`{{GUIA_${k}}} só vale dentro de src/guias/<guia>/index.html (${rel})`); return gb[{ HEAD: "head", HERO: "hero", FERRAMENTA: "ferramenta", RELACIONADAS: "relacionadas", FONTES: "fontes", AFILIADOS: "afiliados" }[k]](guia); })
+    .replace(/[{][{]GUIA_(HEAD|HERO|META|FERRAMENTA|RELACIONADAS|FONTES|AFILIADOS)[}][}]/g, (_, k) => { if (!guia) throw new Error(`{{GUIA_${k}}} só vale dentro de src/guias/<guia>/index.html (${rel})`); return gb[{ HEAD: "head", HERO: "hero", META: "meta", FERRAMENTA: "ferramenta", RELACIONADAS: "relacionadas", FONTES: "fontes", AFILIADOS: "afiliados" }[k]](guia); })
     .replace(/[{][{]GUIAS_DA_FERRAMENTA:([a-z0-9-]+)[}][}]/g, (_, id) => gb.daFerramenta(id))
     .split("{{GUIAS_LISTA}}").join(gb.lista())
     .replace(/[{][{]GUIAS_DESTAQUE:([0-9]+)[}][}]/g, (_, n) => gb.destaque(Number(n)))

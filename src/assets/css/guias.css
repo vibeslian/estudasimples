@@ -3,7 +3,7 @@
 
 /* ---------- topo ---------- */
 .migalhas { margin: 0 0 14px; font-size: .9rem; }
-.migalhas ol { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 0; padding: 0; list-style: none; color: var(--texto-suave); }
+.migalhas ol { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0; padding: 0; list-style: none; color: var(--texto-suave); }
 .migalhas li + li::before { content: "›"; margin-right: 6px; }
 .migalhas a { display: inline-block; padding: 9px 4px; color: var(--principal); font-weight: 700; }
 .guia-meta { margin: 14px 0 0; font-size: .92rem; color: var(--texto-suave); }

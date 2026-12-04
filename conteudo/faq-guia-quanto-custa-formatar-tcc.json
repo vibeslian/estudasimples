@@ -1,0 +1,40 @@
+[
+  {
+    "p": "Quanto custa formatar um TCC nas normas da ABNT?",
+    "r": [
+      "Olhei 7 serviços que mostravam o preço no próprio site em 1º/12/2026. Nos 5 que cobravam só a formatação, o preço ia de R$ 1 a R$ 5 por página: um TCC de 30 páginas fica entre R$ 30 e R$ 150, e um de 60 páginas, entre R$ 60 e R$ 300. Com revisão de português junto, o preço sobe bastante: de R$ 149 a R$ 300 para 30 páginas."
+    ]
+  },
+  {
+    "p": "Quanto cobrar por página na formatação ABNT?",
+    "r": [
+      "Hoje, quem formata cobra de R$ 1 a R$ 5 por página, só pela formatação. O valor costuma subir quando o trabalho segue um manual próprio da faculdade, quando é preciso conferir citações e referências uma por uma e quando o prazo é curto. Seja você quem contrata ou quem faz o serviço, combine antes o que está incluído e qual é o preço final, para não haver surpresa no fim."
+    ]
+  },
+  {
+    "p": "Vale a pena pagar para formatar o TCC?",
+    "r": [
+      "Depende do seu tempo e do tamanho do trabalho. Se faltam poucos dias para a entrega, o TCC é longo ou a faculdade tem um manual cheio de detalhes, pagar pode poupar horas de ajustes. Se você tem tempo e o modelo da faculdade em mãos, dá para fazer sozinho com os guias e os geradores grátis deste site.",
+      "Formatação certa não garante nota: ela evita que o trabalho volte por causa da forma."
+    ]
+  },
+  {
+    "p": "Pagar alguém para formatar o TCC é plágio?",
+    "r": [
+      "Formatar é ajustar a forma: margens, fonte, espaçamento, sumário, numeração e o jeito de escrever citações e referências. O texto continua sendo seu, por isso não é plágio.",
+      "É diferente de pagar alguém para escrever o trabalho e entregá-lo como seu: isso é fraude acadêmica e pode levar às punições previstas no regulamento da sua instituição. Na dúvida, pergunte ao orientador se a faculdade pede que você informe a ajuda que recebeu."
+    ]
+  },
+  {
+    "p": "Dá para formatar o TCC sozinho e de graça?",
+    "r": [
+      "Dá. Os guias de <a href=\"/guias/margens-abnt/\">margens</a>, de <a href=\"/guias/fonte-e-espacamento-abnt/\">fonte e espaçamento</a> e de <a href=\"/guias/sumario-automatico-word/\">sumário automático no Word</a> mostram o passo a passo, e os geradores de <a href=\"/gerador-de-capa-abnt/#origem=guia-quanto-custa-formatar-tcc\">capa</a>, de <a href=\"/gerador-de-folha-de-rosto-abnt/#origem=guia-quanto-custa-formatar-tcc\">folha de rosto</a>, de <a href=\"/gerador-de-sumario-abnt/#origem=guia-quanto-custa-formatar-tcc\">sumário</a> e de <a href=\"/gerador-de-referencias-abnt/#origem=guia-quanto-custa-formatar-tcc\">referências</a> fazem essas partes sem custo. O que mais toma tempo costuma ser conferir as citações e as referências do trabalho inteiro."
+    ]
+  },
+  {
+    "p": "Por que alguns serviços não mostram o preço no site?",
+    "r": [
+      "Alguns só passam o valor pelo WhatsApp, depois de ver o arquivo. Cada trabalho é diferente, mas assim fica difícil comparar. O Código de Defesa do Consumidor garante o direito à informação clara sobre o preço: antes de mandar o arquivo ou de pagar, peça o valor final por escrito, com o que está incluído e o prazo."
+    ]
+  }
+]

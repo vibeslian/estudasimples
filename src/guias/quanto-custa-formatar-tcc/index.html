@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  {{include:head-common}}
+  {{GUIA_HEAD}}
+  <link rel="stylesheet" href="/assets/css/quanto-custa.css?v={{BUILD}}">
+  {{FAQ_JSONLD:guia-quanto-custa-formatar-tcc}}
+</head>
+<body class="guia guia-preco">
+<!-- Topo próprio (direção B escolhida pelo Lian em 4/12/2026): a calculadora fica no topo, ao lado da resposta. -->
+<div class="hero hero--compacto">
+  {{include:manchas}}
+  {{include:header}}
+  <div class="container hero-conteudo">
+    <nav class="migalhas" aria-label="Você está em">
+      <ol><li><a href="/">Início</a></li><li><a href="/guias/">Guias</a></li><li aria-current="page">Quanto custa formatar um TCC</li></ol>
+    </nav>
+    <div class="preco-painel">
+      <div class="preco-intro">
+        <span class="etiqueta">Guia de preços</span>
+        <h1>Quanto custa formatar um TCC em 2026?</h1>
+        <p class="preco-resposta">De <strong>R$&nbsp;1 a R$&nbsp;5 por página</strong>, só a formatação. Um TCC de 30 páginas fica entre R$&nbsp;30 e R$&nbsp;150. Coloque as páginas do seu trabalho e veja o seu.</p>
+        <ul class="preco-checks">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg>Preços de 7 serviços, vistos em 1º/12/2026</li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg>Sem cadastro: a conta é feita no seu aparelho</li>
+        </ul>
+        {{GUIA_META}}
+      </div>
+
+      <form class="preco-calc" id="calcular" aria-labelledby="calc-titulo" novalidate
+        data-normal30="{{PRECO_ATE30_NUM}}" data-normal60="{{PRECO_31A60_NUM}}"
+        data-vigente30="{{PRECO_VIGENTE_ATE30_NUM}}" data-vigente60="{{PRECO_VIGENTE_31A60_NUM}}">
+        <h2 id="calc-titulo" class="sr-only">Calculadora do preço da formatação</h2>
+        <div class="preco-paginas">
+          <label for="pagsRange">Páginas do trabalho</label>
+          <label class="sr-only" for="pagsNum">Número de páginas (digite)</label>
+          <input id="pagsNum" class="preco-num" type="number" inputmode="numeric" min="1" max="999" step="1" value="30">
+        </div>
+        <input id="pagsRange" class="preco-range" type="range" min="5" max="100" step="1" value="30" aria-describedby="pagsEscala">
+        <p class="preco-escala" id="pagsEscala"><span>5 páginas</span><span>100 ou mais</span></p>
+
+        <div class="preco-cartoes">
+          <div class="preco-cartao preco-cartao--mercado">
+            <p class="preco-cartao-rotulo">No mercado</p>
+            <p class="preco-cartao-valor" id="faixa">R$&nbsp;30 a R$&nbsp;150</p>
+            <p class="preco-cartao-nota">só formatação, de R$&nbsp;1 a R$&nbsp;5 por página</p>
+          </div>
+          <div class="preco-cartao preco-cartao--meu">
+            <p class="preco-cartao-rotulo">Comigo</p>
+            <p class="preco-cartao-valor"><s id="riscado"<!--LANC:OFF--> hidden<!--/LANC:OFF-->><span class="sr-only">de </span>{{PRECO_ATE30}}</s> <span id="total"><!--LANC:ON--><span class="sr-only">por </span><!--/LANC:ON-->{{PRECO_VIGENTE_ATE30}}</span></p>
+            <p class="preco-cartao-nota" id="porPagina">sai a {{LANC_PAG_ATE30}} por página</p>
+          </div>
+        </div>
+
+        <div class="preco-barra" aria-hidden="true">
+          <span class="preco-marca" id="marca"></span>
+        </div>
+        <p class="preco-barra-pontas" aria-hidden="true"><span id="pontaMin">R$&nbsp;30</span><span id="pontaMax">R$&nbsp;150</span></p>
+
+        <p class="preco-leitura" id="leitura" aria-live="polite">Abaixo do meio do mercado para esse tamanho, com prévia antes de pagar.</p>
+        <a class="btn btn-acento btn-grande preco-botao" id="botaoPedir" href="/pedir-formatacao/?pacote=formatacao"><span>Pedir a formatação por <span id="botaoValor">{{PRECO_VIGENTE_ATE30}}</span></span></a>
+<!--LANC:ON-->
+        <p class="preco-calc-nota">Preço de lançamento, por tempo limitado. Vale para o pacote Formatação ABNT até 60 páginas.</p>
+<!--/LANC:ON-->
+      </form>
+    </div>
+  </div>
+</div>
+
+<main id="conteudo">
+<div class="container conteudo-capa">
+  <div class="conteudo-grade">
+    <article class="artigo">
+
+      <nav class="indice-guia" aria-label="Neste guia">
+        <strong>Neste guia</strong>
+        <ol>
+          <li><a href="#tabela">Tabela de preços (dezembro de 2026)</a></li>
+          <li><a href="#como-pesquisei">Como pesquisei estes preços</a></li>
+          <li><a href="#o-que-inclui">O que a formatação inclui</a></li>
+          <li><a href="#preco-sobe">O que faz o preço subir</a></li>
+          <li><a href="#cuidado">Cuidado antes de pagar</a></li>
+          <li><a href="#perguntas-frequentes">Perguntas frequentes</a></li>
+        </ol>
+      </nav>
+
+      <section id="tabela">
+        <h2>Tabela de preços de formatação de TCC (dezembro de 2026)</h2>
+        <p>O preço total de um TCC de 30 e de 60 páginas, pelo que cada tipo de serviço mostrava no próprio site em 1º de dezembro de 2026.</p>
+        <div class="rolavel" role="region" tabindex="0" aria-label="Tabela de preços de formatação de TCC">
+          <table class="tabela-guia tabela-precos">
+            <caption>Preço de um TCC de 30 e de 60 páginas, por tipo de serviço</caption>
+            <thead><tr><th scope="col">Tipo de serviço</th><th scope="col">30 páginas</th><th scope="col">60 páginas</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Só formatação</th><td>R$&nbsp;30 a R$&nbsp;150</td><td>R$&nbsp;60 a R$&nbsp;300</td></tr>
+              <tr><th scope="row">Formatação + revisão de português</th><td>R$&nbsp;149 a R$&nbsp;300</td><td>R$&nbsp;474<span aria-hidden="true">*</span> a R$&nbsp;600</td></tr>
+              <tr class="tabela-precos-meu"><th scope="row">Estuda Simples (só formatação, preço fechado)</th><td><!--LANC:ON--><s><span class="sr-only">de </span>{{PRECO_ATE30}}</s> <span class="sr-only">por </span><!--/LANC:ON--><strong>{{PRECO_VIGENTE_ATE30}}</strong></td><td><!--LANC:ON--><s><span class="sr-only">de </span>{{PRECO_31A60}}</s> <span class="sr-only">por </span><!--/LANC:ON--><strong>{{PRECO_VIGENTE_31A60}}</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tabela-nota"><!--LANC:ON-->O meu preço é o de lançamento, por tempo limitado; o normal é {{PRECO_ATE30}} até 30 páginas e {{PRECO_31A60}} até 60 páginas. <!--/LANC:ON-->* Um dos serviços mostra o preço «a partir de»; aqui está o valor mínimo dele. Os preços dos outros serviços mudam com o tempo: confira no site de cada um antes de contratar.</p>
+      </section>
+
+      <section id="como-pesquisei">
+        <h2>Como pesquisei estes preços</h2>
+        <p>No dia 1º de dezembro de 2026, abri os sites de serviços de formatação que aparecem nas buscas por esse assunto. Entraram na tabela só os 7 que mostravam o preço de um TCC na própria página, por página ou por faixa de páginas: 5 cobravam só a formatação e 2 só vendiam formatação junto com revisão de português. Para cada um, fiz a conta de um trabalho de 30 e de um de 60 páginas.</p>
+        <p>Ficaram de fora os serviços que só passam o valor pelo WhatsApp e os sites de freelancers, onde o preço anunciado é o de um pacote básico, e não o de um TCC inteiro. Não cito os nomes porque a ideia é mostrar a faixa do mercado, e não comparar empresas.</p>
+      </section>
+
+      {{ESPACO:guia-meio-1}}
+
+      <section id="o-que-inclui">
+        <h2>O que a formatação inclui (e o que não inclui)</h2>
+        <p>Formatar é deixar a forma do trabalho como a ABNT e a sua faculdade pedem. Em geral, entra:</p>
+        <ul>
+          <li>margens, papel A4, fonte e espaçamento entre as linhas (veja o guia das <a href="/guias/margens-abnt/">margens ABNT</a>);</li>
+          <li>títulos numerados, numeração das páginas e sumário automático;</li>
+          <li>capa, folha de rosto e a ordem das partes do trabalho;</li>
+          <li>o jeito de escrever as citações no texto e a lista de referências no fim.</li>
+        </ul>
+        <p>Não entra mudar o seu texto. A revisão de português (gramática, ortografia, clareza) é outro serviço e custa mais: no serviço da pesquisa que cobra as duas coisas, a formatação com revisão custa o dobro da formatação sozinha. Escrever o trabalho por você também não é formatação, e não deve ser contratado.</p>
+      </section>
+
+      <section id="preco-sobe">
+        <h2>O que faz o preço subir</h2>
+        <ul>
+          <li><strong>Mais páginas:</strong> a maioria cobra por página ou por faixa de páginas.</li>
+          <li><strong>Manual próprio da faculdade:</strong> seguir um modelo diferente do padrão pode custar um pouco mais.</li>
+          <li><strong>Revisão de português junto:</strong> é o que mais pesa no preço final.</li>
+          <li><strong>Conferir citações e referências:</strong> ver se cada citação tem a sua referência, e o contrário, dá mais trabalho.</li>
+          <li><strong>Pressa:</strong> entrega em 24 horas costuma ter uma taxa a mais.</li>
+        </ul>
+      </section>
+
+      {{GUIA_FERRAMENTA}}
+
+      <section id="cuidado">
+        <h2>Cuidado antes de pagar</h2>
+        <p>Na pesquisa, alguns sinais apareceram mais de uma vez. Antes de mandar o arquivo ou de pagar, confira:</p>
+        <ul>
+          <li><strong>Preço que só aparece no WhatsApp:</strong> peça o valor final por escrito, com o que está incluído.</li>
+          <li><strong>"A partir de" sem o valor do seu trabalho:</strong> pergunte quanto fica com o número de páginas que você tem.</li>
+          <li><strong>Taxas que aparecem no fim:</strong> urgência e nota fiscal às vezes são cobradas à parte.</li>
+          <li><strong>Pagar tudo antes, sem ver nada:</strong> prefira quem mostra uma prévia do trabalho formatado.</li>
+          <li><strong>Oferta para escrever o TCC por você:</strong> isso não é formatação, e entregar um texto de outra pessoa como seu pode reprovar você.</li>
+        </ul>
+      </section>
+
+      {{ESPACO:guia-meio-2}}
+
+      <section id="perguntas-frequentes">
+        <h2>Perguntas frequentes sobre o preço da formatação</h2>
+        {{FAQ_HTML:guia-quanto-custa-formatar-tcc}}
+      </section>
+
+      <p>Se preferir fazer sozinho, comece pelas <a href="/guias/normas-abnt-tcc/">normas ABNT para TCC</a> e pelo guia de <a href="/guias/normas-abnt-no-word/">como configurar o Word</a>.</p>
+
+      {{GUIA_RELACIONADAS}}
+
+      {{GUIA_FONTES}}
+
+    </article>
+    <aside class="lateral" aria-label="Publicidade">
+      {{ESPACO:guia-lateral}}
+    </aside>
+  </div>
+</div>
+</main>
+{{include:footer}}
+<script type="module" src="/assets/js/quanto-custa.js?v={{BUILD}}"></script>
+</body>
+</html>

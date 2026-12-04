@@ -35,13 +35,13 @@ const todas = ["/", "/guias/", "/gerador-de-capa-abnt/", "/gerador-de-folha-de-r
 const html = {};
 for (const u of todas) html[u] = await leePagina(u);
 
-console.log("== A1) Las 34 guías (30 de ABNT + 4 de ENEM e escola) y el índice existen y están completos ==");
-marca(guias.length === 34 && ABNT.length === 30 && ENEM.length === 4, `guias.json tiene 34 guías: 30 de ABNT + 4 de «ENEM e escola» (${guias.length}: ${ABNT.length} + ${ENEM.length})`);
+console.log("== A1) Las 35 guías (31 de ABNT + 4 de ENEM e escola) y el índice existen y están completos ==");
+marca(guias.length === 35 && ABNT.length === 31 && ENEM.length === 4, `guias.json tiene 35 guías: 31 de ABNT + 4 de «ENEM e escola» (${guias.length}: ${ABNT.length} + ${ENEM.length})`);
 for (const g of guias) {
   const h = html[`/guias/${g.slug}/`];
   marca(!!h && !/\{\{[A-Za-z_:]/.test(h), `/guias/${g.slug}/ existe y no tiene marcas sin resolver`);
 }
-marca(!!html["/guias/"] && guias.every((g) => html["/guias/"].includes(`href="/guias/${g.slug}/"`)), "el índice /guias/ enlaza las 34 guías");
+marca(!!html["/guias/"] && guias.every((g) => html["/guias/"].includes(`href="/guias/${g.slug}/"`)), "el índice /guias/ enlaza las 35 guías");
 
 console.log("\n== A2) Títulos y descripciones únicos, de buen tamaño ==");
 const titulos = new Map(), descs = new Map();
@@ -126,7 +126,7 @@ console.log("\n== A6) La guía principal enlaza a las otras 28 de ABNT ==");
 {
   const h = html["/guias/normas-abnt/"] || "";
   const faltan = ABNT.filter((g) => g.slug !== "normas-abnt" && !h.includes(`href="/guias/${g.slug}/"`)).map((g) => g.slug);
-  marca(faltan.length === 0, `normas-abnt enlaza a las 28 guías de ABNT${faltan.length ? " (faltan: " + faltan.join(", ") + ")" : ""}`);
+  marca(faltan.length === 0, `normas-abnt enlaza a las 30 guías de ABNT${faltan.length ? " (faltan: " + faltan.join(", ") + ")" : ""}`);
 }
 
 {
@@ -177,7 +177,7 @@ console.log("\n== A8) Sitemap ==");
   const urls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const esperadas = ["/guias/", ...guias.map((g) => `/guias/${g.slug}/`)];
   const faltan = esperadas.filter((e) => !urls.some((u) => u.endsWith(e)));
-  marca(faltan.length === 0, `el sitemap incluye /guias/ y las 34 guías${faltan.length ? " (faltan: " + faltan.join(", ") + ")" : ""}`);
+  marca(faltan.length === 0, `el sitemap incluye /guias/ y las 35 guías${faltan.length ? " (faltan: " + faltan.join(", ") + ")" : ""}`);
   marca(new Set(urls).size === urls.length, `el sitemap no repite URLs (${urls.length})`);
 }
 

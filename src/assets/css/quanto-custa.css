@@ -1,0 +1,92 @@
+/* Guia «Quanto custa formatar um TCC em 2026» (direção B: calculadora no topo, num painel verde escuro).
+   Cores e fontes vêm de tokens.css. Sem animação: nada se move sozinho. */
+
+.guia-preco .hero--compacto .hero-conteudo { padding-block: clamp(12px, 2vw, 24px) clamp(32px, 5vw, 56px); }
+
+.preco-painel {
+  display: grid; gap: clamp(24px, 4vw, 44px); align-items: center;
+  padding: clamp(22px, 4vw, 44px);
+  border-radius: var(--raio);
+  background: radial-gradient(circle at 88% 8%, #4d7461 0%, var(--principal) 42%, var(--principal-escuro) 100%);
+  color: #fff;
+  box-shadow: 0 2px 4px rgba(34, 54, 43, .12), 0 24px 48px rgba(34, 54, 43, .22);
+}
+@media (min-width: 900px) { .preco-painel { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); } }
+
+.preco-intro .etiqueta { background: rgba(255, 255, 255, .14); color: #fff; }
+.preco-intro h1 { margin: 0 0 14px; color: #fff; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.08; text-wrap: balance; }
+.preco-resposta { margin: 0 0 18px; font-size: clamp(1.08rem, 2.2vw, 1.22rem); color: #e4ece3; max-width: 34rem; }
+.preco-resposta strong { color: #fff; }
+.preco-checks { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 8px; color: #e4ece3; font-size: .97rem; }
+.preco-checks li { display: flex; gap: 10px; align-items: flex-start; }
+.preco-checks svg { flex: none; margin-top: 2px; color: var(--acento-hover); }
+.preco-intro .guia-meta { margin: 0; color: #cfdccf; font-size: .9rem; }
+
+/* cartão branco da calculadora */
+.preco-calc {
+  min-width: 0; margin: 0; padding: clamp(18px, 3vw, 28px);
+  border-radius: 22px; background: var(--superficie); color: var(--texto);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
+}
+.preco-paginas { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 700; }
+.preco-paginas label { font-size: 1.05rem; }
+.preco-num {
+  width: 4.6em; min-height: 52px; padding: 4px 10px; text-align: center;
+  font: 900 1.9rem/1 var(--fonte-titulo); color: var(--principal-escuro);
+  border: 2px solid var(--borda-campo); border-radius: var(--raio-pequeno); background: var(--superficie);
+}
+.preco-num:focus-visible, .preco-range:focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; }
+/* barra deslizante própria: a parte já escolhida em coral, o resto em sálvia (--pct vem do JS) */
+.preco-range {
+  --pct: 26%;
+  display: block; width: 100%; height: 36px; margin: 10px 0 0; padding: 0;
+  -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer;
+}
+.preco-range::-webkit-slider-runnable-track {
+  height: 10px; border-radius: 999px;
+  background: linear-gradient(90deg, var(--acento) var(--pct), var(--salvia-200) var(--pct));
+}
+.preco-range::-moz-range-track { height: 10px; border-radius: 999px; background: var(--salvia-200); }
+.preco-range::-moz-range-progress { height: 10px; border-radius: 999px; background: var(--acento); }
+.preco-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 28px; height: 28px; margin-top: -9px;
+  border-radius: 50%; background: #fff; border: 4px solid var(--acento); box-shadow: 0 2px 6px rgba(34, 54, 43, .3);
+}
+.preco-range::-moz-range-thumb {
+  width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 4px solid var(--acento); box-shadow: 0 2px 6px rgba(34, 54, 43, .3);
+}
+.preco-escala { display: flex; justify-content: space-between; margin: 0 0 16px; font-size: .85rem; color: var(--texto-suave); }
+
+.preco-cartoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+.preco-cartao { padding: 14px 16px; border-radius: 16px; }
+.preco-cartao p { margin: 0; }
+.preco-cartao--mercado { background: var(--salvia-50); border: 1px solid var(--salvia-200); }
+.preco-cartao--meu { background: var(--acento-claro); }
+.preco-cartao-rotulo { font-size: .92rem; color: var(--texto-suave); }
+.preco-cartao--meu .preco-cartao-rotulo { color: var(--acento-escuro); font-weight: 700; }
+.preco-cartao-valor { margin-top: 2px !important; font: 800 1.3rem/1.25 var(--fonte-titulo); display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
+.preco-cartao-valor s { font: 500 .95rem var(--fonte-texto); color: var(--texto-suave); }
+.preco-cartao-nota { font-size: .85rem; color: var(--texto-suave); line-height: 1.4; margin-top: 2px !important; }
+
+.preco-barra { position: relative; height: 12px; margin: 0 13px; border-radius: 999px; background: linear-gradient(90deg, var(--salvia-200), var(--acento-claro)); }
+.preco-marca {
+  position: absolute; top: -7px; left: 50%; width: 26px; height: 26px; margin-left: -13px;
+  border-radius: 50%; background: var(--acento); border: 3px solid #fff; box-shadow: 0 2px 6px rgba(34, 54, 43, .35);
+}
+.preco-barra-pontas { display: flex; justify-content: space-between; margin: 8px 0 0; font-size: .85rem; color: var(--texto-suave); }
+.preco-leitura { margin: 12px 0 16px; color: var(--texto-suave); font-size: .97rem; min-height: 2.9em; }
+.preco-botao { display: flex; width: 100%; justify-content: center; text-align: center; }
+.preco-botao #botaoValor { white-space: nowrap; }
+.preco-calc-nota { margin: 10px 0 0; font-size: .85rem; color: var(--texto-suave); text-align: center; }
+html:not(.js) .preco-range, html:not(.js) .preco-escala, html:not(.js) .preco-barra, html:not(.js) .preco-barra-pontas { display: none; }
+
+/* tabela: a linha do Estuda Simples em destaque */
+.tabela-precos th[scope="row"] { font-weight: 700; text-align: left; }
+.tabela-precos-meu th, .tabela-precos-meu td { background: var(--acento-claro); }
+.tabela-precos s { color: var(--texto-suave); }
+.tabela-nota { font-size: .92rem; color: var(--texto-suave); }
+
+@media (max-width: 420px) {
+  .preco-cartoes { grid-template-columns: minmax(0, 1fr); }
+  .preco-num { width: 4.2em; font-size: 1.7rem; }
+}

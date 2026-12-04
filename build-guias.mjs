@@ -89,6 +89,12 @@ export function preparaGuias(config, guias, parceiroDaGuia = () => "", afiliados
 </div>`;
   };
 
+  // só a linha "Atualizado em …" (para guias com topo próprio, como a de preços, que não usam {{GUIA_HERO}})
+  const meta = (slug) => {
+    const g = get(slug);
+    return `<p class="guia-meta">Atualizado em <time datetime="${g.atualizado}">${dataLonga(g.atualizado)}</time> · ${esc(g.metaTexto || "Segundo a " + g.norma)}</p>`;
+  };
+
   const ferramenta = (slug) => {
     const g = get(slug);
     const f = g.ferramenta;
@@ -173,5 +179,5 @@ export function preparaGuias(config, guias, parceiroDaGuia = () => "", afiliados
   // mensagens de WhatsApp: uma por guia (#origem=guia-<slug>)
   const mensagens = (modelo) => Object.fromEntries(guias.map((g) => [`guia-${g.slug}`, modelo.replace("{pagina}", `guia: ${g.rotulo}`).replace(" · {componente}", "")]));
 
-  return { head, hero, ferramenta, afiliados: (slug) => afiliadosDaGuia(slug), relacionadas, fontes, lista, indiceJson, mensagens, daFerramenta, destaque, get };
+  return { head, hero, meta, ferramenta, afiliados: (slug) => afiliadosDaGuia(slug), relacionadas, fontes, lista, indiceJson, mensagens, daFerramenta, destaque, get };
 }
