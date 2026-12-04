@@ -139,7 +139,7 @@ seccion("3) sin JavaScript el menú sigue funcionando como enlaces");
 seccion("4) portada: dos caminos, fotos, confianza");
 {
   const { p, ctx, errores } = await abre("/");
-  ok(await p.$$eval("h1", (l) => l.length) === 1 && /ENEM/.test(await p.$eval("h1", (e) => e.textContent)), "un solo h1 y menciona el ENEM");
+  ok(await p.$$eval("h1", (l) => l.length) === 1 && /ABNT/.test(await p.$eval("h1", (e) => e.textContent)), "un solo h1 y menciona la ABNT (desde que terminó el ENEM de 2026, la portada se centra en el TCC)");
   const caminos = await p.$$eval(".escolha-cartao", (l) => l.map((a) => a.getAttribute("href")));
   ok(JSON.stringify(caminos) === JSON.stringify(["#ferramentas", "#enem"]), "los dos caminos van a las secciones de faculdade y ENEM", JSON.stringify(caminos));
   const dentro = await p.$eval(".escolha", (e) => e.getBoundingClientRect().bottom);

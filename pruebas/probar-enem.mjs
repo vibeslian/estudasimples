@@ -144,8 +144,68 @@ seccion("1) contador de linhas");
 
 // ============ 2) calculadora de média ============
 seccion("2) calculadora de média");
+// modo «Já tenho as notas» (por defecto desde el 3/12/2026): média del año + passou / recuperação / reprovou
 {
   const { p, ctx, errores, pedidos } = await abre("/calculadora-de-media/");
+  const estado = () => p.$eval("#resultado", (e) => e.dataset.estado);
+  const chip = () => p.$eval("#veredicto", (e) => (e.hidden ? "" : e.textContent.trim()));
+  ok(await p.$eval("#modoMedia", (e) => e.getAttribute("aria-pressed")) === "true" && await p.$eval("#modoFalta", (e) => e.getAttribute("aria-pressed")) === "false", "abre en «Já tenho as notas»");
+  ok(await p.$$eval("#notas input", (l) => l.length) === 4 && await p.$$eval("#notas .a-calcular", (l) => l.length) === 0, "4 bimestres: 4 notas, ninguna «a calcular»");
+  ok(await estado() === "neutro" && await chip() === "", "al abrir: neutro y sin veredicto");
+  ok(await p.$eval("#media", (e) => e.value) === "" && await p.$eval("#minima", (e) => e.value) === "", "ni la media ni la mínima vienen rellenas");
+  await poneTexto(p, "#nota1", "5"); await poneTexto(p, "#nota2", "6,5"); await poneTexto(p, "#nota3", "4,5");
+  ok(/Falta a nota do 4º bimestre/.test(await texto(p, "#pergunta")), "avisa qué nota falta");
+  await poneTexto(p, "#nota4", "5,5");
+  ok(await texto(p, "#numNota") === "5,37" && await estado() === "neutro" && /Coloque a média da sua escola/.test(await texto(p, "#explica")), "sin la media de la escuela: muestra 5,37 y pide la media, sin veredicto");
+  await poneTexto(p, "#media", "6");
+  ok(await estado() === "recuperacao" && await chip() === "Recuperação", "5,375 con media 6: Recuperação");
+  ok(/Faltaram 0,63 ponto para a média 6,0/.test(await texto(p, "#explica")), "dice cuánto faltó (0,63, hacia arriba)", await texto(p, "#explica"));
+  ok(/\(5,0 \+ 6,5 \+ 4,5 \+ 5,5\) ÷ 4 = 5,375/.test(await texto(p, "#conta")), "muestra la cuenta", await texto(p, "#conta"));
+  ok(await p.$eval("#barra", (e) => e.style.width) === "53.75%" && await p.$eval("#marcaMedia", (e) => !e.hidden && e.style.left === "60%") && await p.$eval("#marcaMin", (e) => e.hidden), "la barra marca 53,75 % y la media en el 60 %; sin marca de mínima");
+  ok(!(await p.$eval("#passos", (e) => e.hidden)), "recuperação: aparecen los pasos «O que fazer agora»");
+  await poneTexto(p, "#nota1", "7"); await poneTexto(p, "#nota2", "7"); await poneTexto(p, "#nota3", "7"); await poneTexto(p, "#nota4", "7");
+  ok(await estado() === "passou" && await chip() === "Passou" && /com 1,0 ponto de folga/.test(await texto(p, "#explica")) && /75%/.test(await texto(p, "#explica")), "7,7,7,7: Passou, con 1,0 de holgura y el aviso de la frecuencia del 75 %");
+  ok(await p.$eval("#passos", (e) => e.hidden), "passou: sin los pasos de recuperación");
+  await poneTexto(p, "#nota4", "6,8");
+  ok(await estado() === "passou" && await texto(p, "#numNota") === "6,95", "6,95 también pasa");
+  await poneTexto(p, "#nota1", "6"); await poneTexto(p, "#nota2", "6"); await poneTexto(p, "#nota3", "6"); await poneTexto(p, "#nota4", "5,8");
+  ok(await estado() === "recuperacao" && await texto(p, "#numNota") === "5,95" && /Faltou bem pouco/.test(await texto(p, "#explica")), "5,95 con media 6: recuperação, nunca redondea a favor, y avisa que faltó poco");
+  await poneTexto(p, "#nota1", "2"); await poneTexto(p, "#nota2", "3"); await poneTexto(p, "#nota3", "2"); await poneTexto(p, "#nota4", "3");
+  ok(await estado() === "recuperacao", "2,5 sin media mínima: recuperação (nunca «reprovou» inventado)");
+  await p.click("#mais summary");
+  await poneTexto(p, "#minima", "3");
+  ok(await estado() === "reprovou" && await chip() === "Reprovou" && /abaixo de 3,0/.test(await texto(p, "#explica")), "2,5 con mínima 3: Reprovou");
+  ok(await p.$eval("#marcaMin", (e) => !e.hidden && e.style.left === "30%") && /mínima 3,0/.test(await texto(p, "#rotMin")), "aparece la marca de la mínima en el 30 %");
+  await poneTexto(p, "#minima", "6");
+  ok(await estado() === "erro" && /precisa ser menor/.test(await texto(p, "#pergunta")) && await p.$eval("#minima", (e) => e.getAttribute("aria-invalid") === "true"), "mínima igual a la media: avisa y marca el campo");
+  await poneTexto(p, "#minima", "x");
+  ok(/Não entendi a média mínima/.test(await texto(p, "#pergunta")), "mínima inválida avisa");
+  await poneTexto(p, "#minima", "");
+  await poneTexto(p, "#nota1", "5"); await poneTexto(p, "#nota2", "5"); await poneTexto(p, "#nota3", "5"); await poneTexto(p, "#nota4", "7");
+  await poneTexto(p, "#peso4", "3");
+  ok(await estado() === "passou" && /Média ponderada: \(5,0 × 1 \+ 5,0 × 1 \+ 5,0 × 1 \+ 7,0 × 3\) ÷ 6 = 6,0/.test(await texto(p, "#conta")), "con pesos (1,1,1,3): 6,0 exacto, pasa, y la cuenta ponderada", await texto(p, "#conta"));
+  await poneTexto(p, "#peso4", "1");
+  await p.select("#etapas", "3");
+  ok(await p.$$eval("#notas input", (l) => l.length) === 3 && await p.$eval("#nota1", (e) => e.value) === "5", "3 trimestres: 3 notas y se conserva lo escrito");
+  await p.select("#etapas", "4");
+  ok(await p.$eval("#nota4", (e) => e.value) === "7", "al volver a 4 bimestres reaparece la 4.ª nota escrita");
+  // cambiar de modo conserva las notas y vuelve a la calculadora de antes
+  await p.click("#modoFalta");
+  ok(await p.$eval("#modoFalta", (e) => e.getAttribute("aria-pressed")) === "true" && await p.$$eval("#notas input", (l) => l.length) === 3 && await p.$$eval("#notas .a-calcular", (l) => l.length) === 1, "«Falta uma nota»: 3 notas + la última «a calcular»");
+  ok(await p.$eval("#campoMinima", (e) => e.hidden) && await p.$eval("#veredicto", (e) => e.hidden) && await p.$eval("#marcaMedia", (e) => e.hidden), "«Falta uma nota» no muestra la mínima, el veredicto ni la marca de la media");
+  ok(await texto(p, "#numNota") === "9,0", "con 5,5,5 y media 6 (pesos 1) falta 9,0 en el 4.º bimestre", await texto(p, "#numNota"));
+  await p.click("#modoMedia");
+  ok(await p.$eval("#nota4", (e) => e.value) === "7" && await texto(p, "#numNota") === "5,5" && await estado() === "recuperacao", "al volver a «Já tenho as notas» reaparece la 4.ª nota (5,5,5,7 = 5,5: recuperação)");
+  ok(soloEstaticos(pedidos).length === 0, "modo média: ningún pedido de red", pedidos.join(" | "));
+  ok(errores.length === 0, "modo média: sin errores de JavaScript", errores.join(" | "));
+  const axe1 = await axeEn(p);
+  ok(axe1.length === 0, "modo média: accesibilidad (axe)", axe1.length ? "\n" + describeAxe(axe1) : "");
+  await ctx.close();
+}
+// modo «Falta uma nota» (la calculadora de antes)
+{
+  const { p, ctx, errores, pedidos } = await abre("/calculadora-de-media/");
+  await p.click("#modoFalta");
   ok(await p.$$eval("#notas input", (l) => l.length) === 3 && await p.$$eval("#notas .a-calcular", (l) => l.length) === 1, "4 bimestres: 3 notas + la última «a calcular»");
   ok(await p.$eval("#resultado", (e) => e.dataset.estado) === "neutro", "al abrir, estado neutro (sin números inventados)");
   ok(await p.$eval("#media", (e) => e.value) === "", "la media NO viene rellena (cada escuela define la suya)");
@@ -379,6 +439,14 @@ seccion("3b) resultado fijo en el celular, «Veja também», avisos de campo, cr
 
   // calculadora en celular: resultado fijo y errores marcados
   const c = await abre("/calculadora-de-media/", { w: 390, h: 800, movil: true });
+  await poneTexto(c.p, "#media", "6"); await poneTexto(c.p, "#nota1", "2"); await poneTexto(c.p, "#nota2", "3"); await poneTexto(c.p, "#nota3", "2"); await poneTexto(c.p, "#nota4", "3");
+  await c.p.evaluate(() => window.scrollTo(0, 500));
+  await espera(300);
+  const fijo = await c.p.$eval("#resultado", (e) => ({ top: Math.round(e.getBoundingClientRect().top), chip: !e.querySelector("#veredicto").hidden, alto: Math.round(e.getBoundingClientRect().height) }));
+  ok(Math.abs(fijo.top) <= 1 && fijo.chip && fijo.alto <= 140, "celular, modo média: el resultado con el veredicto queda fijo arriba y es bajo", JSON.stringify(fijo));
+  ok(/Faltaram/.test(await texto(c.p, "#contaMovel")) && !(await c.p.$eval("#contaMovel", (e) => e.hidden)), "celular: la explicación aparece debajo del formulario");
+  await c.p.evaluate(() => window.scrollTo(0, 0));
+  await c.p.click("#modoFalta");
   await poneTexto(c.p, "#media", "7"); await poneTexto(c.p, "#nota1", "2"); await poneTexto(c.p, "#nota2", "2"); await poneTexto(c.p, "#nota3", "2");
   await c.p.evaluate(() => window.scrollTo(0, 500));
   await espera(300);

@@ -98,6 +98,35 @@ export function calculaUltimaNota(notas, pesos, media, maxima = 10) {
   return { estado: "precisa", precisa, ...base };
 }
 
+// casas decimais sem ruído de ponto flutuante: corta (para baixo) ou sobe (para cima) na 2.ª casa
+export const corta2 = (x) => Math.floor(Math.round(x * 1e4) / 100) / 100; // 5,375 -> 5,37: nunca mostra uma média maior do que a real
+export const sobe2 = (x) => Math.ceil(Math.round(x * 1e4) / 100) / 100; // 0,625 -> 0,63: nunca mostra que falta menos do que falta
+const EPS = 1e-9;
+
+/**
+ * Média do ano com todas as notas e o resultado: passou, recuperação ou reprovou.
+ * notas e pesos: um por etapa; media: média para passar (null = a pessoa ainda não colocou: devolve só a média);
+ * maxima: nota máxima; minima: média abaixo da qual a escola reprova direto, sem recuperação (null = não informada).
+ * Sem «minima», nunca devolve «reprovou»: a calculadora não inventa regra da escola.
+ * Devolve { estado: "ok", media, veredicto: "passou"|"recuperacao"|"reprovou"|null, falta, folga } ou { estado: "invalido", motivo }.
+ */
+export function calculaMedia(notas, pesos, media, maxima = 10, minima = null) {
+  if (!Array.isArray(notas) || notas.length < 1) return { estado: "invalido", motivo: "Coloque ao menos uma nota." };
+  if (pesos.length !== notas.length) return { estado: "invalido", motivo: "Pesos e etapas não batem." };
+  if (notas.some((n) => n === null || n < 0 || n > maxima)) return { estado: "invalido", motivo: `As notas precisam estar entre 0 e ${maxima}.` };
+  if (pesos.some((p) => !(p > 0))) return { estado: "invalido", motivo: "Os pesos precisam ser maiores que zero." };
+  if (media !== null && (!(media > 0) || media > maxima)) return { estado: "invalido", motivo: `A média precisa estar entre 0 e ${maxima}.` };
+  if (minima !== null && (!(minima >= 0) || (media !== null && minima >= media))) return { estado: "invalido", motivo: "A média mínima para ter recuperação precisa ser menor que a média para passar." };
+  const somaPesos = pesos.reduce((a, b) => a + b, 0);
+  const valor = notas.reduce((acc, n, i) => acc + n * pesos[i], 0) / somaPesos;
+  const base = { estado: "ok", media: valor, somaPesos };
+  if (media === null) return { ...base, veredicto: null };
+  if (valor >= media - EPS) return { ...base, veredicto: "passou", folga: corta2(Math.max(0, valor - media)), falta: 0 };
+  const falta = sobe2(media - valor);
+  if (minima !== null && valor < minima - EPS) return { ...base, veredicto: "reprovou", falta, folga: 0 };
+  return { ...base, veredicto: "recuperacao", falta, folga: 0 };
+}
+
 // média final se a última nota fosse `ultima`
 export function mediaFinal(notas, pesos, ultima) {
   const todas = [...notas, ultima];

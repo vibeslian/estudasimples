@@ -2,14 +2,14 @@
 <html lang="pt-BR">
 <head>
   {{include:head-common}}
-  <title>Calculadora de média: quanto falta tirar para passar de ano</title>
-  <meta name="description" content="Digite as notas que você já tem e a média da escola e veja na hora quanto falta tirar no último bimestre ou trimestre. Grátis, com pesos opcionais.">
+  <title>Calculadora de Média Escolar: passou ou recuperação?</title>
+  <meta name="description" content="Digite as notas, veja a sua média e se passou, ficou de recuperação ou reprovou. Mostra quanto falta tirar no último bimestre. Grátis, com pesos.">
   <link rel="canonical" href="{{SITE_URL}}/calculadora-de-media/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="{{SITE_NAME}}">
-  <meta property="og:title" content="Calculadora de média: quanto preciso tirar para passar de ano">
-  <meta property="og:description" content="Descubra quanto falta tirar na última etapa para atingir a média da sua escola. As notas não saem do seu aparelho.">
+  <meta property="og:title" content="Calculadora de média escolar: veja se você passou de ano">
+  <meta property="og:description" content="Coloque as notas e veja a sua média, se passou ou ficou de recuperação, e quanto falta tirar no último bimestre. As notas não saem do seu aparelho.">
   <meta property="og:url" content="{{SITE_URL}}/calculadora-de-media/">
   <link rel="stylesheet" href="/assets/css/enem.css?v={{BUILD}}">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de média – {{SITE_NAME}}","url":"{{SITE_URL}}/calculadora-de-media/","applicationCategory":"EducationalApplication","operatingSystem":"Qualquer navegador","inLanguage":"pt-BR","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
@@ -21,8 +21,8 @@
   {{include:manchas}}
   {{include:header}}
   <div class="container hero-conteudo">
-    <h1>Calculadora de média</h1>
-    <p class="lead">Coloque as notas que você já tem e descubra quanto precisa tirar na última etapa para passar de ano. Grátis, sem cadastro, e as notas não saem do seu aparelho.</p>
+    <h1>Calculadora de média escolar: veja se passou</h1>
+    <p class="lead">Digite as suas notas e veja a sua média e se você passou, ficou de recuperação ou reprovou. Ainda falta uma nota? A calculadora mostra quanto você precisa tirar. Grátis, sem cadastro, e as notas não saem do seu aparelho.</p>
   </div>
 </div>
 
@@ -30,6 +30,10 @@
   <div class="enem-grid enem-grid--media">
 
     <form class="cartao enem-form" id="form" autocomplete="off" novalidate>
+      <div class="modo-calc" role="group" aria-label="O que você quer calcular">
+        <button type="button" id="modoMedia" aria-pressed="true">Já tenho as notas</button>
+        <button type="button" id="modoFalta" aria-pressed="false">Falta uma nota</button>
+      </div>
       <div class="campo">
         <label for="media">Média para passar na sua escola</label>
         <input id="media" type="text" inputmode="decimal" placeholder="Ex.: 6,0" aria-describedby="mediaDica">
@@ -46,17 +50,17 @@
       </div>
 
       <div class="campo">
-        <span class="rotulo" id="notasRotulo">Notas que você já tem</span>
+        <span class="rotulo" id="notasRotulo">Suas notas</span>
         <div id="notas" role="group" aria-labelledby="notasRotulo">
           <div class="linha-nota"><label for="nota1">1º bimestre</label><input id="nota1" type="text" inputmode="decimal" placeholder="0 a 10"></div>
           <div class="linha-nota"><label for="nota2">2º bimestre</label><input id="nota2" type="text" inputmode="decimal" placeholder="0 a 10"></div>
           <div class="linha-nota"><label for="nota3">3º bimestre</label><input id="nota3" type="text" inputmode="decimal" placeholder="0 a 10"></div>
-          <div class="linha-nota"><span class="rotulo" style="margin: 0; flex: 1 1 auto; color: var(--texto-suave)">4º bimestre</span><span class="a-calcular">a calcular</span></div>
+          <div class="linha-nota"><label for="nota4">4º bimestre</label><input id="nota4" type="text" inputmode="decimal" placeholder="0 a 10"></div>
         </div>
       </div>
 
       <details class="mais" id="mais">
-        <summary>Minha escola usa pesos ou outra nota máxima</summary>
+        <summary id="maisTitulo">Mais opções: pesos, nota máxima e média mínima</summary>
         <div>
           <p class="dica-campo" style="margin: 0 0 14px">Se algumas etapas valem mais que outras, coloque o peso de cada uma (1 para todas, se valem igual). Sem pesos, a conta é a média aritmética simples.</p>
           <div id="pesos"></div>
@@ -64,15 +68,33 @@
             <label for="maxima">Nota máxima</label>
             <input id="maxima" type="text" inputmode="decimal" value="10">
           </div>
+          <div class="campo" id="campoMinima">
+            <label for="minima">Média mínima para ter recuperação (opcional)</label>
+            <input id="minima" type="text" inputmode="decimal" placeholder="Ex.: 3,0" aria-describedby="minimaDica">
+            <p class="dica-campo" id="minimaDica">Algumas escolas reprovam direto, sem recuperação, quem fica abaixo de uma média mínima. Se a sua tem essa regra, coloque o número aqui. Sem ele, a calculadora nunca diz «reprovou».</p>
+          </div>
         </div>
       </details>
     </form>
 
     <div class="resultado cartao" id="resultado" data-estado="neutro">
-      <p class="resultado-explica" id="pergunta" style="margin: 0 0 6px; font-weight: 700; color: var(--texto-suave)">Preencha a média da escola e as notas que você já tem.</p>
-      <div class="resultado-linha" aria-hidden="true"><span class="resultado-num" id="numNota">&ndash;</span></div>
-      <div class="barra-media" aria-hidden="true"><i id="barra"></i></div>
-      <div class="barra-escala" aria-hidden="true"><span>0</span><span id="escalaMax">10</span></div>
+      <p class="resultado-explica" id="pergunta" style="margin: 0 0 6px; font-weight: 700; color: var(--texto-suave)">Preencha as suas notas e a média da sua escola.</p>
+      <div class="resultado-linha">
+        <span class="resultado-num" id="numNota" aria-hidden="true">&ndash;</span>
+        <span class="veredicto" id="veredicto" hidden>
+          <svg class="v-passou" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+          <svg class="v-recuperacao" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <svg class="v-reprovou" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          <span id="veredictoTexto"></span>
+        </span>
+      </div>
+      <p class="resultado-texto" id="explica" hidden></p>
+      <div class="barra-wrap" aria-hidden="true">
+        <div class="barra-media"><i id="barra"></i></div>
+        <span class="marca" id="marcaMedia" hidden></span>
+        <span class="marca marca--min" id="marcaMin" hidden></span>
+      </div>
+      <div class="barra-escala" id="escala" aria-hidden="true"><span>0</span><span class="rot" id="rotMedia" hidden></span><span class="rot rot--min" id="rotMin" hidden></span><span id="escalaMax">10</span></div>
       <p class="conta" id="conta"></p>
       <p class="sr-only" id="vivo" role="status" aria-live="polite" aria-atomic="true"></p>
     </div>
@@ -82,7 +104,7 @@
       <div class="cartao" id="passos" hidden style="background: #fff4ec; border-color: #e8c9b8">
         <h2>O que fazer agora</h2>
         <ol class="enem-passos" style="grid-template-columns: 1fr; margin-top: 8px">
-          <li><span class="n" aria-hidden="true">1</span><p><strong>Pergunte pela recuperação.</strong> Veja no regimento ou na secretaria se a escola tem recuperação final e como ela funciona.</p></li>
+          <li><span class="n" aria-hidden="true">1</span><p><strong>Pergunte pela recuperação.</strong> Veja no regimento ou na secretaria como a recuperação funciona na sua escola e quem tem direito a ela.</p></li>
           <li><span class="n" aria-hidden="true">2</span><p><strong>Converse com o professor.</strong> Peça para ver as provas e os trabalhos que ainda podem valer nota.</p></li>
           <li><span class="n" aria-hidden="true">3</span><p><strong>Monte um plano de estudos.</strong> O <a href="/cronograma-de-estudos-enem/">cronograma</a> ajuda a organizar o que falta, com um dia livre por semana.</p></li>
         </ol>
@@ -97,8 +119,9 @@
     {{include:veja-tambem-media}}
     <section id="como">
       <h2 class="revelar">Como a conta é feita</h2>
-      <p class="revelar">A calculadora usa a <strong>média aritmética</strong>: soma as notas e divide pelo número de etapas. Se a sua escola dá pesos, ela usa a <strong>média ponderada</strong>: multiplica cada nota pelo seu peso, soma tudo e divide pela soma dos pesos. A nota que falta na última etapa é a que fecha a conta na média que você informou.</p>
-      <p class="revelar">O resultado sobe para a primeira casa decimal, para você não ficar com um décimo a menos do que precisa.</p>
+      <p class="revelar">A calculadora usa a <strong>média aritmética</strong>: soma as notas e divide pelo número de etapas. Se a sua escola dá pesos, ela usa a <strong>média ponderada</strong>: multiplica cada nota pelo seu peso, soma tudo e divide pela soma dos pesos.</p>
+      <p class="revelar"><strong>Já tenho as notas:</strong> com todas as notas do ano, ela mostra a sua média e compara com a média da sua escola. Se a sua média é igual ou maior, você <strong>passou</strong>. Se é menor, ficou de <strong>recuperação</strong>. Ela só diz que você <strong>reprovou</strong> se você informar a média mínima da sua escola para ter recuperação e a sua média ficar abaixo dela. A média aparece cortada na segunda casa decimal (5,375 vira 5,37), para nunca parecer maior do que é.</p>
+      <p class="revelar"><strong>Falta uma nota:</strong> com as notas que você já tem, ela mostra quanto precisa tirar na última etapa para fechar o ano na média da escola. Esse resultado sobe para a primeira casa decimal, para você não ficar com um décimo a menos do que precisa.</p>
       <aside class="dica revelar"><strong class="dica-titulo">E se a nota necessária for maior que 10?</strong><p>Então não dá para atingir a média só na última etapa. A calculadora avisa e mostra quanto faltaria. O que acontece depois (recuperação, por exemplo) depende das regras da sua escola.</p></aside>
     </section>
 
@@ -110,7 +133,7 @@
     {{GUIAS_DA_FERRAMENTA:media}}
 
     <section id="fontes" class="artigo-meta">
-      <p>Atualizado em 22 de outubro de 2026. Esta é uma conta de matemática simples, e cada escola pode ter regras próprias de aprovação, de arredondamento e de recuperação: o regimento da sua escola é a palavra final. O Estuda Simples não tem ligação com nenhuma escola nem com o MEC.</p>
+      <p>Atualizado em 3 de dezembro de 2026. Esta é uma conta de matemática simples, e cada escola pode ter regras próprias de aprovação, de arredondamento e de recuperação: o regimento da sua escola é a palavra final. As regras gerais citadas (recuperação e frequência mínima de 75%) estão no artigo 24 da Lei de Diretrizes e Bases da Educação (<a href="https://www.planalto.gov.br/ccivil_03/leis/l9394.htm" rel="noopener" target="_blank">Lei nº 9.394/1996</a>). O Estuda Simples não tem ligação com nenhuma escola nem com o MEC.</p>
     </section>
   </article>
 </div>

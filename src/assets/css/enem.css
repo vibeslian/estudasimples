@@ -150,10 +150,42 @@
 .enem details.mais summary { display: flex; align-items: center; min-height: 52px; font-weight: 700; cursor: pointer; }
 .enem details.mais[open] summary { margin-bottom: 4px; }
 .enem details.mais > div { padding-bottom: 16px; }
-.barra-media { position: relative; height: 12px; margin-top: 14px; border-radius: 999px; background: #fff; border: 1px solid var(--salvia-200); overflow: hidden; }
+.barra-wrap { position: relative; margin-top: 16px; }
+.barra-media { position: relative; height: 12px; border-radius: 999px; background: #fff; border: 1px solid var(--salvia-200); overflow: hidden; }
 .barra-media i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--principal); }
 .resultado[data-estado="erro"] .barra-media i { background: var(--erro-texto); }
-.barra-escala { display: flex; justify-content: space-between; margin-top: 4px; font-size: .8rem; color: var(--texto-suave); }
+.barra-escala { position: relative; display: flex; justify-content: space-between; margin-top: 6px; min-height: 1.4em; font-size: .8rem; color: var(--texto-suave); }
+
+/* Calculadora de média: os dois modos e o resultado com veredicto (3/12/2026) */
+.enem { --ambar-bg: #fff1de; --ambar-borda: #e2b06e; --ambar-texto: #8a4a00; --ambar-rotulo: #6b3d00; } /* âmbar: recuperação (texto 6,2:1 sobre o fundo) */
+.modo-calc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin: 0 0 20px; padding: 5px; border-radius: 999px; background: var(--salvia-100); }
+.modo-calc button { min-height: 48px; padding: 6px 10px; border: 0; border-radius: 999px; background: transparent; color: var(--principal-escuro); font: inherit; font-weight: 700; font-size: .98rem; line-height: 1.2; cursor: pointer; }
+.modo-calc button:hover { background: var(--salvia-50); }
+.modo-calc button[aria-pressed="true"] { background: var(--principal); color: #fff; box-shadow: 0 2px 6px rgba(34, 54, 43, .22); }
+.modo-calc button:focus-visible { outline: 3px solid var(--principal); outline-offset: 2px; }
+.resultado-linha .resultado-num { margin-right: auto; }
+.veredicto { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; color: #fff; font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.15rem; line-height: 1.1; }
+.veredicto[hidden] { display: none; }
+.veredicto svg { display: none; flex: none; }
+.resultado[data-estado="passou"] .v-passou, .resultado[data-estado="recuperacao"] .v-recuperacao, .resultado[data-estado="reprovou"] .v-reprovou { display: block; }
+.resultado-texto { margin: 12px 0 0; font-size: 1.02rem; line-height: 1.5; font-weight: 600; color: var(--texto); }
+.resultado-texto[hidden] { display: none; }
+.resultado[data-estado="passou"] { background: var(--salvia-100); border-color: var(--salvia-300); border-left-color: var(--certo-texto); box-shadow: 0 2px 4px rgba(34, 54, 43, .08), 0 14px 30px rgba(34, 54, 43, .12); }
+.resultado[data-estado="passou"] .veredicto, .resultado[data-estado="passou"] .barra-media i { background: var(--certo-texto); }
+.resultado[data-estado="recuperacao"] { background: var(--ambar-bg); border-color: var(--ambar-borda); border-left-color: var(--ambar-texto); box-shadow: 0 2px 4px rgba(34, 54, 43, .08), 0 14px 30px rgba(184, 95, 0, .14); }
+.resultado[data-estado="recuperacao"] .veredicto, .resultado[data-estado="recuperacao"] .barra-media i { background: var(--ambar-texto); }
+.resultado[data-estado="recuperacao"] #pergunta { color: var(--ambar-rotulo) !important; }
+.resultado[data-estado="recuperacao"] .barra-media { border-color: var(--ambar-borda); }
+.resultado[data-estado="reprovou"] { background: var(--erro-bg); border-color: #e8a592; border-left-color: var(--erro-texto); box-shadow: 0 2px 4px rgba(34, 54, 43, .08), 0 14px 30px rgba(138, 52, 32, .14); }
+.resultado[data-estado="reprovou"] .veredicto, .resultado[data-estado="reprovou"] .barra-media i { background: var(--erro-texto); }
+.resultado[data-estado="reprovou"] #pergunta { color: var(--erro-texto) !important; }
+.marca { position: absolute; top: -6px; width: 3px; height: 24px; margin-left: -1.5px; border-radius: 2px; background: var(--texto); }
+.marca[hidden], .rot[hidden] { display: none; }
+.marca--min { background: var(--erro-texto); }
+.rot { position: absolute; top: 0; transform: translateX(-50%); font-weight: 700; color: var(--texto); white-space: nowrap; }
+.rot--min { top: 1.4em; color: var(--erro-texto); }
+.barra-escala.com-min { min-height: 2.8em; }
+@media (prefers-reduced-motion: no-preference) { .barra-media i { transition: width .35s ease-out; } }
 .conta { margin: 12px 0 0; font-size: .92rem; line-height: 1.5; }
 
 /* Impressão: só o plano (todas as semanas) */
@@ -185,6 +217,7 @@
   .enem-grid--contador > .resultado .faixa i { height: 8px; }
   .enem-grid--contador > .resultado .etiqueta-estado, .enem-grid--media > .resultado .etiqueta-estado { margin-top: 4px; padding: 3px 10px; font-size: .85rem; }
   .resultado-movel { display: block; }
+  .resultado-movel[hidden] { display: none; }
 }
 .dica-minimo { margin: 0; padding: 12px 14px; background: var(--salvia-50); border: 1px solid var(--salvia-200); border-radius: var(--raio-pequeno); font-size: .92rem; line-height: 1.45; color: var(--texto-suave); }
 .aviso-campo { margin: 6px 0 0; min-height: 1.4em; font-size: .9rem; font-weight: 600; color: var(--erro-texto); } /* altura reservada: o aviso aparece sem empurrar nada */
@@ -209,7 +242,10 @@
 }
 @media (max-width: 899px) {
   .enem-grid--media > .resultado { order: -1; }
-  .enem-grid--media > .resultado .barra-media, .enem-grid--media > .resultado .barra-escala, .enem-grid--media > .resultado .conta { display: none; }
+  .enem-grid--media > .resultado .barra-wrap, .enem-grid--media > .resultado .barra-escala, .enem-grid--media > .resultado .conta, .enem-grid--media > .resultado .resultado-texto { display: none; }
+  .enem-grid--media > .resultado .veredicto { padding: 6px 12px; font-size: 1rem; }
+  .enem-grid--media > .resultado .veredicto svg { width: 18px; height: 18px; }
+  .modo-calc button { font-size: .92rem; }
   .enem-grid--media > .resultado .resultado-explica { font-size: .85rem; margin-bottom: 2px !important; }
 }
 

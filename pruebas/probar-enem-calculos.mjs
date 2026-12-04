@@ -1,5 +1,5 @@
 // Pruebas de las cuentas del ENEM (sin navegador): node pruebas/probar-enem-calculos.mjs
-import { estimaLinhas, estadoDasLinhas, lerNota, calculaUltimaNota, mediaFinal, montaCronograma, lerDataISO, MIN_LINHAS, LIMITE_LINHAS, MAX_SEM_ZERO } from "../src/assets/js/enem/calculos.js";
+import { estimaLinhas, estadoDasLinhas, lerNota, calculaUltimaNota, calculaMedia, corta2, sobe2, mediaFinal, montaCronograma, lerDataISO, MIN_LINHAS, LIMITE_LINHAS, MAX_SEM_ZERO } from "../src/assets/js/enem/calculos.js";
 let ok = 0, fallos = 0;
 const t = (cond, msg, extra = "") => { if (cond) ok++; else { fallos++; console.log("FALLA", msg, extra); } };
 const eq = (a, b, msg) => t(JSON.stringify(a) === JSON.stringify(b), msg, `obtenido ${JSON.stringify(a)} esperado ${JSON.stringify(b)}`);
@@ -68,6 +68,39 @@ eq(calculaUltimaNota([5, 6], [1, 0, 1], 6).estado, "invalido", "peso 0 = inváli
 eq(calculaUltimaNota([5, 6], [1, 1], 6).estado, "invalido", "pesos que no coinciden = inválido");
 c = calculaUltimaNota([4, 4, 4], [1, 1, 1, 1], 4);
 eq([c.estado, c.precisa], ["precisa", 4], "4,4,4 con media 4 necesita exactamente 4,0");
+
+// média del año con veredicto (modo «Já tenho as notas», 3/12/2026)
+eq([corta2(5.375), corta2(5.96), corta2(0.1 + 0.2), corta2(7)], [5.37, 5.96, 0.3, 7], "corta2: corta hacia abajo en la 2.ª casa, sin ruido");
+eq([sobe2(0.625), sobe2(0.6), sobe2(0.30000000000000004)], [0.63, 0.6, 0.3], "sobe2: sube en la 2.ª casa, sin ruido");
+let m = calculaMedia([5, 6.5, 4.5, 5.5], [1, 1, 1, 1], 6);
+eq([m.estado, m.media, m.veredicto, m.falta], ["ok", 5.375, "recuperacao", 0.63], "5; 6,5; 4,5; 5,5 con média 6: 5,375, recuperación, faltan 0,63");
+m = calculaMedia([7, 7, 7, 7], [1, 1, 1, 1], 6);
+eq([m.veredicto, m.folga], ["passou", 1], "7,7,7,7 con média 6: pasó con 1,0 de holgura");
+m = calculaMedia([6, 6, 6, 6], [1, 1, 1, 1], 6);
+eq([m.veredicto, m.folga], ["passou", 0], "justo en la média: pasó (sin holgura)");
+m = calculaMedia([6.1, 5.9, 6, 6], [1, 1, 1, 1], 6);
+eq(m.veredicto, "passou", "6,1+5,9+6+6 = 6,0 exacto a pesar del ruido de coma flotante: pasó");
+m = calculaMedia([6, 6, 6, 5.8], [1, 1, 1, 1], 6);
+eq([m.veredicto, m.falta], ["recuperacao", 0.05], "5,95: recuperación por 0,05 (no redondea a favor)");
+m = calculaMedia([2, 3, 2, 3], [1, 1, 1, 1], 6);
+eq(m.veredicto, "recuperacao", "2,5 SIN média mínima informada: recuperación, nunca «reprovou» inventado");
+m = calculaMedia([2, 3, 2, 3], [1, 1, 1, 1], 6, 10, 3);
+eq(m.veredicto, "reprovou", "2,5 con média mínima 3: reprobó");
+m = calculaMedia([3, 3, 3, 3], [1, 1, 1, 1], 6, 10, 3);
+eq(m.veredicto, "recuperacao", "justo en la mínima (3,0): recuperación");
+m = calculaMedia([5, 5, 5, 7], [1, 1, 1, 3], 6);
+eq([m.media, m.veredicto], [6, "passou"], "ponderada: (15 + 21) ÷ 6 = 6,0, pasó");
+m = calculaMedia([5, 6], [1, 1], null);
+eq([m.estado, m.media, m.veredicto], ["ok", 5.5, null], "sin média de la escuela: da la média y ningún veredicto");
+m = calculaMedia([4, 4], [1, 1], 4, 5);
+eq(m.veredicto, "passou", "nota máxima 5: 4 y 4 con média 4 pasó");
+eq(calculaMedia([5, null], [1, 1], 6).estado, "invalido", "nota vacía = inválido");
+eq(calculaMedia([5, 11], [1, 1], 6).estado, "invalido", "nota 11 = inválido");
+eq(calculaMedia([5, 6], [1, 0], 6).estado, "invalido", "peso 0 = inválido");
+eq(calculaMedia([5, 6], [1], 6).estado, "invalido", "pesos que no coinciden = inválido");
+eq(calculaMedia([5, 6], [1, 1], 0).estado, "invalido", "média 0 = inválido");
+eq(calculaMedia([5, 6], [1, 1], 6, 10, 6).estado, "invalido", "mínima igual a la média = inválido");
+eq(calculaMedia([5, 6], [1, 1], 6, 10, 7).estado, "invalido", "mínima mayor que la média = inválido");
 
 // cronograma
 const base = { hoje: "2026-10-22", prova: "2026-11-08", horas: 2, dias: [0, 1, 2, 3, 4, 5], areas: ["lin", "hum", "nat", "mat", "red"], reforco: ["mat"] };

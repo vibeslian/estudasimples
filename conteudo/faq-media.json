@@ -1,14 +1,32 @@
 [
   {
+    "p": "Como saber se passei de ano?",
+    "r": [
+      "Some as notas de todas as etapas do ano e divida pelo número de etapas (ou use os pesos, se a sua escola usa). Se o resultado for igual ou maior que a média da sua escola, você passou por nota. Na calculadora, escolha «Já tenho as notas», coloque as notas e a média da escola, e ela mostra o resultado. Além da nota, é preciso ter a frequência mínima de 75% das aulas."
+    ]
+  },
+  {
     "p": "Como calcular quanto preciso tirar no último bimestre?",
     "r": [
-      "Some as notas que você já tem, veja quanto falta para chegar ao total da média e divida pelo peso da última etapa. Sem pesos, a conta é: (média × número de etapas) − (soma das notas que você já tem). Por exemplo, com média 6,0 em 4 bimestres e notas 7,5, 6,0 e 5,5: 6,0 × 4 = 24; 24 − 19 = 5,0. Você precisa de 5,0 no último bimestre."
+      "Some as notas que você já tem, veja quanto falta para chegar ao total da média e divida pelo peso da última etapa. Sem pesos, a conta é: (média × número de etapas) − (soma das notas que você já tem). Por exemplo, com média 6,0 em 4 bimestres e notas 7,5, 6,0 e 5,5: 6,0 × 4 = 24; 24 − 19 = 5,0. Você precisa de 5,0 no último bimestre. Na calculadora, escolha «Falta uma nota»."
     ]
   },
   {
     "p": "Qual é a média para passar de ano?",
     "r": [
       "Depende da escola: ela é definida pelo regimento de cada uma e não existe um número único para todo o país. Por isso a calculadora não traz uma média pronta: você coloca a da sua escola."
+    ]
+  },
+  {
+    "p": "O que acontece se eu ficar abaixo da média?",
+    "r": [
+      "A Lei de Diretrizes e Bases da Educação (Lei nº 9.394/1996, art. 24) obriga as escolas a oferecer estudos de recuperação para os casos de baixo rendimento. Como e quando a recuperação acontece, e se existe uma média mínima para ter direito a ela, quem define é o regimento de cada escola: pergunte na secretaria."
+    ]
+  },
+  {
+    "p": "Quantas faltas posso ter para passar de ano?",
+    "r": [
+      "A Lei de Diretrizes e Bases (art. 24) exige frequência mínima de 75% do total de horas letivas para a aprovação. Ou seja, quem falta mais de 25% das aulas pode reprovar mesmo com a média boa. A escola controla a frequência: confira o seu número na secretaria."
     ]
   },
   {
@@ -20,7 +38,7 @@
   {
     "p": "Minha escola dá pesos diferentes às notas. A calculadora serve?",
     "r": [
-      "Sim. Abra a opção «Minha escola usa pesos ou outra nota máxima» e coloque o peso de cada etapa. A conta passa a ser a média ponderada."
+      "Sim. Abra «Mais opções» e coloque o peso de cada etapa. A conta passa a ser a média ponderada. Ali você também pode mudar a nota máxima e informar a média mínima para ter recuperação, se a sua escola tiver essa regra."
     ]
   },
   {
