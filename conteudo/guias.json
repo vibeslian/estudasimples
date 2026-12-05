@@ -14,7 +14,7 @@
     "lead": "O que a ABNT pede em um trabalho acadêmico, explicado em ordem e com links para cada detalhe.",
     "resumoIndice": "O mapa de tudo: qual norma vale para quê, a formatação básica e onde ler cada detalhe.",
     "norma": "ABNT NBR 14724:2024",
-    "atualizado": "2026-10-28",
+    "atualizado": "2026-12-05",
     "ferramenta": {
       "nome": "Gerador de capa ABNT",
       "texto": "Comece pela capa: margens, fonte e ordem dos elementos já saem como a norma pede. Grátis, sem cadastro.",
@@ -42,6 +42,10 @@
       {
         "titulo": "UFRGS (BIBBIO), Formatação de trabalhos acadêmicos no Word",
         "url": "https://www.ufrgs.br/bibbio/formatacao-de-trabalhos-academicos-no-word/"
+      },
+      {
+        "titulo": "UNISA, Manual de normatização ABNT (2025)",
+        "url": "https://www.unisa.br/wp-content/uploads/2025/04/2025_Manual-de-Normatizacao_ABNT.pdf"
       }
     ],
     "publicado": "2026-10-15"
@@ -223,6 +227,10 @@
       {
         "titulo": "UNISA, Manual de normatização ABNT (2025)",
         "url": "https://www.unisa.br/wp-content/uploads/2025/04/2025_Manual-de-Normatizacao_ABNT.pdf"
+      },
+      {
+        "titulo": "UERN, Manual de normalização do SIB (2025)",
+        "url": "https://portal.uern.br/dsib/wp-content/uploads/sites/2/2025/02/MANUAL-DE-NORMALIZACAO-SIBUERN-2025.pdf"
       }
     ],
     "ferramentas": [
@@ -374,7 +382,7 @@
     "lead": "Quantas palavras, como escrever em parágrafo único e como colocar as palavras-chave, segundo a NBR 6028:2021.",
     "resumoIndice": "Tamanho por tipo de trabalho, parágrafo único, palavras-chave e um exemplo.",
     "norma": "ABNT NBR 6028:2021",
-    "atualizado": "2026-10-15",
+    "atualizado": "2026-12-05",
     "ferramenta": {
       "nome": "Formatação ABNT de TCC",
       "selo": "Serviço do Estuda Simples",
@@ -399,6 +407,14 @@
       {
         "titulo": "UERN, Manual de normalização do SIB (2025)",
         "url": "https://portal.uern.br/dsib/wp-content/uploads/sites/2/2025/02/MANUAL-DE-NORMALIZACAO-SIBUERN-2025.pdf"
+      },
+      {
+        "titulo": "Unilab, Manual de normalização de trabalhos acadêmicos (2. ed., 2025), com a NBR 14724:2024",
+        "url": "https://unilab.edu.br/wp-content/uploads/2025/08/Manual-de-normalizacao-de-trabalhos-academicos-da-Unilab-ago-2025_compressed.pdf"
+      },
+      {
+        "titulo": "UNISA, Manual de normatização ABNT (2025)",
+        "url": "https://www.unisa.br/wp-content/uploads/2025/04/2025_Manual-de-Normatizacao_ABNT.pdf"
       }
     ],
     "publicado": "2026-10-15"
@@ -420,7 +436,7 @@
     "lead": "A ordem de tudo o que vai no TCC, o que é obrigatório e o que é opcional, parte por parte.",
     "resumoIndice": "Elementos pré-textuais, textuais e pós-textuais: o que é obrigatório e onde fazer cada um.",
     "norma": "ABNT NBR 14724:2024",
-    "atualizado": "2026-10-15",
+    "atualizado": "2026-12-05",
     "ferramenta": {
       "nome": "Gerador de capa ABNT",
       "texto": "Comece pela capa e siga a ordem: folha de rosto e sumário também têm gerador gratuito, e os dados passam de um para o outro.",
@@ -632,6 +648,10 @@
       {
         "titulo": "Unilab, Manual de normalização de trabalhos acadêmicos (2. ed., 2025), com a NBR 14724:2024",
         "url": "https://unilab.edu.br/wp-content/uploads/2025/08/Manual-de-normalizacao-de-trabalhos-academicos-da-Unilab-ago-2025_compressed.pdf"
+      },
+      {
+        "titulo": "UERN, Manual de normalização do SIB (2025)",
+        "url": "https://portal.uern.br/dsib/wp-content/uploads/sites/2/2025/02/MANUAL-DE-NORMALIZACAO-SIBUERN-2025.pdf"
       }
     ],
     "publicado": "2026-10-15"
@@ -678,7 +698,7 @@
   },
   {
     "categoria": "TCC passo a passo",
-    "atualizado": "2026-10-15",
+    "atualizado": "2026-12-05",
     "norma": "ABNT NBR 14724:2024",
     "slug": "metodologia-do-tcc",
     "prioridade": 16,
@@ -716,13 +736,17 @@
       {
         "titulo": "UNISA, Manual de normatização ABNT (2025)",
         "url": "https://www.unisa.br/wp-content/uploads/2025/04/2025_Manual-de-Normatizacao_ABNT.pdf"
+      },
+      {
+        "titulo": "Unilab, Manual de normalização de trabalhos acadêmicos (2. ed., 2025), com a NBR 14724:2024",
+        "url": "https://unilab.edu.br/wp-content/uploads/2025/08/Manual-de-normalizacao-de-trabalhos-academicos-da-Unilab-ago-2025_compressed.pdf"
       }
     ],
     "publicado": "2026-10-15"
   },
   {
     "categoria": "TCC passo a passo",
-    "atualizado": "2026-10-15",
+    "atualizado": "2026-12-05",
     "norma": "ABNT NBR 14724:2024",
     "slug": "introducao-do-tcc",
     "prioridade": 17,
@@ -770,7 +794,7 @@
   },
   {
     "categoria": "TCC passo a passo",
-    "atualizado": "2026-12-02",
+    "atualizado": "2026-12-05",
     "norma": "ABNT NBR 14724:2024",
     "slug": "consideracoes-finais-tcc",
     "prioridade": 18,
@@ -942,7 +966,7 @@
   },
   {
     "categoria": "TCC passo a passo",
-    "atualizado": "2026-10-15",
+    "atualizado": "2026-12-05",
     "norma": "ABNT NBR 14724:2024",
     "slug": "lista-de-ilustracoes-e-tabelas-abnt",
     "prioridade": 22,
@@ -1171,7 +1195,7 @@
   },
   {
     "categoria": "Trabalhos do semestre",
-    "atualizado": "2026-10-15",
+    "atualizado": "2026-12-05",
     "slug": "slides-abnt",
     "prioridade": 27,
     "rotulo": "Slides ABNT",
@@ -1209,6 +1233,14 @@
       {
         "titulo": "UERN, Manual de normalização do SIB (2025)",
         "url": "https://portal.uern.br/dsib/wp-content/uploads/sites/2/2025/02/MANUAL-DE-NORMALIZACAO-SIBUERN-2025.pdf"
+      },
+      {
+        "titulo": "Unilab, Manual de normalização de trabalhos acadêmicos (2. ed., 2025), com a NBR 14724:2024",
+        "url": "https://unilab.edu.br/wp-content/uploads/2025/08/Manual-de-normalizacao-de-trabalhos-academicos-da-Unilab-ago-2025_compressed.pdf"
+      },
+      {
+        "titulo": "UNISA, Manual de normatização ABNT (2025)",
+        "url": "https://www.unisa.br/wp-content/uploads/2025/04/2025_Manual-de-Normatizacao_ABNT.pdf"
       }
     ],
     "publicado": "2026-10-15"
