@@ -99,6 +99,7 @@ try {
     if (over.site) f.set("site", over.site);
     if (over.pacote) f.set("pacote", over.pacote);
     if (over.urgente) f.set("urgente", "sim");
+    if (over.origem !== undefined) f.set("origem", over.origem);
     if (over.manual) f.set("manual", over.manual, over.nomeManual ?? "manual.pdf");
     return fetch(BASE + "/api/pedidos", { method: "POST", headers: { ...H, "CF-Connecting-IP": ip }, body: f });
   };
@@ -123,10 +124,10 @@ try {
   r = await pedir({ pacote: "vip" }, "8.8.8.8"); ok(r.status === 400, "paquete inventado: rechaza");
   r = await pedir({ manual: new Blob(["MZ ejecutable disfrazado"]), nomeManual: "manual.pdf" }, "8.8.8.8"); ok(r.status === 400, "un manual que dice ser PDF pero no lo es: rechaza");
   const avisosAntesBanca = avisos.length;
-  r = await pedir({ pacote: "banca", urgente: true, manual: pdf("manual da faculdade") }, "8.8.8.8"); const cb = await r.json();
+  r = await pedir({ pacote: "banca", urgente: true, manual: pdf("manual da faculdade"), origem: "/Guias/Quanto-Custa-Formatar-TCC/" }, "8.8.8.8"); const cb = await r.json();
   ok(r.status === 200 && cb.ok && cb.id, "pedido «Pronto para a banca», urgente y con manual: aceptado");
   let det = await (await fetch(BASE + `/api/admin/pedidos/${cb.id}`)).json();
-  ok(det.pedido.pacote === "banca" && det.pedido.urgente === 1 && det.pedido.manual_tipo === "pdf" && det.pedido.consentimento_versao === "2026-11-17", "el panel ve el paquete, la urgencia, el manual y la versión nueva de los términos");
+  ok(det.pedido.pacote === "banca" && det.pedido.urgente === 1 && det.pedido.manual_tipo === "pdf" && det.pedido.consentimento_versao === "2026-12-05", "el panel ve el paquete, la urgencia, el manual y la versión nueva de los términos");
   const msgU = decodeURIComponent((det.boas_vindas?.urgente || "").split("text=")[1] || ""), msgS = decodeURIComponent((det.boas_vindas?.sem24 || "").split("text=")[1] || "");
   ok(/^https:\/\/wa\.me\/\d+\?text=/.test(det.boas_vindas?.urgente || "") && /Oi, Maria Souza!/.test(msgU) && msgU.includes("#" + cb.id) && /24 horas/.test(msgU) && /não sou eu/.test(msgU), "urgente: boas-vindas com o nome registrado, o número do pedido, 24 h e o aviso de golpe");
   ok(/prazo normal, sem o acréscimo/.test(msgS) && /72 horas/.test(msgS), "urgente sem 24 h: a segunda mensagem tira o acréscimo e volta às 72 h");
@@ -140,6 +141,11 @@ try {
   await aguardaAviso(avisosAntesBanca + 1);
   const avB = avisos[avisos.length - 1];
   ok(/URGENTE/.test(avB.titulo) && /Pronto para a banca/.test(avB.cuerpo) && /manual/.test(avB.cuerpo), `el aviso dice que es urgente, el paquete y que trae manual: «${avB.titulo} · ${avB.cuerpo}»`);
+  ok(det.pedido.origem === "/guias/quanto-custa-formatar-tcc/" && avB.cuerpo.includes("veio de /guias/quanto-custa-formatar-tcc/"), "el pedido guarda de qué página vino (en minúsculas) y el aviso lo dice");
+  r = await pedir({ origem: "https://otro-sitio.example/<script>" }, "8.8.4.4"); const cMala = await r.json();
+  ok(r.status === 200 && cMala.ok && (await (await fetch(BASE + `/api/admin/pedidos/${cMala.id}`)).json()).pedido.origem === null, "una origen con formato raro no rompe el pedido: se acepta sin origen");
+  r = await pedir({}, "8.8.4.5"); const cSin = await r.json();
+  ok(r.status === 200 && (await (await fetch(BASE + `/api/admin/pedidos/${cSin.id}`)).json()).pedido.origem === null, "un pedido sin origen (como los de antes) sigue funcionando");
   det = await (await fetch(BASE + `/api/admin/pedidos/${c1.id}`)).json();
   ok(det.pedido.pacote === "formatacao" && det.pedido.urgente === 0 && det.pedido.manual_tipo === null, "un pedido sin elegir nada queda como Formatação ABNT, sin urgencia ni manual");
   ok((await fetch(BASE + `/api/admin/pedidos/${c1.id}/manual`)).status === 404, "pedido sin manual: el panel no ofrece descarga (404)");

@@ -1,13 +1,14 @@
-// Opiniões de quem usou o site e o Kit TCC. Tudo vem de conteudo/avaliacoes.json (ou do arquivo da variável AVALIACOES, só para as provas).
+// Opiniões de quem usou o site, o serviço de formatação e o Kit TCC. Tudo vem de conteudo/avaliacoes.json (ou do arquivo da variável AVALIACOES, só para as provas).
 // Regras de honestidade, que o build confere:
 //  - só entra opinião REAL, com a autorização de quem a escreveu (autorizouPublicar: true);
 //  - "compraVerificada: true" só vale quando a opinião veio da Hotmart (fonte "hotmart");
 //  - nunca se inventa nota nem texto; sem opiniões, a página do kit mostra um convite honesto e nenhum dado estruturado de avaliação.
-// O build.mjs chama preparaAvaliacoes() e troca {{AVALIACOES_KIT}}, {{AVALIACOES_HOME}} e {{KIT_REVIEWS_LD}}.
+// O build.mjs chama preparaAvaliacoes() e troca {{AVALIACOES_KIT}}, {{AVALIACOES_SERVICO}}, {{AVALIACOES_HOME}} e {{KIT_REVIEWS_LD}}.
+// O serviço não ganha estrelas nos dados estruturados: o Google não mostra estrelas de opiniões que o próprio site publica sobre si mesmo.
 import { readFileSync } from "node:fs";
 
 const FONTES = { hotmart: "Opinião pela Hotmart", email: "Opinião enviada por e-mail", whatsapp: "Opinião enviada por WhatsApp" };
-const PRODUTOS = ["kit", "geral"];
+const PRODUTOS = { kit: "Kit TCC", servico: "Formatação ABNT", geral: "Ferramentas gratuitas" };
 const RE_DATA = /^\d{4}-\d{2}-\d{2}$/;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -26,7 +27,7 @@ export function carregaAvaliacoes(caminho = process.env.AVALIACOES || "conteudo/
     if (typeof a.texto !== "string" || a.texto.trim().length < 15 || a.texto.length > 600) throw new Error(`${onde}: "texto" deve ter de 15 a 600 letras`);
     if (a.perfil !== undefined && (typeof a.perfil !== "string" || a.perfil.length > 60)) throw new Error(`${onde}: "perfil" deve ter até 60 letras`);
     if (a.nota !== undefined && (!Number.isInteger(a.nota) || a.nota < 1 || a.nota > 5)) throw new Error(`${onde}: "nota" deve ser um número inteiro de 1 a 5 (ou ficar de fora)`);
-    if (!PRODUTOS.includes(a.produto)) throw new Error(`${onde}: "produto" deve ser "kit" ou "geral"`);
+    if (!Object.hasOwn(PRODUTOS, a.produto)) throw new Error(`${onde}: "produto" deve ser "kit", "servico" ou "geral"`);
     if (!Object.hasOwn(FONTES, a.fonte)) throw new Error(`${onde}: "fonte" deve ser hotmart, email ou whatsapp`);
     if (a.compraVerificada === true && a.fonte !== "hotmart") throw new Error(`${onde}: "compraVerificada" só vale quando a fonte é a Hotmart`);
     if ([a.nome, a.perfil, a.texto].some((x) => typeof x === "string" && x.includes("{{"))) throw new Error(`${onde}: o texto não pode conter "{{"`);
@@ -43,7 +44,7 @@ const dataCurta = (iso) => { const m = ["jan.", "fev.", "mar.", "abr.", "maio", 
 
 function cartao(a, comProduto = false) {
   const selo = a.compraVerificada === true ? "Compra verificada na Hotmart" : FONTES[a.fonte];
-  return `<li class="opiniao"><blockquote><p>${esc(a.texto.trim())}</p></blockquote>${a.nota ? estrelas(a.nota) : ""}<p class="opiniao-autor"><strong>${esc(a.nome.trim())}</strong>${a.perfil ? ", " + esc(a.perfil) : ""}</p><p class="opiniao-meta">${esc(selo)} · ${dataCurta(a.data)}${comProduto ? " · " + (a.produto === "kit" ? "Kit TCC" : "Ferramentas gratuitas") : ""}</p></li>`;
+  return `<li class="opiniao"><blockquote><p>${esc(a.texto.trim())}</p></blockquote>${a.nota ? estrelas(a.nota) : ""}<p class="opiniao-autor"><strong>${esc(a.nome.trim())}</strong>${a.perfil ? ", " + esc(a.perfil) : ""}</p><p class="opiniao-meta">${esc(selo)} · ${dataCurta(a.data)}${comProduto ? " · " + PRODUTOS[a.produto] : ""}</p></li>`;
 }
 
 const CONVITE = `<p class="opinioes-vazio">Ainda não há opiniões publicadas: o Kit TCC é novo. Quem comprar pode contar como foi escrevendo para <a href="mailto:{{CONTACT_EMAIL}}?subject=Minha%20opini%C3%A3o%20sobre%20o%20Kit%20TCC">{{CONTACT_EMAIL}}</a>. Eu só publico a opinião com a sua autorização, com o seu nome (ou só as iniciais), sem inventar nada e sem mudar o sentido do que você escreveu.</p>`;
@@ -52,6 +53,7 @@ export function preparaAvaliacoes(kitAtivo, caminho, hoje) {
   const itens = carregaAvaliacoes(caminho, hoje);
   const ordenadas = [...itens].sort((x, y) => y.data.localeCompare(x.data));
   const doKit = ordenadas.filter((a) => a.produto === "kit");
+  const doServico = ordenadas.filter((a) => a.produto === "servico");
   const comNota = doKit.filter((a) => a.nota);
   let ld = "";
   if (comNota.length) {
@@ -62,6 +64,12 @@ export function preparaAvaliacoes(kitAtivo, caminho, hoje) {
   const home = ordenadas.filter((a) => kitAtivo || a.produto !== "kit").slice(0, 3);
   return {
     total: itens.length,
+    // Página do serviço: a seção só aparece quando houver pelo menos uma opinião real de cliente; sem opiniões, a página fica igual.
+    servicoHtml: doServico.length
+      ? `<section class="secao secao--claro" id="opinioes-clientes" aria-labelledby="opinioes-clientes-titulo"><div class="container"><div class="secao-topo revelar"><span class="etiqueta">Opiniões</span><h2 id="opinioes-clientes-titulo">O que dizem os clientes da formatação</h2></div><ul class="opinioes" role="list">${doServico.map((a) => cartao(a)).join("")}</ul></div></section>
+
+`
+      : "",
     kitHtml: doKit.length ? `<ul class="opinioes" role="list">${doKit.map((a) => cartao(a)).join("")}</ul>` : CONVITE,
     homeHtml: home.length
       ? `<section class="secao" id="opinioes-inicio" aria-labelledby="opinioes-inicio-titulo"><div class="container"><div class="secao-topo revelar"><span class="etiqueta">Opiniões</span><h2 id="opinioes-inicio-titulo">O que dizem as pessoas que usaram o site</h2></div><ul class="opinioes" role="list">${home.map((a) => cartao(a, true)).join("")}</ul></div></section>\n\n`

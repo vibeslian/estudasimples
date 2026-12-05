@@ -78,6 +78,7 @@
         el("p", { texto: ROTULO[p.status] || p.status }),
         el("p", { texto: (p.pacote === "banca" ? "Pacote Pronto para a banca (conferir citações e referências, listas, relatório, 2 rodadas)" : "Pacote Formatação ABNT") + (p.urgente ? " · URGENTE: entrega em 24 h (confirme ou recuse as 24 h na mensagem de boas-vindas)" : "") }),
         el("p", { texto: "WhatsApp " + (p.whatsapp || "") + " · " + (TAM[p.tamanho] || "") + " · " + (p.arquivo_nome || "") + " (" + Math.round(p.arquivo_bytes / 1024) + " KB)" }),
+        el("p", { texto: "Veio de: " + (p.origem || "não se sabe (pedido antigo, criado no painel ou sem a página anterior)") }),
       ];
       if (d.boas_vindas) {
         var bv = d.boas_vindas, zapBtn = function (href, texto, classe) { return el("a", { class: "btn " + classe, href: href, target: "_blank", rel: "noopener", texto: texto }); };

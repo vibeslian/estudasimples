@@ -9,7 +9,11 @@ import { criaPreferencia, lePagamento, procuraPagamentos, pagamentoValeParaPedid
 const TAMANHOS = new Set(["ate30", "de31a60", "mais60"]);
 const PACOTES = new Set(["formatacao", "banca"]);
 const MAX_MANUAL = 10 * 1024 * 1024; // 10 MB
-const VERSAO_TERMOS = "2026-11-17";
+const VERSAO_TERMOS = "2026-12-05";
+// De qual página do próprio site a pessoa chegou ao formulário (ex.: "capa", "guia-normas-abnt" ou "/guias/quanto-custa-formatar-tcc/").
+// Só letras minúsculas, números, hífens e barras; qualquer outra coisa é descartada (o pedido segue normalmente, sem origem).
+const ORIGEM_RE = /^[a-z0-9/][a-z0-9/-]{0,79}$/;
+const origemLimpa = (v) => { const s = String(v || "").trim().toLowerCase(); return ORIGEM_RE.test(s) ? s : null; };
 
 async function turnstileOk(env, token, ip) {
   if (!env.TURNSTILE_SECRET) return true; // antispam opcional: só vale se a chave estiver configurada
@@ -45,6 +49,7 @@ export async function criaPedido(request, env) {
   const pacote = String(f.get("pacote") || "formatacao");
   if (!PACOTES.has(pacote)) return erro(400, "Escolha o pacote.");
   const urgente = f.get("urgente") === "sim" ? 1 : 0;
+  const origem = origemLimpa(f.get("origem"));
   const whatsapp = normalizaWhatsapp(f.get("whatsapp"));
   if (!whatsapp) return erro(400, "Confira o WhatsApp: use o DDD e o número, por exemplo (63) 91234-5678.");
   const nome = nomeLimpo(f.get("nome"));
@@ -72,14 +77,14 @@ export async function criaPedido(request, env) {
   try {
     if (chaveManual) await env.ARQUIVOS.put(chaveManual, await man.arrayBuffer(), { httpMetadata: { contentType: TIPOS[tipoManual].mime } });
     await env.DB.prepare(
-      "INSERT INTO pedidos (id, token, nome, whatsapp, tamanho, arquivo_nome, arquivo_tipo, arquivo_bytes, status, criado_em, apagar_em, consentimento_em, consentimento_versao, ip_hash, pacote, urgente, manual_tipo) " +
-        "VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, 'recebido', ?9, ?10, ?9, ?11, ?12, ?13, ?14, ?15)",
-    ).bind(id, token, nome || null, whatsapp, tamanho, nomeArquivoSeguro(arq.name), tipo, arq.size, t, t + DIAS_APAGAR_SIN_CONCLUIR * 86400, VERSAO_TERMOS, ip, pacote, urgente, tipoManual).run();
+      "INSERT INTO pedidos (id, token, nome, whatsapp, tamanho, arquivo_nome, arquivo_tipo, arquivo_bytes, status, criado_em, apagar_em, consentimento_em, consentimento_versao, ip_hash, pacote, urgente, manual_tipo, origem) " +
+        "VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, 'recebido', ?9, ?10, ?9, ?11, ?12, ?13, ?14, ?15, ?16)",
+    ).bind(id, token, nome || null, whatsapp, tamanho, nomeArquivoSeguro(arq.name), tipo, arq.size, t, t + DIAS_APAGAR_SIN_CONCLUIR * 86400, VERSAO_TERMOS, ip, pacote, urgente, tipoManual, origem).run();
   } catch (e) {
     await env.ARQUIVOS.delete(chaveManual ? [chave, chaveManual] : chave); // não deixa arquivo solto se o registro falhar
     return erro(500, "Não foi possível registrar o pedido. Tente de novo em instantes.");
   }
-  const desc = [{ ate30: "ate 30 paginas", de31a60: "31 a 60 paginas", mais60: "mais de 60 paginas" }[tamanho], pacote === "banca" ? "Pronto para a banca" : "Formatacao ABNT", urgente ? "URGENTE 24 h" : null, temManual ? "com manual da faculdade" : null].filter(Boolean).join(", ");
+  const desc = [{ ate30: "ate 30 paginas", de31a60: "31 a 60 paginas", mais60: "mais de 60 paginas" }[tamanho], pacote === "banca" ? "Pronto para a banca" : "Formatacao ABNT", urgente ? "URGENTE 24 h" : null, temManual ? "com manual da faculdade" : null, origem ? `veio de ${origem}` : null].filter(Boolean).join(", ");
   await avisarLian(env, urgente ? "Novo pedido URGENTE" : "Novo pedido de formatacao", `Pedido ${id} (${desc}). Abra o painel para ver.`);
   return json({ ok: true, id, codigo: token });
 }

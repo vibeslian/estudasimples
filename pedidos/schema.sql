@@ -37,7 +37,8 @@ CREATE TABLE IF NOT EXISTS pedidos (
   ip_hash TEXT,
   pacote TEXT NOT NULL DEFAULT 'formatacao', -- formatacao | banca
   urgente INTEGER NOT NULL DEFAULT 0,        -- 1 = pediu entrega em 24 h
-  manual_tipo TEXT                           -- docx | pdf quando o cliente anexou o manual da faculdade
+  manual_tipo TEXT,                          -- docx | pdf quando o cliente anexou o manual da faculdade
+  origem TEXT                                -- página do site de onde a pessoa chegou ao formulário (ex.: capa, /guias/...)
 );
 
 CREATE INDEX IF NOT EXISTS idx_pedidos_status ON pedidos (status, criado_em);

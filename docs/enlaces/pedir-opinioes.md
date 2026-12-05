@@ -33,5 +33,5 @@ https://estudasimples.com.br
 
 ## Cuando la persona responde
 1. Guardar la captura del mensaje con la autorización (fuera del repositorio: es un dato personal).
-2. Pasarle a Claude el texto y el primer nombre; Claude lo agrega a `conteudo/avaliacoes.json`, construye y publica.
+2. Pasarle a Claude el texto y el primer nombre; Claude lo agrega a `conteudo/avaliacoes.json` (cliente de la formatación: `"produto": "servico"`, sale en la página del servicio y en el inicio; Kit TCC: `"kit"`; herramientas y guías: `"geral"`), construye y publica.
 3. Solo con 1 opinión real o más se muestran las estrellas en los datos para Google; nunca antes.

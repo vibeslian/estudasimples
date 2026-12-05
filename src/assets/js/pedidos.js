@@ -47,6 +47,15 @@
       var lanc = document.getElementById("pdLanc"); // aviso do preço de lançamento: só vale para a Formatação ABNT
       if (lanc) lanc.hidden = pacote === "banca";
     };
+    // De qual página do site a pessoa chegou aqui: ?origem= / #origem= (vem da página do serviço ou de uma ferramenta) ou, sem isso,
+    // a página anterior do próprio site. Nunca guarda endereços de outros sites. O servidor confere de novo o formato.
+    var ORIGEM_RE = /^[a-z0-9\/][a-z0-9\/-]{0,79}$/;
+    var origem = (new URLSearchParams(location.search).get("origem") || new URLSearchParams(location.hash.replace(/^#/, "")).get("origem") || "").toLowerCase();
+    if (!ORIGEM_RE.test(origem)) {
+      origem = "";
+      try { var ant = new URL(document.referrer); if (ant.origin === location.origin && ant.pathname !== location.pathname) origem = ant.pathname.toLowerCase(); } catch (e) { /* sem página anterior */ }
+      if (!ORIGEM_RE.test(origem)) origem = "";
+    }
     var pedido = /[?&]pacote=(banca|formatacao)\b/.exec(location.search);
     if (pedido) { var op = form.querySelector('input[name="pacote"][value="' + pedido[1] + '"]'); if (op) op.checked = true; }
     Array.prototype.forEach.call(form.querySelectorAll('input[name="pacote"]'), function (r) { r.addEventListener("change", atualizaPrecos); });
@@ -72,6 +81,7 @@
       if (!document.getElementById("pdConsent").checked) return mostrarErro("É preciso concordar com os Termos de Uso e a Política de Privacidade.", document.getElementById("pdConsent"));
       var dados = new FormData(form);
       dados.set("consentimento", "sim");
+      if (origem) dados.set("origem", origem);
       enviar.disabled = true; enviar.textContent = "Enviando…";
       fetch("/api/pedidos", { method: "POST", body: dados })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })

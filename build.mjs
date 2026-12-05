@@ -193,6 +193,7 @@ function render(text, origem = "servico", rel = "") {
     .replace(/[{][{]GUIAS_DESTAQUE:([0-9]+)[}][}]/g, (_, n) => gb.destaque(Number(n)))
     .split("{{GUIAS_JSONLD}}").join(gb.indiceJson())
     .split("{{AVALIACOES_KIT}}").join(avaliacoes.kitHtml)
+    .split("{{AVALIACOES_SERVICO}}").join(avaliacoes.servicoHtml)
     .split("{{AVALIACOES_HOME}}").join(avaliacoes.homeHtml)
     .split("{{KIT_REVIEWS_LD}}").join(avaliacoes.reviewsLd)
     .split("{{PERCURSO_HTML}}").join(conexoes.percursoHtml(origem === "servico" ? undefined : origem))

@@ -9,6 +9,11 @@
   var origem = new URLSearchParams(location.hash.replace(/^#/, "")).get("origem") || new URLSearchParams(location.search).get("origem");
   if (!origem || !Object.prototype.hasOwnProperty.call(links, origem)) return;
   document.querySelectorAll("a[data-whatsapp]").forEach(function (a) { a.href = links[origem]; });
+  // Os botões do formulário de pedido levam a mesma origem, para o pedido feito pelo site também dizer de onde veio.
+  document.querySelectorAll('a[href^="/pedir-formatacao/"]').forEach(function (a) {
+    var h = a.getAttribute("href");
+    a.setAttribute("href", h + (h.indexOf("?") < 0 ? "?" : "&") + "origem=" + encodeURIComponent(origem));
+  });
 })();
 
 // Barra fixa do WhatsApp (celular): aparece enquanto nenhum outro botão do WhatsApp está à vista, e some quando um aparece.
