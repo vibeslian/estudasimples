@@ -1,6 +1,7 @@
 # Agenda fija de la junta semanal (cada lunes)
 
 Decidido por Lian el 5/12/2026. Cada junta sigue estas secciones, en este orden, y se guarda como `docs/juntas/AAAA-MM-DD.md`.
+Los pasos para hacerla y el calendario con lo que toca cada lunes están en `como-hacer-la-junta.md`. Lian solo escribe «haz la junta».
 
 ## 1. Números (con la fuente al lado)
 - **Search Console** (clics que llegan desde Google; 7 y 28 días): clics, apariciones, posición media.

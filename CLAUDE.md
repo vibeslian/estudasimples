@@ -14,6 +14,14 @@ Cada vez que publiques algo en EstudaSimples (push a `main`), el orden es: publi
 - Nunca escribas el valor de la clave en chats, Bitácora ni documentos; en esos lugares di solo "archivo de clave". Detalles: `docs/indexnow.md`.
 - Google no usa IndexNow: Search Console y la lista de URLs para pedir indexación se siguen entregando aparte.
 
+## Junta semanal: todos los lunes (regla fija, desde el 5/12/2026)
+Cuando Lian escriba «haz la junta», «junta de hoy» o algo parecido (normalmente un lunes), hacer SIEMPRE el mismo estudio, sin que tenga que explicar nada:
+- **Cómo:** seguir paso a paso `docs/juntas/como-hacer-la-junta.md` (datos, dos directores independientes, análisis de rendimiento, decisiones) y las secciones de `docs/juntas/agenda-fija.md`. El calendario de ese archivo dice qué toca medir cada lunes con fecha.
+- **Datos del sitio en un comando:** `node metricas-junta.mjs` (7 días) y `node metricas-junta.mjs 28`: páginas vistas, visitas, páginas por visita, tiempo, origen (Google, IAs, redes), aparato, clics de venta, pedidos y Hotmart.
+- **Search Console y Cloudflare** se miran en el Chrome de Lian (él abre la sesión). Si no está abierto, decirlo al empezar y seguir con lo demás.
+- Resultado en `docs/juntas/AAAA-MM-DD.md`, en la Bitácora y en el chat en español simple. Cambios de SEO: solo con pruebas, revisor y el «sí» de Lian para publicar.
+- Si Lian pide la junta otro día, se hace igual, con los 7 días que terminan ayer.
+
 ## Modo de trabajo con Lian (regla fija, desde el 20/10/2026)
 Lian trabaja directo conmigo: soy su asesor y su programador a la vez. Estas reglas valen en todas las conversaciones futuras.
 

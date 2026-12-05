@@ -51,8 +51,8 @@ try {
   const act = porEvento(ini, fim), ant = porEvento(iniAnt, fimAnt);
   const a = resumen(act), b = resumen(ant);
   console.log(`\nCONTADOR PROPIO: del ${ini} al ${fim} (${DIAS} días), comparado con el ${iniAnt} al ${fimAnt}\n`);
-  if (ini < "2026-12-06") console.log("OJO: las visitas, el origen, el aparato y el tiempo se cuentan desde el 5/12/2026 por la tarde; en este periodo están incompletos y «páginas por visita» sale inflado. Desde el 13/12 (7 días) o el 3/1 (28 días) ya es fiable.
-");
+  if (iniAnt < "2026-11-17") console.log("OJO: las páginas vistas se cuentan desde el 16/11/2026; la comparación con el periodo anterior todavía no es justa.");
+  if (ini < "2026-12-06") console.log("OJO: las visitas, el origen, el aparato y el tiempo se cuentan desde el 5/12/2026 por la tarde; en este periodo están incompletos y «páginas por visita» sale inflado. Desde el 13/12 (7 días) o el 3/1 (28 días) ya es fiable.\n");
   console.log(`Páginas vistas:            ${num(a.vistas)}  (antes ${num(b.vistas)}, ${cambio(a.vistas, b.vistas)}) → ${num(Math.round(a.vistas / DIAS))} por día`);
   console.log(`Visitas:                   ${num(a.visitas)}  (antes ${num(b.visitas)}, ${cambio(a.visitas, b.visitas)})`);
   console.log(`Páginas por visita:        ${a.visitas ? (a.vistas / a.visitas).toFixed(2) : "sin datos"}`);
@@ -71,6 +71,15 @@ try {
   lista("Páginas más vistas:", top("vista", ini, fim));
   lista("Páginas por donde entra la gente:", top("entrada", ini, fim));
   lista("Páginas por donde entra la gente desde una IA:", top("fonte-ia", ini, fim, 5));
+  // Pedidos y ventas del periodo (sin nombre ni WhatsApp: solo código, estado, paquete, tamaño, valor y de qué página vino)
+  const desdeSeg = Math.floor(Date.parse(ini + "T03:00:00Z") / 1000);
+  const hastaSeg = Math.floor(Date.parse(fim + "T03:00:00Z") / 1000) + 86400;
+  const pedidos = consulta(`SELECT id, status, pacote, tamanho, valor_centavos, origem, criado_em FROM pedidos WHERE criado_em >= ${desdeSeg} AND criado_em < ${hastaSeg} ORDER BY criado_em`);
+  const reais = (c) => "R$ " + (c / 100).toFixed(2).replace(".", ",");
+  console.log(`\nPedidos del periodo: ${pedidos.length}  (pagados: ${pedidos.filter((x) => x.status === "pago").length})`);
+  pedidos.forEach((x) => console.log(`  ${dia(x.criado_em * 1000)}  ${x.id}  ${x.status.padEnd(12)} ${x.pacote}/${x.tamanho}  ${x.valor_centavos ? reais(x.valor_centavos) : "sin valor"}  vino de: ${x.origem || "no se sabe"}`));
+  const hot = consulta(`SELECT evento, COUNT(*) AS n, SUM(valor_centavos) AS c FROM vendas_hotmart WHERE criado_em >= ${desdeSeg} AND criado_em < ${hastaSeg} GROUP BY evento`);
+  console.log(`Hotmart: ${hot.length ? hot.map((h) => `${h.evento} ${h.n}${h.c ? ` (${reais(h.c)})` : ""}`).join(" · ") : "sin ventas ni avisos"}`);
   console.log("\nRecordatorio: esto NO es lo mismo que los clics de Search Console (que solo cuenta a quien llega desde Google).\n");
 } catch (e) {
   console.error("No se pudo leer la base. ¿Está iniciada la sesión de Cloudflare en wrangler? Detalle:", e.message.split("\n")[0]);
