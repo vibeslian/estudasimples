@@ -2,10 +2,18 @@
 // Sem cookies e sem dados pessoais: guarda só o dia, o caminho da página, o tipo de evento e um número.
 import { json, erro, lerJson, limitar } from "./util.mjs";
 
-export const EVENTOS = ["vista", "kit", "servico", "pedir", "whatsapp", "hotmart", "curso", "amazon", "amostra"];
+// Cliques e vistas, mais (desde 5/12/2026) as visitas: entrada (primeira página da aba), de onde veio (só a categoria),
+// tipo de aparelho, se continuou para uma segunda página e o tempo na página em faixas.
+export const EVENTOS = [
+  "vista", "kit", "servico", "pedir", "whatsapp", "hotmart", "curso", "amazon", "amostra",
+  "entrada", "continuou",
+  "fonte-google", "fonte-buscador", "fonte-ia", "fonte-rede", "fonte-direto", "fonte-outro",
+  "celular", "computador",
+  "tempo-0-10s", "tempo-10-30s", "tempo-30-60s", "tempo-1-3min", "tempo-3-10min", "tempo-10min-mais",
+];
 const PAGINA_RE = /^\/[a-z0-9\-\/]{0,90}$/;
 const ROBO_RE = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|curl|wget|python|node-fetch/i;
-const MAX_POR_DIA = 5000; // teto de registros por dia (contra abuso); não depende de quem envia
+const MAX_POR_DIA = 15000; // teto de registros por dia (contra abuso); não depende de quem envia. Cada página vista manda ~2 a 5 registros.
 
 // Dia no horário de Brasília (UTC-3), no formato AAAA-MM-DD.
 export const diaBrasil = (ms = Date.now()) => new Date(ms - 3 * 3600 * 1000).toISOString().slice(0, 10);

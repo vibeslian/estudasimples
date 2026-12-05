@@ -6,6 +6,9 @@ Decidido por Lian el 5/12/2026. Cada junta sigue estas secciones, en este orden,
 - **Search Console** (clics que llegan desde Google; 7 y 28 días): clics, apariciones, posición media.
 - **Contador propio** (todas las páginas vistas, vengan de donde vengan: Google, IAs, enlaces, directo): vistas por día y páginas más vistas.
 - No mezclar las dos cifras: Search Console cuenta personas que llegan desde Google; el contador cuenta páginas vistas (una persona puede ver varias).
+- **Comando para el contador** (solo lee la base, no cambia nada): `node metricas-junta.mjs` (7 días contra los 7 anteriores) o `node metricas-junta.mjs 28`. Da: páginas vistas y por día, **visitas**, **páginas por visita**, **% de visitas que vieron 2+ páginas**, **tiempo medio por página** (estimado por franjas) y las franjas de tiempo, **de dónde llegan** (Google, IAs como ChatGPT/Gemini/Perplexity, otros buscadores, redes, otros sitios, directo), **celular o computador**, clics del camino a la venta, páginas más vistas, páginas de entrada y páginas por donde entra gente desde una IA. Las visitas se cuentan desde el 5/12/2026: fiables desde el 13/12 (7 días) y el 3/1/2027 (28 días).
+- **Lo que hay que mirar cada semana:** si suben las visitas desde IAs (señal de que nos recomiendan), qué páginas retienen más (más tiempo y más 2+ páginas) y cuáles hacen que la gente se vaya en menos de 10 s (candidatas para la sección 2).
+- Cloudflare Web Analytics (panel de Cloudflare → el sitio → Analytics) sirve de segunda opinión para visitas, países y sitios de origen; necesita la sesión de Lian abierta en Chrome.
 - Camino a la venta: vistas del servicio, clics «pedir», pedidos (con su «Veio de»), pagos, ventas de la Hotmart.
 
 ## 2. Análisis de optimización de rendimiento (nuevo, 5/12/2026)

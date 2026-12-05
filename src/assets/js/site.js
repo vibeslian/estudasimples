@@ -167,8 +167,9 @@
   }
 })();
 
-// Contador anônimo do Estuda Simples: conta a visita da página e os cliques nos botões de compra.
-// Sem cookies e sem dados pessoais (só o caminho da página e o tipo de clique). Só funciona no site publicado.
+// Contador anônimo do Estuda Simples: conta a visita da página, os cliques nos botões de compra, as visitas
+// (origem em categoria, aparelho, se viu uma segunda página) e o tempo na página em faixas.
+// Sem cookies e sem dados pessoais (só o caminho da página e o tipo de evento). Só funciona no site publicado.
 (function () {
   if (location.hostname !== "estudasimples.com.br" || !navigator.sendBeacon) return;
   function envia(evento) {
@@ -187,6 +188,73 @@
     return null;
   }
   envia("vista");
+  // Visita: a primeira página aberta nesta aba. Uma marca na memória da aba (sessionStorage) diz se a visita já começou;
+  // ela some ao fechar a aba e nunca é enviada. Na entrada manda só a categoria de origem e o tipo de aparelho.
+  // "es-paginas" guarda "número|última página" (ex.: "2|/guias/normas-abnt/"); -1 = a aba não deixa guardar.
+  function lerMemoria() {
+    try {
+      var m = /^(\d+)\|(.*)$/.exec(sessionStorage.getItem("es-paginas") || "");
+      return m ? { n: Number(m[1]), ultima: m[2] } : { n: 0, ultima: "" };
+    } catch (e) { return { n: -1, ultima: "" }; }
+  }
+  function gravaMemoria(n) {
+    var v = n + "|" + location.pathname;
+    try { sessionStorage.setItem("es-paginas", v); return sessionStorage.getItem("es-paginas") === v; } catch (e) { return false; }
+  }
+  function origem() {
+    var IA = /(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|gemini\.google\.com|bard\.google\.com|copilot\.microsoft\.com|claude\.ai|deepseek\.com|meta\.ai|you\.com|poe\.com|grok\.com|mistral\.ai)$/;
+    var utm = "";
+    try { utm = (new URLSearchParams(location.search).get("utm_source") || "").toLowerCase(); } catch (e) { /* sem utm */ }
+    var REDE = /(^|\.)(facebook\.com|fb\.com|messenger\.com|instagram\.com|t\.co|x\.com|twitter\.com|linkedin\.com|lnkd\.in|pinterest\.[a-z.]+|pin\.it|reddit\.com|youtube\.com|youtu\.be|tiktok\.com|kwai\.com|whatsapp\.com|wa\.me|threads\.net|telegram\.org|t\.me|discord\.com|bsky\.app)$/;
+    if (IA.test(utm)) return "fonte-ia"; // o ChatGPT e outras IAs acrescentam ?utm_source=chatgpt.com aos links
+    if (/^(instagram|facebook|fb|whatsapp|tiktok|youtube|linkedin|pinterest|kwai|threads|twitter|x|telegram|discord|reddit)$/.test(utm) || REDE.test(utm)) return "fonte-rede";
+    var host = "";
+    try { host = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ""; } catch (e) { /* referência inválida */ }
+    if (!host) return "fonte-direto";
+    if (host === location.hostname) return null; // veio de outra página do próprio site (aba reaberta): não é uma visita nova
+    if (IA.test(host)) return "fonte-ia";
+    if (/(^|\.)google\.[a-z.]+$/.test(host) || host === "com.google.android.googlequicksearchbox") return "fonte-google";
+    if (/(^|\.)(bing\.com|duckduckgo\.com|yahoo\.com|ecosia\.org|yandex\.[a-z]+|search\.brave\.com|startpage\.com)$/.test(host)) return "fonte-buscador";
+    if (REDE.test(host)) return "fonte-rede";
+    return "fonte-outro";
+  }
+  var celular = /Mobi|Android|iPhone|iPod/i.test(navigator.userAgent);
+  var mem = lerMemoria();
+  if (mem.n === 0) {
+    var fonte = origem();
+    if (fonte && gravaMemoria(1)) { // só conta a visita se a aba conseguiu guardar a marca (senão cada página viraria uma visita)
+      envia("entrada");
+      envia(fonte);
+      envia(celular ? "celular" : "computador");
+    }
+  } else if (mem.n > 0 && mem.ultima !== location.pathname) { // recarregar a mesma página não conta como página nova
+    gravaMemoria(mem.n + 1);
+    if (mem.n === 1) envia("continuou"); // a visita passou para uma segunda página (o resto saiu na primeira)
+  }
+  // Tempo nesta página: só o tempo com a aba à vista, enviado uma vez, em faixas (nunca o valor exato), quando a pessoa sai.
+  // No computador espera a saída de verdade (pagehide); no celular a saída nem sempre avisa, então também conta ao trocar de aba ou de app.
+  var visivel = 0, desde = document.visibilityState === "visible" ? Date.now() : 0, tempoEnviado = false;
+  function faixa(s) {
+    if (s < 10) return "tempo-0-10s";
+    if (s < 30) return "tempo-10-30s";
+    if (s < 60) return "tempo-30-60s";
+    if (s < 180) return "tempo-1-3min";
+    if (s < 600) return "tempo-3-10min";
+    return "tempo-10min-mais";
+  }
+  function saiu() {
+    if (desde) { visivel += Date.now() - desde; desde = 0; }
+    if (tempoEnviado) return;
+    tempoEnviado = true;
+    envia(faixa(visivel / 1000));
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") {
+      if (celular) saiu();
+      else if (desde) { visivel += Date.now() - desde; desde = 0; }
+    } else if (!desde) desde = Date.now();
+  });
+  window.addEventListener("pagehide", saiu);
   document.addEventListener("click", function (ev) {
     var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
     if (!a) return;

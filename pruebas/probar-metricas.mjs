@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { DatabaseSync } from "node:sqlite";
+import vm from "node:vm";
 
 const RAIZ = path.resolve("..");
 const importa = (f) => import(pathToFileURL(path.join(RAIZ, "pedidos", "src", f)).href);
@@ -75,6 +76,92 @@ try {
   const r = await (await metricas.resumo(env, 7)).json();
   ok(r.ok && r.porEvento.find((x) => x.evento === "vista").n === 3 && r.porPagina[0].pagina === "/gerador-de-capa-abnt/", "el resumo del panel suma por evento y ordena las páginas por clics de compra");
   ok(/^\d{4}-\d{2}-\d{2}$/.test(metricas.diaBrasil()) && metricas.diaBrasil(Date.UTC(2026, 10, 17, 2, 0)) === "2026-11-16", "el día se cuenta en horario de Brasília (02:00 UTC del 17 = 16 en Brasil)");
+
+  // Eventos de visita (5/12/2026): entrada, origen en categoría, aparato, segunda página y tiempo en franjas
+  for (const e of ["entrada", "continuou", "fonte-google", "fonte-ia", "fonte-direto", "celular", "computador", "tempo-1-3min", "tempo-10min-mais"]) {
+    await metricas.registra(req("/api/m", { p: "/kit-tcc/", e }), env);
+  }
+  ok(soma(env, "/kit-tcc/", "fonte-ia") === 1 && soma(env, "/kit-tcc/", "tempo-1-3min") === 1 && soma(env, "/kit-tcc/", "entrada") === 1, "el servidor acepta los eventos nuevos de visita (origen, aparato, tiempo)");
+  ok((await metricas.registra(req("/api/m", { p: "/kit-tcc/", e: "fonte-chatgpt.com/c/123" }), env)).status === 400, "un origen con dirección exacta (no una categoría) se rechaza: 400");
+
+  console.log("\n== Contador en el navegador (site.js) ==");
+  const codigo = fs.readFileSync(path.join(RAIZ, "src", "assets", "js", "site.js"), "utf8");
+  const ini = codigo.indexOf("// Contador anônimo do Estuda Simples");
+  ok(ini > 0, "se encontró el bloque del contador en site.js");
+  const contador = codigo.slice(ini);
+  // Abre una página en un navegador de mentira y devuelve los eventos enviados (y la función para «salir» de la página)
+  function abre({ url = "https://estudasimples.com.br/kit-tcc/", referrer = "", ua = "Mozilla/5.0 (Windows NT 10.0) Chrome/150", memoria = {}, sinMemoria = false, memoriaMuda = false, host = "estudasimples.com.br" } = {}) {
+    const enviados = [];
+    const oyentes = {};
+    const u = new URL(url);
+    const doc = { referrer, visibilityState: "visible", addEventListener: (t, f) => { (oyentes["d" + t] ||= []).push(f); } };
+    const ses = sinMemoria
+      ? { getItem() { throw new Error("bloqueado"); }, setItem() { throw new Error("bloqueado"); } }
+      : { getItem: (k) => (k in memoria ? memoria[k] : null), setItem: (k, v) => { if (!memoriaMuda) memoria[k] = v; } };
+    let ahora = 1_000_000;
+    const ctx = {
+      location: { hostname: host, pathname: u.pathname, search: u.search, origin: u.origin },
+      navigator: { userAgent: ua, sendBeacon: (_, body) => { enviados.push(JSON.parse(body).e); return true; } },
+      document: doc, sessionStorage: ses, URL, URLSearchParams,
+      Date: { now: () => ahora },
+      window: { addEventListener: (t, f) => { (oyentes["w" + t] ||= []).push(f); } },
+    };
+    vm.runInNewContext(contador, ctx);
+    return {
+      enviados, memoria,
+      espera: (s) => { ahora += s * 1000; },
+      oculta: () => { doc.visibilityState = "hidden"; (oyentes.dvisibilitychange || []).forEach((f) => f()); },
+      muestra: () => { doc.visibilityState = "visible"; (oyentes.dvisibilitychange || []).forEach((f) => f()); },
+      sale: () => { (oyentes.wpagehide || []).forEach((f) => f()); },
+    };
+  }
+  const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  let n = abre({ referrer: "https://www.google.com.br/" });
+  ok(igual(n.enviados, ["vista", "entrada", "fonte-google", "computador"]), `entrada desde Google en computador: ${n.enviados.join(", ")}`);
+  ok(abre({ referrer: "https://chatgpt.com/" }).enviados.includes("fonte-ia"), "llegó desde ChatGPT: fonte-ia");
+  ok(abre({ url: "https://estudasimples.com.br/kit-tcc/?utm_source=chatgpt.com", referrer: "" }).enviados.includes("fonte-ia"), "ChatGPT sin referrer pero con ?utm_source=chatgpt.com: fonte-ia");
+  ok(abre({ referrer: "https://gemini.google.com/app" }).enviados.includes("fonte-ia"), "Gemini (que es de Google) cuenta como IA, no como Google");
+  ok(abre({ referrer: "https://www.perplexity.ai/search" }).enviados.includes("fonte-ia"), "Perplexity: fonte-ia");
+  ok(abre({ referrer: "https://www.bing.com/" }).enviados.includes("fonte-buscador"), "Bing: fonte-buscador");
+  ok(abre({ referrer: "https://l.instagram.com/" }).enviados.includes("fonte-rede"), "Instagram: fonte-rede");
+  ok(abre({ referrer: "android-app://com.google.android.googlequicksearchbox/" }).enviados.includes("fonte-google"), "la app de Google en Android: fonte-google");
+  ok(abre({ referrer: "https://www.ufmg.br/biblioteca/" }).enviados.includes("fonte-outro"), "otro sitio (una universidad): fonte-outro");
+  ok(abre({ referrer: "" }).enviados.includes("fonte-direto"), "sin página anterior: fonte-direto");
+  ok(abre({ ua: "Mozilla/5.0 (Linux; Android 14) Mobile Safari" }).enviados.includes("celular"), "Android: celular");
+  ok(abre({ ua: "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0)" }).enviados.includes("celular"), "iPhone: celular");
+  const mem = {};
+  abre({ referrer: "https://www.google.com/", memoria: mem });
+  const p2 = abre({ url: "https://estudasimples.com.br/gerador-de-capa-abnt/", referrer: "https://estudasimples.com.br/kit-tcc/", memoria: mem });
+  ok(igual(p2.enviados, ["vista", "continuou"]), `segunda página de la misma visita: solo vista y continuou (${p2.enviados.join(", ")})`);
+  const p3 = abre({ url: "https://estudasimples.com.br/gerador-de-sumario-abnt/", referrer: "https://estudasimples.com.br/gerador-de-capa-abnt/", memoria: mem });
+  ok(igual(p3.enviados, ["vista"]) && mem["es-paginas"] === "3|/gerador-de-sumario-abnt/", "tercera página: solo vista (continuou se cuenta una vez por visita)");
+  const memR = {};
+  abre({ referrer: "https://www.google.com/", memoria: memR });
+  const recarga = abre({ referrer: "", memoria: memR });
+  ok(igual(recarga.enviados, ["vista"]) && memR["es-paginas"] === "1|/kit-tcc/", "recargar la primera página no cuenta como segunda página (no manda continuou)");
+  ok(igual(abre({ memoriaMuda: true, referrer: "https://www.google.com/" }).enviados, ["vista"]), "si la pestaña no guarda la marca (sin error), no se cuenta la visita (si no, cada página sería una visita)");
+  ok(abre({ referrer: "https://www.kwai.com/" }).enviados.includes("fonte-rede") && abre({ referrer: "https://youtu.be/x" }).enviados.includes("fonte-rede"), "Kwai y youtu.be: fonte-rede");
+  ok(abre({ url: "https://estudasimples.com.br/kit-tcc/?utm_source=instagram" }).enviados.includes("fonte-rede"), "enlace con ?utm_source=instagram sin referrer: fonte-rede (no directo)");
+  const nueva = abre({ url: "https://estudasimples.com.br/gerador-de-capa-abnt/", referrer: "https://estudasimples.com.br/" });
+  ok(igual(nueva.enviados, ["vista"]) && !("es-paginas" in nueva.memoria), "pestaña nueva abierta desde el propio sitio: no es visita nueva ni cuenta continuou");
+  ok(igual(abre({ sinMemoria: true, referrer: "https://www.google.com/" }).enviados, ["vista"]), "si el navegador bloquea la memoria de la pestaña: solo vista, sin error");
+  ok(abre({ host: "localhost" }).enviados.length === 0, "fuera del sitio publicado (localhost): no envía nada");
+  const CEL = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0)";
+  const t = abre({ referrer: "https://www.google.com/" });
+  t.espera(45); t.oculta(); t.espera(500); t.muestra(); t.espera(100); t.sale();
+  const tiempos = t.enviados.filter((e) => e.startsWith("tempo-"));
+  ok(igual(tiempos, ["tempo-1-3min"]), `computador: 45 s, cambia de pestaña 500 s, vuelve 100 s y sale → suma solo lo visible (145 s) y se envía al salir (${tiempos.join(", ")})`);
+  const tc = abre({ ua: CEL });
+  tc.espera(45); tc.oculta(); tc.espera(500); tc.muestra(); tc.espera(100); tc.sale();
+  const tiemposC = tc.enviados.filter((e) => e.startsWith("tempo-"));
+  ok(igual(tiemposC, ["tempo-30-60s"]), `celular: se envía la primera vez que sale o cambia de app (45 s), una sola vez (${tiemposC.join(", ")})`);
+  const t2 = abre(); t2.espera(5); t2.sale(); t2.oculta();
+  ok(igual(t2.enviados.filter((e) => e.startsWith("tempo-")), ["tempo-0-10s"]), "salir rápido (5 s): tempo-0-10s, una sola vez aunque lleguen pagehide y visibilitychange");
+  const t3 = abre(); t3.espera(700); t3.sale();
+  ok(t3.enviados.includes("tempo-10min-mais"), "más de 10 minutos: tempo-10min-mais");
+  const todos = new Set([...n.enviados, ...p2.enviados, ...t.enviados, ...t2.enviados, ...t3.enviados, "fonte-ia", "fonte-buscador", "fonte-rede", "fonte-outro", "fonte-direto", "celular", "tempo-10-30s", "tempo-1-3min", "tempo-3-10min"]);
+  ok([...todos].every((e) => metricas.EVENTOS.includes(e)), "todo lo que envía el navegador está en la lista que acepta el servidor");
+  ok(!/referrer[^;]*sendBeacon|JSON\.stringify\(\{[^}]*referrer/.test(contador), "el navegador nunca envía la dirección de la página anterior, solo la categoría");
 
   console.log("\n== Aviso de la Hotmart ==");
   const venda = { id: "evt-1", event: "PURCHASE_APPROVED", version: "2.0.0", data: { product: { id: 1, name: "Kit TCC" }, purchase: { transaction: "HP123", price: { value: 29.9, currency_value: "BRL" } }, buyer: { name: "Maria Teste", email: "maria@example.com", document: "00000000000" } } };
