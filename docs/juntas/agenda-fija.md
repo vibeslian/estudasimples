@@ -9,6 +9,7 @@ Los pasos para hacerla y el calendario con lo que toca cada lunes están en `com
 - No mezclar las dos cifras: Search Console cuenta personas que llegan desde Google; el contador cuenta páginas vistas (una persona puede ver varias).
 - **Comando para el contador** (solo lee la base, no cambia nada): `node metricas-junta.mjs` (7 días contra los 7 anteriores) o `node metricas-junta.mjs 28`. Da: páginas vistas y por día, **visitas**, **páginas por visita**, **% de visitas que vieron 2+ páginas**, **tiempo medio por página** (estimado por franjas) y las franjas de tiempo, **de dónde llegan** (Google, IAs como ChatGPT/Gemini/Perplexity, otros buscadores, redes, otros sitios, directo), **celular o computador**, clics del camino a la venta, páginas más vistas, páginas de entrada y páginas por donde entra gente desde una IA. Las visitas se cuentan desde el 5/12/2026: fiables desde el 13/12 (7 días) y el 3/1/2027 (28 días).
 - **Lo que hay que mirar cada semana:** si suben las visitas desde IAs (señal de que nos recomiendan), qué páginas retienen más (más tiempo y más 2+ páginas) y cuáles hacen que la gente se vaya en menos de 10 s (candidatas para la sección 2).
+- **Bing Webmaster Tools** (bing.com/webmasters → Rendimiento de la búsqueda; pestañas «Palabras clave» y «Páginas»): clics, apariciones, CTR y posición en Bing. Ya está activado. Bing + Yahoo traen la mayoría de las visitas, así que las candidatas de la sección 2 se eligen mirando Google **y** Bing.
 - Cloudflare Web Analytics (panel de Cloudflare → el sitio → Analytics) sirve de segunda opinión para visitas, países y sitios de origen; necesita la sesión de Lian abierta en Chrome.
 - Camino a la venta: vistas del servicio, clics «pedir», pedidos (con su «Veio de»), pagos, ventas de la Hotmart.
 
@@ -24,6 +25,7 @@ Objetivo: subir en Google las páginas que ya tenemos.
 5. **Regla de no tocar:** una página cambiada NO se vuelve a tocar hasta pasadas **4 semanas** desde su publicación. Al cumplirse, se compara (4 semanas antes contra 4 después):
    - si mejoró: no se toca más; se pasa a otra página;
    - si no mejoró o empeoró: se prueba UN ajuste distinto (no repetir lo mismo) y se vuelve a esperar 4 semanas.
+   - **Excepción (Lian, 7/12/2026):** la regla de las 4 semanas es para cuando no hay una opción clara. Si un cambio es seguro y claramente mejora el rendimiento sin riesgo (por ejemplo, un título que no dice lo que la gente busca), se hace aunque la página haya cambiado hace poco; se anota en el registro igual.
    - Excepciones: errores, datos falsos o enlaces rotos se arreglan en el acto.
 6. Durante una actualización grande de Google (Google Search Status Dashboard) no se hacen cambios de SEO: se espera a que termine para poder medir.
 

@@ -17,6 +17,7 @@ Si Chrome no está abierto, Claude lo dice al empezar y sigue con lo demás; Sea
    - **Google Search Status Dashboard** (status.search.google.com): si hay una actualización grande en curso.
    - **Pedidos y pagos, y ventas de la Hotmart:** salen en el mismo comando `node metricas-junta.mjs` (sin datos personales: código, estado, paquete, valor y «vino de»). Si hay pagos nuevos a precio de lanzamiento, preguntar a Lian por los de WhatsApp y subir `servico.lancamento.usadas`.
    - **Gmail:** respuestas de bibliotecas, profesores o directorios a los que se escribió.
+   - **Bing Webmaster Tools** (bing.com/webmasters, en el Chrome de Lian; ya está activado): clics, apariciones, CTR y posición de Bing; pestaña «Páginas» para ver las que tienen muchas apariciones y pocos clics. Bing + Yahoo traen 3 de cada 4 visitas (7/12/2026): es una fuente tan importante como Search Console.
    - **Cloudflare Web Analytics** (si hay sesión): visitas, países y sitios de origen, como segunda opinión.
 3. **Dos directores independientes** (subagentes con modelo económico, que no vieron el trabajo): un **analista de ventas** y un **especialista en SEO**. Reciben los mismos datos (un archivo de contexto) y cada uno propone sus 3 prioridades por separado. Claude decide y explica si no coinciden.
 4. **Análisis de optimización de rendimiento** (sección 2 de la agenda): máximo 3 páginas por semana, respetando la regla de las 4 semanas sin tocar.
@@ -28,7 +29,7 @@ Si Chrome no está abierto, Claude lo dice al empezar y sigue con lo demás; Sea
 - **No mezclar cifras:** Search Console = personas que llegan desde Google. Contador = todo lo demás (páginas vistas, visitas, IAs, redes). Siempre con la fuente al lado.
 - **Comparar siempre igual:** 7 días contra los 7 anteriores y 28 contra los 28 anteriores, terminando ayer (hoy está incompleto).
 - **Honestidad:** si un dato no se pudo sacar, se dice «sin datos» y por qué. Nada inventado.
-- **No tocar una página cambiada antes de 4 semanas**, salvo errores, datos falsos o enlaces rotos.
+- **No tocar una página cambiada antes de 4 semanas**, salvo errores, datos falsos o enlaces rotos. **Excepción (Lian, 7/12/2026):** la regla de las 4 semanas es para cuando no hay una opción clara. Si un cambio es seguro y claramente mejora el rendimiento sin riesgo (por ejemplo, un título que no dice lo que la gente busca), se hace aunque la página haya cambiado hace poco; se anota en el registro igual.
 - **Durante una actualización grande de Google no se hacen cambios de SEO.**
 - **Cada junta deja UNA acción concreta para conseguir clientes esa semana** (sección Ventas).
 
