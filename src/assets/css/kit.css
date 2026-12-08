@@ -116,3 +116,16 @@
 /* amostra grátis do kit */
 .amostra-nota { margin: 10px 0 0; font-size: 1rem; line-height: 1.5; color: var(--texto-suave); }
 .amostra-nota a { font-weight: 700; }
+.amostra-nota strong { color: var(--texto); }
+
+/* checklist do primeiro dia (cliente ideal: quem vai começar o TCC, 8/12/2026) */
+.kit-primeiro-dia-secao { padding-top: 0; }
+.kit-primeiro-dia { display: grid; gap: 22px; padding: clamp(22px, 4vw, 36px); background: var(--superficie); border: 1px solid var(--salvia-200); border-radius: var(--raio); box-shadow: var(--sombra-forte); }
+@media (min-width: 900px) { .kit-primeiro-dia { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; align-items: center; } }
+.kit-primeiro-dia-topo h2 { margin: 8px 0 10px; }
+.kit-primeiro-dia-topo p { margin: 0; color: var(--texto-suave); line-height: 1.6; }
+.kit-passos { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 600px) { .kit-passos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kit-passos li { display: flex; gap: 12px; align-items: flex-start; padding: 16px; background: var(--salvia-50); border-radius: 16px; font-size: 1.05rem; line-height: 1.45; }
+.kit-passo-num { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--principal); color: #fff; font-family: var(--fonte-titulo, Nunito, sans-serif); font-weight: 800; font-size: 1rem; line-height: 1; }
+.kit-passos a { font-weight: 700; }

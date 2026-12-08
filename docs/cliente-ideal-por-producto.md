@@ -42,3 +42,8 @@
 2. **Etapa B (primero el diseño):** rehacer la parte de arriba de /kit-tcc/ para quien empieza: título, primera pantalla, «para quem é» y la aclaración de que es un modelo y no un TCC escrito. Primero 2 o 3 bocetos en Design (computador y celular); Lian elige y después se programa. El título de Google apunta a «modelo de tcc abnt no word».
 3. **Etapa C:** repetir el método con el servicio (quien terminó), con «Pronto para a banca» y con cada producto nuevo.
 4. **Medir:** clics hacia el Kit desde las guías de inicio (el contador ya registra la página de origen), vistas de /kit-tcc/ y ventas en la Hotmart, a las 2 y 4 semanas.
+
+## Estado (8/12/2026)
+- **Etapa A hecha:** las 4 guías de inicio (como-fazer-tcc, introdução, referencial teórico, metodologia) muestran la caja del Kit, con el servicio como segunda opción; el enlace lleva el origen `guia-<slug>-inicio` para medir. Si el kit se apaga, vuelve sola la caja del servicio. Prueba: `pruebas/probar-convite-inicio.mjs`.
+- **Etapa B hecha:** bocetos en Design (https://claude.ai/artifact/BvqThgCnxzQEyojtJF8a3i). Lian pidió elegir el que diera más confianza: **C «Comece grátis»** (la muestra gratis primero). En /kit-tcc/ cambiaron título de Google («Modelo de TCC ABNT no Word para começar o TCC»), H1, texto de arriba, aviso «é um modelo vazio», sección nueva «Checklist do primeiro dia do TCC», «para quem» y el título final.
+- **Medir el 22/12 y el 5/1:** clics «kit» en `node metricas-junta.mjs` (origen `-inicio`), vistas de /kit-tcc/, búsquedas «modelo de tcc» en Bing y Search Console, ventas en la Hotmart.

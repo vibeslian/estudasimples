@@ -66,7 +66,7 @@ try {
   console.log(`  Celular      ${num(act.celular).padStart(6)}  ${pct(act.celular || 0, a.visitas)}`);
   console.log(`  Computador   ${num(act.computador).padStart(6)}  ${pct(act.computador || 0, a.visitas)}`);
   console.log("\nCamino a la venta (clics):");
-  for (const [k, nombre] of [["servico", "abrir la página del servicio"], ["pedir", "ir al formulario de pedido"], ["whatsapp", "WhatsApp"], ["curso", "cursos (Hotmart)"], ["amazon", "libros (Amazon)"]]) console.log(`  ${nombre.padEnd(30)} ${num(act[k]).padStart(6)}`);
+  for (const [k, nombre] of [["kit", "abrir la página del Kit TCC"], ["servico", "abrir la página del servicio"], ["pedir", "ir al formulario de pedido"], ["whatsapp", "WhatsApp"], ["curso", "cursos (Hotmart)"], ["amazon", "libros (Amazon)"]]) console.log(`  ${nombre.padEnd(30)} ${num(act[k]).padStart(6)}`);
   const lista = (titulo, filas) => { console.log(`\n${titulo}`); if (!filas.length) console.log("  (sin datos todavía)"); filas.forEach((r) => console.log(`  ${num(r.n).padStart(6)}  ${r.pagina}`)); };
   lista("Páginas más vistas:", top("vista", ini, fim));
   lista("Páginas por donde entra la gente:", top("entrada", ini, fim));
