@@ -114,6 +114,119 @@
   var urlPrevia = null, urlsImg = [], previaCarregada = false;
   var tentativas = 0, temporizador = null, emCurso = false;
 
+  // ---------- Janela de avaliação (8/12/2026): abre 1,5 s depois do primeiro download do pedido pago ----------
+  // Só a nota é obrigatória. Fecha com X, «Agora não», clique fora ou Esc; fechada ou enviada, não volta a abrir neste aparelho.
+  var CHAVE_AVAL = "es-aval-pedido-";
+  var ROTULOS = ["", "Ruim", "Poderia ser melhor", "Bom", "Muito bom", "Excelente"];
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var pedidoAtual = null, janelaAgendada = false, botaoOrigem = null;
+
+  function lembra(id, v) { try { if (!localStorage.getItem(CHAVE_AVAL + id)) localStorage.setItem(CHAVE_AVAL + id, v); } catch (e) { /* modo privado: só não lembra */ } }
+  function jaDecidiu(id) { try { return !!localStorage.getItem(CHAVE_AVAL + id); } catch (e) { return false; } }
+  function icone(d, tam, classe) {
+    var s = document.createElementNS(SVGNS, "svg");
+    s.setAttribute("width", tam); s.setAttribute("height", tam); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true");
+    if (classe) s.setAttribute("class", classe);
+    var p = document.createElementNS(SVGNS, "path"); p.setAttribute("d", d); s.appendChild(p);
+    return s;
+  }
+  var D_ESTRELA = "M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z";
+  var D_CHECK = "M5 12l5 5L20 7";
+  var D_X = "M6 6l12 12M18 6L6 18";
+
+  function agendaJanela(botao) {
+    if (janelaAgendada) return;
+    janelaAgendada = true; botaoOrigem = botao; // ao fechar, o foco volta ao botão de download que a pessoa tocou
+    setTimeout(abreJanela, 1500);
+  }
+
+  function abreJanela() {
+    var p = pedidoAtual;
+    if (!p || p.status !== "pago" || p.avaliado || jaDecidiu(p.id) || document.querySelector(".avj-fundo")) return;
+    var focoAntes = botaoOrigem || document.activeElement, nota = 0;
+    var fundo = el("div", { class: "avj-fundo" });
+    var caixa = el("div", { class: "avj-caixa", role: "dialog", "aria-modal": "true", "aria-labelledby": "avjTitulo", "aria-describedby": "avjSub" });
+    var fechar = el("button", { class: "avj-x", type: "button", "aria-label": "Fechar" }, [icone(D_X, "20")]);
+    var selo = el("p", { class: "avj-selo" }, [icone(D_CHECK, "16"), "Download iniciado"]);
+    var sub = el("p", { id: "avjSub", class: "avj-sub", texto: "Toque nas estrelas. Leva 3 segundos." });
+    var grupo = el("div", { class: "avj-estrelas", role: "group", "aria-label": "Sua nota, de 1 a 5 estrelas" });
+    var botoes = [1, 2, 3, 4, 5].map(function (n) {
+      var b = el("button", { type: "button", class: "avj-estrela", "aria-label": n + " de 5: " + ROTULOS[n], "aria-pressed": "false" }, [icone(D_ESTRELA, "44")]);
+      b.addEventListener("click", function () { escolhe(n); });
+      grupo.appendChild(b);
+      return b;
+    });
+    var extremos = el("div", { class: "avj-extremos", "aria-hidden": "true" }, [el("span", { texto: "Ruim" }), el("span", { texto: "Excelente" })]);
+    var rotulo = el("p", { class: "avj-rotulo", "aria-live": "polite" });
+    var texto = el("textarea", { id: "avjTexto", name: "texto", rows: "3", maxlength: "600", placeholder: "O que você mais gostou? Algo poderia ser melhor?" });
+    var nome = el("input", { id: "avjNome", name: "nome", type: "text", maxlength: "40", autocomplete: "given-name", placeholder: "Ex.: Camila S." });
+    var armadilha = el("input", { name: "campo_extra", class: "avj-armadilha", tabindex: "-1", autocomplete: "off", "aria-hidden": "true", "data-lpignore": "true", "data-1p-ignore": "" });
+    var erroP = el("p", { class: "pd-erro", role: "alert", hidden: "" });
+    var enviar = el("button", { type: "submit", class: "btn btn-acento btn-grande avj-enviar", texto: "Enviar avaliação" });
+    var form = el("form", { class: "avj-form", hidden: "", novalidate: "" }, [
+      el("label", { for: "avjTexto" }, ["Quer contar mais? ", el("span", { texto: "(opcional)" })]), texto,
+      el("label", { for: "avjNome" }, ["Seu nome ", el("span", { texto: "(opcional)" })]), nome, armadilha,
+      el("p", { class: "avj-aviso" }, ["Sua nota aparece na página do serviço com o selo «Cliente verificado». O nome e o comentário só aparecem se você escrever. ", el("a", { href: "/politica-de-privacidade/#opinioes", target: "_blank", rel: "noopener", texto: "Privacidade" })]),
+      erroP, enviar]);
+    var agoraNao = el("button", { type: "button", class: "avj-agora-nao", texto: "Agora não" });
+    caixa.append(fechar, selo, el("h2", { id: "avjTitulo", texto: "O que achou da formatação?" }), sub, grupo, extremos, rotulo, form, agoraNao);
+    fundo.appendChild(caixa);
+    document.body.appendChild(fundo);
+    document.body.classList.add("avj-aberta");
+    botoes[0].focus();
+
+    function escolhe(n) {
+      nota = n;
+      botoes.forEach(function (b, i) { b.classList.toggle("cheia", i < n); b.setAttribute("aria-pressed", i === n - 1 ? "true" : "false"); });
+      extremos.hidden = true; selo.hidden = true;
+      rotulo.textContent = ROTULOS[n];
+      sub.textContent = "Pode enviar só a nota, se quiser.";
+      form.hidden = false;
+    }
+    function fecha() {
+      lembra(p.id, "fechou");
+      document.removeEventListener("keydown", tecla, true);
+      fundo.remove();
+      document.body.classList.remove("avj-aberta");
+      if (focoAntes && focoAntes.focus && document.contains(focoAntes)) focoAntes.focus();
+    }
+    function tecla(ev) {
+      if (ev.key === "Escape") { ev.preventDefault(); fecha(); return; }
+      if (ev.key !== "Tab") return;
+      var focaveis = Array.prototype.filter.call(caixa.querySelectorAll("button, textarea, input:not(.avj-armadilha), a[href]"), function (x) { return !x.disabled && x.offsetParent !== null; });
+      if (!focaveis.length) return;
+      var primeiro = focaveis[0], ultimo = focaveis[focaveis.length - 1];
+      if (ev.shiftKey && document.activeElement === primeiro) { ev.preventDefault(); ultimo.focus(); }
+      else if (!ev.shiftKey && document.activeElement === ultimo) { ev.preventDefault(); primeiro.focus(); }
+    }
+    function obrigado() {
+      var ok = el("button", { type: "button", class: "btn btn-grande avj-ok", texto: "Fechar" });
+      ok.addEventListener("click", fecha);
+      caixa.replaceChildren(fechar, el("div", { class: "avj-check" }, [icone(D_CHECK, "34")]), el("h2", { id: "avjTitulo", texto: "Obrigado!" }),
+        el("p", { id: "avjSub", class: "avj-sub", texto: "Sua avaliação já aparece na página do serviço. Ela ajuda outros estudantes a decidir." }), ok);
+      ok.focus();
+    }
+    document.addEventListener("keydown", tecla, true);
+    fechar.addEventListener("click", fecha);
+    agoraNao.addEventListener("click", fecha);
+    fundo.addEventListener("click", function (ev) { if (ev.target === fundo) fecha(); });
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (!nota) return;
+      enviar.disabled = true; enviar.textContent = "Enviando…"; erroP.hidden = true;
+      postar("/api/pedido/avaliar", { codigo: codigo, nota: nota, texto: texto.value, nome: nome.value, campo_extra: armadilha.value })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+        .then(function (x) {
+          if (x.ok || x.status === 409) { lembra(p.id, "enviou"); p.avaliado = true; obrigado(); return; }
+          throw new Error((x.j && x.j.erro) || "Não foi possível enviar agora. Tente de novo.");
+        })
+        .catch(function (e) {
+          erroP.textContent = e instanceof TypeError ? "Sem conexão. Tente de novo." : e.message;
+          erroP.hidden = false; enviar.disabled = false; enviar.textContent = "Enviar avaliação";
+        });
+    });
+  }
+
   function mostra(filhos) { app.replaceChildren.apply(app, filhos); }
   function cartao(filhos) { return el("div", { class: "pd-cartao" }, filhos); }
   function selo(t) { return el("span", { class: "etiqueta", texto: t }); }
@@ -125,6 +238,7 @@
       .then(function (b) {
         var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "trabalho-formatado." + tipo;
         document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        agendaJanela(botao);
       })
       .catch(function () { aviso.textContent = "Não foi possível baixar agora. Tente de novo ou chame no WhatsApp (63) 99216-7482."; aviso.hidden = false; })
       .then(function () { botao.disabled = false; });
@@ -165,6 +279,7 @@
       return mostra([cartao(partes)]);
     }
     if (p.status === "pago") {
+      pedidoAtual = p;
       var w = el("button", { class: "btn btn-acento btn-grande", type: "button", texto: "Baixar em Word (.docx)" });
       var d = el("button", { class: "btn btn-grande", type: "button", texto: "Baixar em PDF" });
       var avisoDl = el("p", { class: "pd-erro", role: "alert", hidden: "" });

@@ -181,9 +181,9 @@
           };
         };
         return el("article", { class: "pn-av" + (oculta ? " pn-av--oculta" : "") }, [
-          el("p", { class: "pn-av-topo" }, [el("strong", { texto: a.nome }), " · " + (PRODUTO_AV[a.produto] || a.produto) + " · " + a.nota + " de 5 · " + quando(a.criado_em) + (oculta ? " · OCULTA" : "")]),
+          el("p", { class: "pn-av-topo" }, [el("strong", { texto: a.nome || "Sem nome" }), " · " + (PRODUTO_AV[a.produto] || a.produto) + " · " + a.nota + " de 5 · " + quando(a.criado_em) + (a.pedido_id ? " · Cliente verificado (pedido " + a.pedido_id + ")" : "") + (oculta ? " · OCULTA" : "")]),
           a.perfil ? el("p", { class: "pn-av-perfil", texto: a.perfil }) : "",
-          el("p", { class: "pn-av-texto", texto: a.texto }),
+          el("p", { class: "pn-av-texto", texto: a.texto || "(só a nota, sem comentário)" }),
           el("p", { class: "pn-botoes" }, [
             oculta ? el("button", { type: "button", class: "btn", texto: "Mostrar de novo", onclick: acao("mostrar") })
                    : el("button", { type: "button", class: "btn", texto: "Ocultar do site", onclick: acao("ocultar") }),

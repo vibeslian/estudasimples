@@ -85,6 +85,8 @@ CREATE TABLE IF NOT EXISTS avaliacoes (
   texto TEXT NOT NULL,                 -- 15 a 600 letras, sem links
   status TEXT NOT NULL DEFAULT 'publicada', -- publicada | oculta
   criado_em INTEGER NOT NULL,
-  ip_hash TEXT                         -- código derivado do IP (não o IP), só para limitar abusos
+  ip_hash TEXT,                        -- código derivado do IP (não o IP), só para limitar abusos
+  pedido_id TEXT                       -- avaliação feita na página do pedido pago (Cliente verificado); uma por pedido
 );
 CREATE INDEX IF NOT EXISTS idx_avaliacoes_produto ON avaliacoes (produto, status, criado_em);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_avaliacoes_pedido ON avaliacoes (pedido_id) WHERE pedido_id IS NOT NULL;

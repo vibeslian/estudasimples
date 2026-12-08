@@ -60,6 +60,7 @@ export default {
         if (rota === "pedido/pagar") return await cliente.pagar(request, env);
         if (rota === "pedido/baixar/docx") return await cliente.baixar(request, env, "docx");
         if (rota === "pedido/baixar/pdf") return await cliente.baixar(request, env, "pdf");
+        if (rota === "pedido/avaliar") return await cliente.avaliar(request, env);
         if (rota === "mp/webhook") return await cliente.webhookMp(request, env);
         if (rota === "m") return await metricas.registra(request, env);
         if (rota === "hotmart/webhook") return await hotmart.webhook(request, env);

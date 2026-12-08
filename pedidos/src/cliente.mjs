@@ -5,6 +5,7 @@ import {
   nomeArquivoSeguro, tipoReal, limitar, ipHash, hmacHex, lerJson, temChave, avisarLian,
 } from "./util.mjs";
 import { criaPreferencia, lePagamento, procuraPagamentos, pagamentoValeParaPedido } from "./mp.mjs";
+import { criaDoPedido, pedidoJaAvaliado, ocultaDoPedido } from "./avaliacoes.mjs";
 
 const TAMANHOS = new Set(["ate30", "de31a60", "mais60"]);
 const PACOTES = new Set(["formatacao", "banca"]);
@@ -141,7 +142,17 @@ export async function estado(request, env) {
       if (await confereComMercadoPago(env, p)) atual = await env.DB.prepare("SELECT * FROM pedidos WHERE id=?1").bind(p.id).first();
     } catch { /* se o Mercado Pago falhar, mostra o estado que já tem */ }
   }
-  return json({ ok: true, pedido: visao(atual) });
+  const v = visao(atual);
+  if (atual.status === "pago") v.avaliado = await pedidoJaAvaliado(env, atual.id); // a janela de avaliação só abre se ainda não avaliou
+  return json({ ok: true, pedido: v });
+}
+
+// ---------- Avaliação do cliente (janela depois do download) ----------
+export async function avaliar(request, env) {
+  const { p, corpo, erroResp } = await pedidoPorCodigo(request, env);
+  if (erroResp) return erroResp;
+  if (p.status !== "pago") return erro(403, "A avaliação fica disponível depois que o pagamento é confirmado.");
+  return criaDoPedido(env, p, corpo);
 }
 
 export async function previa(request, env) {
@@ -227,6 +238,7 @@ export async function webhookMp(request, env) {
   if (!p) return json({ ok: true });
   if (p.status === "pago" && p.mp_pagamento_id === String(pagamento.id) && ["refunded", "charged_back", "cancelled"].includes(pagamento.status)) {
     await env.DB.prepare("UPDATE pedidos SET status='reembolsado', aviso=?2 WHERE id=?1 AND status='pago'").bind(p.id, `Pagamento ${pagamento.id} agora consta como "${pagamento.status}" no Mercado Pago. A descarga foi bloqueada.`).run();
+    await ocultaDoPedido(env, p.id);
     await avisarLian(env, "Pagamento revertido", `Pedido ${p.id}: pagamento ${pagamento.status}. Descarga bloqueada.`);
     return json({ ok: true });
   }

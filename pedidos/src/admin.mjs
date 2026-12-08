@@ -3,6 +3,7 @@ import {
   MAX_ARCHIVO, DIAS_APAGAR_ENTREGA, DIAS_APAGAR_SIN_CONCLUIR, TIPOS, ID_RE, ahora, json, erro, arquivo, tipoReal, primeiroNome, temChave,
   novoId, novoToken, normalizaWhatsapp, nomeLimpo, nomeArquivoSeguro, avisarLian, vincularTelegram,
 } from "./util.mjs";
+import { ocultaDoPedido } from "./avaliacoes.mjs";
 
 // Pedido criado pelo Lian quando o cliente mandou o arquivo pelo WhatsApp (o cliente aceitou as condições ao pedir pelo WhatsApp).
 export async function criarManual(request, env) {
@@ -156,6 +157,7 @@ export async function reembolsado(env, id) {
   const p = await pedido(env, id);
   if (!p) return erro(404, "Pedido não encontrado.");
   await env.DB.prepare("UPDATE pedidos SET status='reembolsado' WHERE id=?1").bind(p.id).run();
+  await ocultaDoPedido(env, p.id); // a avaliação «Cliente verificado» desse pedido sai do site
   return json({ ok: true });
 }
 

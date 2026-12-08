@@ -217,6 +217,9 @@ a.percurso-item:hover { background: var(--salvia-50); border-color: var(--salvia
 .opiniao .estrelas { display: inline-flex; gap: 2px; color: var(--acento); }
 .opiniao-autor { margin: 0; }
 .opiniao-meta { margin: 0; font-size: .88rem; color: var(--texto-suave); }
+.opiniao-verificada strong { color: var(--principal); }
+.opiniao-verificada svg { width: 1em; height: 1em; margin-right: .3em; vertical-align: -.15em; color: var(--principal); }
+.av-topo-citacao[hidden] { display: none; }
 .opinioes-vazio { margin: 0; padding: 18px 22px; background: var(--salvia-50); border: 1px solid var(--salvia-200); border-radius: var(--raio); color: var(--texto); max-width: 780px; }
 
 /* Convite para o serviço de formatação: nos geradores (logo depois dos botões de baixar) e no meio das guias de TCC (build-convite-guias.mjs) */

@@ -38,17 +38,31 @@
     var li = el("li", "opiniao opiniao--site");
     li.setAttribute("data-nota", String(a.nota));
     li.setAttribute("data-id", a.id);
-    var bq = el("blockquote");
-    a.texto.split(/\n+/).forEach(function (par) { bq.appendChild(el("p", null, par)); });
-    li.appendChild(bq);
+    if (a.texto) { // a avaliação feita no pedido pode ter só a nota
+      var bq = el("blockquote");
+      a.texto.split(/\n+/).forEach(function (par) { bq.appendChild(el("p", null, par)); });
+      li.appendChild(bq);
+    }
     var est = el("span", "estrelas");
     preencheEstrelas(est, a.nota);
     li.appendChild(est);
     var autor = el("p", "opiniao-autor");
-    autor.appendChild(el("strong", null, a.nome));
+    autor.appendChild(el("strong", null, a.nome || "Cliente"));
     if (a.perfil) autor.appendChild(document.createTextNode(", " + a.perfil));
     li.appendChild(autor);
-    li.appendChild(el("p", "opiniao-meta", "Enviada pelo site · " + dataCurta(a.data)));
+    if (a.verificado) {
+      var meta = el("p", "opiniao-meta opiniao-verificada");
+      var selo = document.createElementNS(SVG, "svg");
+      selo.setAttribute("viewBox", "0 0 24 24"); selo.setAttribute("aria-hidden", "true");
+      var circ = document.createElementNS(SVG, "path");
+      circ.setAttribute("d", "M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zM7.8 12.3l2.8 2.8 5.6-5.8");
+      circ.setAttribute("fill", "none"); circ.setAttribute("stroke", "currentColor"); circ.setAttribute("stroke-width", "2.2"); circ.setAttribute("stroke-linecap", "round"); circ.setAttribute("stroke-linejoin", "round");
+      selo.appendChild(circ);
+      meta.appendChild(selo);
+      meta.appendChild(el("strong", null, "Cliente verificado"));
+      meta.appendChild(document.createTextNode(" · pedido pago no site · " + dataCurta(a.data)));
+      li.appendChild(meta);
+    } else li.appendChild(el("p", "opiniao-meta", "Enviada pelo site · " + dataCurta(a.data)));
     return li;
   }
 
@@ -76,11 +90,16 @@
     topo.querySelector("[data-media]").textContent = mediaTxt;
     preencheEstrelas(topo.querySelector("[data-estrelas]"), media);
     topo.querySelector("[data-total]").textContent = totalTxt;
-    var primeira = bloco.querySelector(".opiniao");
-    var texto = primeira.querySelector("blockquote").textContent.trim();
-    topo.querySelector("[data-citacao]").textContent = "“" + (texto.length > 180 ? texto.slice(0, 177).replace(/\s+\S*$/, "") + "…" : texto) + "”";
-    var nome = primeira.querySelector(".opiniao-autor strong");
-    topo.querySelector("[data-autor]").textContent = nome ? nome.textContent : "";
+    // Citação: a avaliação mais nova que tem comentário (as que têm só a nota entram na média, mas não na citação)
+    var primeira = Array.prototype.find.call(bloco.querySelectorAll(".opiniao"), function (c) { var q = c.querySelector("blockquote"); return q && q.textContent.trim(); });
+    var citacao = topo.querySelector(".av-topo-citacao");
+    if (citacao) citacao.hidden = !primeira;
+    if (primeira) {
+      var texto = primeira.querySelector("blockquote").textContent.trim();
+      topo.querySelector("[data-citacao]").textContent = "“" + (texto.length > 180 ? texto.slice(0, 177).replace(/\s+\S*$/, "") + "…" : texto) + "”";
+      var nome = primeira.querySelector(".opiniao-autor strong");
+      topo.querySelector("[data-autor]").textContent = nome ? nome.textContent : "";
+    }
     topo.hidden = false;
   }
 

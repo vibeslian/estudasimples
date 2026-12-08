@@ -107,3 +107,44 @@
 .pn-av-perfil { font-size: .9rem; color: var(--texto-suave); }
 .pn-av-texto { white-space: pre-line; }
 .pn-av--oculta { opacity: .7; border-style: dashed; }
+
+/* Janela de avaliação depois do download (8/12/2026) */
+body.avj-aberta { overflow: hidden; }
+.avj-fundo { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(30, 41, 36, .62); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.avj-caixa { position: relative; width: 100%; max-width: 440px; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 28px 22px 18px; text-align: center; background: var(--superficie); border-radius: 22px; box-shadow: 0 30px 60px rgba(20, 30, 25, .35); }
+.avj-caixa h2 { margin: 0; padding: 0 30px; font-weight: 900; font-size: 1.65rem; line-height: 1.15; color: var(--principal-escuro); }
+.avj-x { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--salvia-50); color: var(--principal-escuro); cursor: pointer; }
+.avj-x:hover { background: var(--salvia-100); }
+.avj-x svg path, .avj-selo svg path, .avj-check svg path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.avj-selo { margin: 0; display: inline-flex; gap: 6px; align-items: center; padding: 5px 12px; border-radius: 999px; background: var(--salvia-100); color: var(--principal-escuro); font-weight: 700; font-size: .9rem; }
+.avj-sub { margin: 0; color: var(--texto-suave); }
+.avj-estrelas { display: flex; justify-content: center; gap: 4px; }
+.avj-estrela { display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 12px; background: transparent; cursor: pointer; }
+.avj-estrela path { fill: none; stroke: var(--borda-campo); stroke-width: 1.6; stroke-linejoin: round; }
+.avj-estrela.cheia path { fill: var(--acento); stroke: var(--acento-texto); stroke-width: 1.2; }
+.avj-estrela:focus-visible { outline: 3px solid var(--principal); outline-offset: 1px; }
+.avj-extremos { display: flex; justify-content: space-between; width: 100%; max-width: 280px; font-size: .85rem; color: var(--texto-suave); }
+.avj-rotulo { margin: 0; min-height: 1.4em; font-weight: 700; color: var(--acento-texto); }
+.avj-rotulo:empty { display: none; }
+.avj-form { display: grid; gap: 8px; width: 100%; text-align: left; }
+.avj-form[hidden] { display: none; }
+.avj-form label { font-weight: 700; }
+.avj-form label span { font-weight: 400; color: var(--texto-suave); }
+.avj-form textarea, .avj-form input { width: 100%; box-sizing: border-box; padding: 10px 12px; font: inherit; font-size: 1rem; color: var(--texto); background: var(--superficie); border: 1.5px solid var(--borda-campo); border-radius: 12px; }
+.avj-form textarea { resize: vertical; min-height: 84px; }
+.avj-form input { min-height: 48px; }
+.avj-form textarea:focus-visible, .avj-form input:focus-visible { outline: 3px solid var(--principal); outline-offset: 1px; }
+.avj-form .avj-armadilha { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.avj-aviso { margin: 4px 0 0; font-size: .85rem; line-height: 1.45; color: var(--texto-suave); }
+.avj-enviar, .avj-ok { width: 100%; margin-top: 4px; }
+.avj-agora-nao { min-height: 44px; padding: 0 16px; border: 0; background: transparent; font: inherit; font-weight: 700; color: var(--principal); text-decoration: underline; cursor: pointer; }
+.avj-check { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--salvia-100); color: var(--principal); }
+@media (prefers-reduced-motion: no-preference) {
+  .avj-fundo { animation: avj-aparece .2s ease-out; }
+  .avj-caixa { animation: avj-sobe .28s cubic-bezier(.2, .8, .3, 1); }
+  .avj-estrela svg { transition: transform .15s ease-out; }
+  .avj-estrela:hover svg { transform: scale(1.12); }
+}
+@keyframes avj-aparece { from { opacity: 0; } }
+@keyframes avj-sobe { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+
