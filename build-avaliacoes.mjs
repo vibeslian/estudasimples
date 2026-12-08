@@ -83,7 +83,7 @@ function bloco(produto, itens) {
 // Selo logo abaixo do título (primeira tela): estrelas, média e total. Escondido até existir pelo menos uma avaliação.
 const selo = (produto) => `<a class="av-selo" href="#opinioes" data-avaliacoes-selo="${produto}" hidden><span class="estrelas" data-estrelas></span><strong data-media></strong><span data-total></span></a>`;
 // Resumo no topo da página: escondido até existir pelo menos uma avaliação (o JavaScript preenche e mostra).
-const topo = (produto) => `<section class="avaliacoes-topo" data-avaliacoes-topo="${produto}" aria-label="Avaliações" hidden><div class="container"><div class="av-topo-caixa"><div class="av-topo-media"><span class="av-topo-num" data-media></span><span class="estrelas" data-estrelas></span><a href="#opinioes" data-total></a></div><blockquote class="av-topo-citacao"><p data-citacao></p><footer data-autor></footer></blockquote><div class="av-topo-links"><a class="btn" href="#avaliar-${produto}">Avaliar ${NOME_PRODUTO[produto]}</a></div></div></div></section>`;
+const topo = (produto) => `<section class="avaliacoes-topo" data-avaliacoes-topo="${produto}" aria-label="Avaliações" hidden><div class="container"><div class="av-topo-caixa"><div class="av-topo-media"><span class="av-topo-num" data-media></span><span class="estrelas" data-estrelas></span><a href="#opinioes" data-total></a></div><blockquote class="av-topo-citacao"><p data-citacao></p><p class="av-topo-autor" data-autor></p></blockquote><div class="av-topo-links"><a class="btn" href="#avaliar-${produto}">Avaliar ${NOME_PRODUTO[produto]}</a></div></div></div></section>`;
 
 export function preparaAvaliacoes(kitAtivo, caminho, hoje) {
   const itens = carregaAvaliacoes(caminho, hoje);

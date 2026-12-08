@@ -196,3 +196,11 @@
 @media (prefers-reduced-motion: reduce) { .lanc-faixa { transition: none; } .lanc-faixa:hover { transform: none; } }
 .pacote-precos--lanc p { flex: 1 1 170px; }
 .pacote-lista { align-content: start; } /* um cartão mais alto não estica as linhas da lista do outro */
+
+/* Prévia primeiro: os 3 passos logo depois da portada (direção C, 8/12/2026) */
+.tres-passos-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.tres-passos-lista li { display: grid; gap: 6px; align-content: start; padding: 22px 22px 24px; background: var(--superficie); border: 1px solid var(--salvia-200); border-radius: var(--raio); box-shadow: var(--sombra); }
+.tres-passos-num { font-family: var(--fonte-titulo); font-weight: 900; font-size: 2.2rem; line-height: 1; color: var(--acento-texto); }
+.tres-passos-lista h3 { margin: 4px 0 0; font-size: 1.2rem; }
+.tres-passos-lista p { margin: 0; color: var(--texto-suave); }
+.tres-passos-mais { margin: 18px 0 0; font-weight: 700; }

@@ -166,7 +166,7 @@ for (const [nombre, vp] of [["computador 1280", { width: 1280, height: 900 }], [
     const cont = folhas.map((f) => { const c = f.querySelector(".ad-conteudo"); const fb = f.getBoundingClientRect(); return [...c.querySelectorAll("p")].every((e) => { const b = e.getBoundingClientRect(); return b.bottom <= fb.bottom - fb.height * 0.1 && b.right <= fb.right + 1 && b.left >= fb.left - 1; }); });
     const hero = document.querySelector(".hero").getBoundingClientRect();
     return {
-      primera: document.querySelector("main > section")?.id, tras: sec.getBoundingClientRect().top >= hero.bottom - 1, antesIncluido: !!(sec.compareDocumentPosition(document.getElementById("incluido")) & Node.DOCUMENT_POSITION_FOLLOWING),
+      primera: document.querySelector("main > section:not([hidden])")?.id, tras: sec.getBoundingClientRect().top >= hero.bottom - 1, antesIncluido: !!(sec.compareDocumentPosition(document.getElementById("incluido")) & Node.DOCUMENT_POSITION_FOLLOWING),
       alts: folhas.map((f) => ({ role: f.getAttribute("role"), alt: f.getAttribute("aria-label") || "" })), imgs: sec.querySelectorAll("img, svg, canvas, picture").length,
       lado: Math.abs(rects[0].top - rects[1].top) < 2 && rects[0].left < rects[1].left, apiladas: rects[1].top > rects[0].bottom - 1,
       cabe: cont, ov: document.documentElement.scrollWidth - innerWidth, legendas: [...sec.querySelectorAll(".ad-lista")].map((l) => l.children.length),
@@ -215,7 +215,7 @@ console.log("\n== 6) Política de Privacidade y Termos ==");
   marca(/WhatsApp/.test(r.txt) && /inteligência artificial/.test(r.txt) && /apago do meu computador os arquivos/i.test(r.txt) && /só para prestar o serviço/i.test(r.txt) && /Pix/.test(r.txt) && /art\. 7º, V/.test(r.txt), "explica: WhatsApp, IA, uso solo para el servicio, borrado, Pix y base legal");
   marca(/WhatsApp \(Meta\)/.test(r.txt) && /Anthropic/.test(r.txt), "sección 5 (con quién se comparte) menciona WhatsApp, proveedores de IA y el banco");
   // la fecha es 14 de outubro (como siempre) o, desde que los links de afiliado están encendidos, la de afiliados.legalAtualizadoEm (21 de outubro de 2026, el curso de Hotmart)
-  marca(/5 de dezembro de 2026|2 de dezembro de 2026|17 de novembro de 2026|16 de novembro de 2026|12 de novembro de 2026|10 de novembro de 2026|14 de outubro de 2026|20 de outubro de 2026|21 de outubro de 2026|27 de outubro de 2026|28 de outubro de 2026|2 de novembro de 2026|7 de novembro de 2026/.test(r.fecha), `fecha actualizada: ${r.fecha}`);
+  marca(/8 de dezembro de 2026|5 de dezembro de 2026|2 de dezembro de 2026|17 de novembro de 2026|16 de novembro de 2026|12 de novembro de 2026|10 de novembro de 2026|14 de outubro de 2026|20 de outubro de 2026|21 de outubro de 2026|27 de outubro de 2026|28 de outubro de 2026|2 de novembro de 2026|7 de novembro de 2026/.test(r.fecha), `fecha actualizada: ${r.fecha}`);
   marca(/15 dias depois da entrega/.test(r.txt) && !/Quando o serviço termina, apago/.test(r.txt), "Política: los archivos se borran 15 días después de la entrega (resumen, 2.4 y 6)");
   marca(/De qual página você veio/.test(r.txt) && /mensagem já escrita/.test(r.txt), "Política: explica que el mensaje de WhatsApp dice de qué página viene el visitante");
   const ancla = new URL("/politica-de-privacidade/#servico-formatacao", BASE).href;

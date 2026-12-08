@@ -246,7 +246,7 @@ a.percurso-item:hover { background: var(--salvia-50); border-color: var(--salvia
 .av-topo-media a { font-weight: 700; }
 .av-topo-citacao { margin: 0; }
 .av-topo-citacao p { margin: 0; font-size: 1.05rem; line-height: 1.5; color: var(--texto); }
-.av-topo-citacao footer { margin-top: 4px; font-size: .92rem; font-weight: 700; color: var(--texto-suave); }
+.av-topo-citacao .av-topo-autor { margin-top: 4px; font-size: .92rem; font-weight: 700; color: var(--texto-suave); }
 .form-avaliacao { display: grid; gap: 16px; max-width: 760px; padding: clamp(20px, 3vw, 30px); background: var(--superficie); border: 1px solid var(--salvia-200); border-radius: var(--raio); box-shadow: var(--sombra); }
 .form-avaliacao h3 { margin: 0; font-size: 1.35rem; color: var(--principal-escuro); }
 .av-estrelas { margin: 0; padding: 0; border: 0; }
