@@ -56,6 +56,8 @@ export function sirve(dir) {
   const TIPOS = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".xml": "application/xml", ".txt": "text/plain", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2" };
   return new Promise((ok) => {
     const s = http.createServer((req, res) => {
+      // sem o Worker: as avaliações respondem vazias (igual ao serve.mjs), para a página não registrar erro de rede
+      if (req.url.startsWith("/api/avaliacoes")) { res.writeHead(200, { "Content-Type": "application/json" }); res.end(JSON.stringify({ ok: true, avaliacoes: [] })); return; }
       let f = path.join(dir, decodeURIComponent(new URL(req.url, "http://x").pathname));
       if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, "index.html");
       if (!fs.existsSync(f)) { res.writeHead(404); res.end("404"); return; }

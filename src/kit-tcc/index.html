@@ -24,6 +24,7 @@
     <div class="hero-texto">
       <span class="etiqueta">Para quem vai começar o TCC · Kit TCC</span>
       <h1>Comece o TCC já no modelo certo. Teste de graça.</h1>
+      {{AVALIACOES_KIT_SELO}}
       <p class="lead">O Kit TCC é um modelo de TCC ABNT no Word onde você escreve desde o primeiro dia: margens, títulos, sumário e numeração já estão no lugar. Baixe grátis 3 páginas (capa, sumário e uma página de texto), abra no seu computador e aperte F9 no sumário. Funcionou aí? O kit completo funciona igual.</p>
       <div class="hero-botoes">
         <a class="btn btn-acento btn-grande" href="/assets/downloads/amostra-kit-tcc.docx" download><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar 3 páginas grátis (Word)</a>
@@ -41,7 +42,7 @@
 </div>
 
 <main>
-
+{{AVALIACOES_KIT_TOPO}}
   <section class="kit-faixa" aria-label="Preço, garantia e quem faz">
     <div class="container">
       <ul class="kit-confianca">
@@ -251,8 +252,8 @@
   <section class="secao" id="opinioes" aria-labelledby="opinioes-titulo">
     <div class="container">
       <div class="secao-topo revelar">
-        <span class="etiqueta">Opiniões</span>
-        <h2 id="opinioes-titulo">Opiniões de quem usou o kit</h2>
+        <span class="etiqueta">Avaliações</span>
+        <h2 id="opinioes-titulo">Avaliações de quem usou o kit</h2>
       </div>
       <div class="revelar">
         {{AVALIACOES_KIT}}
@@ -275,6 +276,7 @@
   </section>
 </main>
 <script src="/assets/js/kit.js?v={{BUILD}}" defer></script>
+<script src="/assets/js/avaliacoes.js?v={{BUILD}}" defer></script>
 <div class="barra-kit" id="barraKit" role="region" aria-label="Comprar o Kit TCC"><span class="barra-kit-preco">{{KIT_PRECO}}</span><a class="btn btn-acento btn-grande" href="{{KIT_URL}}" target="_blank" rel="noopener noreferrer">Quero o Kit TCC<span class="sr-only"> (abre a página de compra da Hotmart em outra aba)</span></a></div>
 {{include:footer}}
 </body>

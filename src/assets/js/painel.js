@@ -165,6 +165,33 @@
     lista.parentNode.insertBefore(el("p", {}, [bv, " ", msgV]), lista.parentNode.firstChild);
     lista.parentNode.insertBefore(el("p", {}, [b, " ", msg]), lista.parentNode.firstChild);
   })();
+  // Avaliações enviadas pelo site: ocultar, mostrar de novo ou apagar.
+  var avLista = document.getElementById("pnAvaliacoes");
+  var PRODUTO_AV = { kit: "Modelo em Word", servico: "Formatação" };
+  function carregaAvaliacoes() {
+    if (!avLista) return;
+    api("/avaliacoes").then(function (d) {
+      if (!d.avaliacoes.length) { avLista.replaceChildren(el("p", { texto: "Nenhuma avaliação enviada pelo site ainda." })); return; }
+      avLista.replaceChildren.apply(avLista, d.avaliacoes.map(function (a) {
+        var oculta = a.status === "oculta";
+        var acao = function (qual, pergunta) {
+          return function () {
+            if (pergunta && !confirm(pergunta)) return;
+            api("/avaliacoes/" + a.id + "/" + qual, { method: "POST" }).then(function () { erro(""); carregaAvaliacoes(); }).catch(function (e) { erro(e.message); });
+          };
+        };
+        return el("article", { class: "pn-av" + (oculta ? " pn-av--oculta" : "") }, [
+          el("p", { class: "pn-av-topo" }, [el("strong", { texto: a.nome }), " · " + (PRODUTO_AV[a.produto] || a.produto) + " · " + a.nota + " de 5 · " + quando(a.criado_em) + (oculta ? " · OCULTA" : "")]),
+          a.perfil ? el("p", { class: "pn-av-perfil", texto: a.perfil }) : "",
+          el("p", { class: "pn-av-texto", texto: a.texto }),
+          el("p", { class: "pn-botoes" }, [
+            oculta ? el("button", { type: "button", class: "btn", texto: "Mostrar de novo", onclick: acao("mostrar") })
+                   : el("button", { type: "button", class: "btn", texto: "Ocultar do site", onclick: acao("ocultar") }),
+            el("button", { type: "button", class: "btn", texto: "Apagar para sempre", onclick: acao("apagar", "Apagar esta avaliação para sempre? Não dá para desfazer.") })])]);
+      }));
+    }).catch(function (e) { erro(e.message); avLista.replaceChildren(); });
+  }
   carregaLista();
+  carregaAvaliacoes();
   setInterval(carregaLista, 60000);
 })();

@@ -98,3 +98,12 @@
 .pd-lanc[hidden] { display: none; }
 .pd-lanc s { color: var(--texto-suave); }
 .pd-lanc b { font-family: var(--fonte-titulo); font-weight: 800; font-size: 1.1rem; color: var(--acento-escuro); white-space: nowrap; }
+/* Avaliações enviadas pelo site (painel) */
+.pn-avaliacoes { margin-top: 32px; }
+.pn-av-ajuda { margin: 0 0 12px; color: var(--texto-suave); }
+.pn-av { padding: 14px 16px; background: var(--superficie); border: 1.5px solid var(--salvia-200); border-radius: 14px; }
+.pn-av p { margin: 0 0 6px; }
+.pn-av .pn-botoes { margin: 10px 0 0; }
+.pn-av-perfil { font-size: .9rem; color: var(--texto-suave); }
+.pn-av-texto { white-space: pre-line; }
+.pn-av--oculta { opacity: .7; border-style: dashed; }

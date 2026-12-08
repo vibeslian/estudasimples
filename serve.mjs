@@ -17,6 +17,12 @@ const COMPRIMIVEIS = new Set([".html", ".css", ".js", ".json", ".xml", ".txt", "
 
 createServer(async (req, res) => {
   try {
+    // Sem o Worker (só no site publicado ou no wrangler dev): as avaliações respondem vazias aqui, para a página não dar erro.
+    if (req.url.startsWith("/api/avaliacoes")) {
+      const get = req.method === "GET";
+      res.writeHead(get ? 200 : 503, { "Content-Type": "application/json; charset=utf-8" });
+      return res.end(JSON.stringify(get ? { ok: true, avaliacoes: [] } : { ok: false, erro: "As avaliações só funcionam no site publicado." }));
+    }
     const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)).replace(/^(\.\.[/\\])+/, "");
     let file = join(ROOT, path);
     if ((await stat(file).catch(() => null))?.isDirectory()) file = join(file, "index.html");

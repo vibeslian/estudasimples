@@ -65,7 +65,7 @@ try {
     await p.screenshot({ path: path.join(SALIDA, `pedir-${nombre}.png`), fullPage: true });
     await new Promise((r) => setTimeout(r, 600)); // la captura de página entera cambia el tamaño de la vista un instante: sin esta espera, el clic siguiente a veces no acierta (falla intermitente en celular)
     // validaciones del navegador
-    await p.type("#pdWhats", "123"); await (await p.$("#pdEnviar")).click(); await new Promise((r) => setTimeout(r, 300));
+    await p.type("#pdWhats", "123"); await p.$eval("#pdEnviar", (e) => e.click()); /* clic directo: tras la captura entera el clic con mouse a veces no acierta */ await p.waitForFunction(() => !document.querySelector("#pdErro").hidden, { timeout: 5000 }).catch(() => {});
     ok(await p.$eval("#pdErro", (e) => !e.hidden && /WhatsApp/.test(e.textContent)), `${nombre}: WhatsApp inválido muestra el aviso`);
     await p.$eval("#pdWhats", (e) => (e.value = "")); await p.type("#pdWhats", nombre === "celular" ? "(63) 98123-4567" : "(63) 98123-9999");
     await p.type("#pdNome", "Maria Souza");

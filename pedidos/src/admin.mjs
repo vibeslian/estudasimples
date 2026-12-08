@@ -185,6 +185,7 @@ export async function limpezaDiaria(env) {
     try { if (await apagarPedido(env, p, true)) n++; } catch (e) { console.error("falha ao apagar", p.id, e && e.message); } // um pedido com problema não impede apagar os outros
   }
   await env.DB.prepare("DELETE FROM limites WHERE expira < ?1").bind(ahora()).run();
+  await env.DB.prepare("UPDATE avaliacoes SET ip_hash=NULL WHERE ip_hash IS NOT NULL AND criado_em < ?1").bind(ahora() - 30 * 86400).run(); // avaliações: o código do IP só fica 30 dias
   await env.DB.prepare("DELETE FROM metricas WHERE dia < ?1").bind(new Date(Date.now() - 400 * 86400 * 1000).toISOString().slice(0, 10)).run(); // contador: guarda ~13 meses
   return n;
 }

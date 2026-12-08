@@ -44,10 +44,46 @@ const dataCurta = (iso) => { const m = ["jan.", "fev.", "mar.", "abr.", "maio", 
 
 function cartao(a, comProduto = false) {
   const selo = a.compraVerificada === true ? "Compra verificada na Hotmart" : FONTES[a.fonte];
-  return `<li class="opiniao"><blockquote><p>${esc(a.texto.trim())}</p></blockquote>${a.nota ? estrelas(a.nota) : ""}<p class="opiniao-autor"><strong>${esc(a.nome.trim())}</strong>${a.perfil ? ", " + esc(a.perfil) : ""}</p><p class="opiniao-meta">${esc(selo)} · ${dataCurta(a.data)}${comProduto ? " · " + PRODUTOS[a.produto] : ""}</p></li>`;
+  return `<li class="opiniao"${a.nota ? ` data-nota="${a.nota}"` : ""}><blockquote><p>${esc(a.texto.trim())}</p></blockquote>${a.nota ? estrelas(a.nota) : ""}<p class="opiniao-autor"><strong>${esc(a.nome.trim())}</strong>${a.perfil ? ", " + esc(a.perfil) : ""}</p><p class="opiniao-meta">${esc(selo)} · ${dataCurta(a.data)}${comProduto ? " · " + PRODUTOS[a.produto] : ""}</p></li>`;
 }
 
-const CONVITE = `<p class="opinioes-vazio">Ainda não há opiniões publicadas: o Kit TCC é novo. Quem comprar pode contar como foi escrevendo para <a href="mailto:{{CONTACT_EMAIL}}?subject=Minha%20opini%C3%A3o%20sobre%20o%20Kit%20TCC">{{CONTACT_EMAIL}}</a>. Eu só publico a opinião com a sua autorização, com o seu nome (ou só as iniciais), sem inventar nada e sem mudar o sentido do que você escreveu.</p>`;
+const VAZIO = {
+  kit: "Ainda não há avaliações: o Kit TCC é novo. Já usou? Seja a primeira pessoa a avaliar, aqui embaixo.",
+  servico: "Ainda não há avaliações publicadas. Já usou o serviço? Seja a primeira pessoa a avaliar, aqui embaixo.",
+};
+const NOME_PRODUTO = { kit: "o Kit TCC", servico: "a formatação" };
+const ESTRELA_FORM = `<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+
+// Formulário de avaliação (aparece com JavaScript; sem ele, fica o convite por e-mail). A avaliação é publicada na hora (pedidos/src/avaliacoes.mjs).
+function formulario(produto) {
+  const p = produto;
+  const estrelasForm = [5, 4, 3, 2, 1].map((n) => `<input type="radio" id="av-${p}-n${n}" name="nota" value="${n}" required><label for="av-${p}-n${n}">${ESTRELA_FORM}<span class="sr-only">${n} ${n === 1 ? "estrela" : "estrelas"}</span></label>`).join("");
+  return `<form class="form-avaliacao" id="avaliar-${p}" data-produto="${p}" novalidate hidden>
+  <h3>Avalie ${NOME_PRODUTO[p]}</h3>
+  <fieldset class="av-estrelas"><legend>Sua nota</legend><div class="av-estrelas-linha">${estrelasForm}</div></fieldset>
+  <div class="av-campos">
+    <label class="av-campo">Seu nome<input name="nome" maxlength="40" autocomplete="given-name" required><small>Pode ser só o primeiro nome e a inicial, como “Camila S.”</small></label>
+    <label class="av-campo">Curso <span class="av-opcional">(opcional)</span><input name="perfil" maxlength="60" placeholder="Ex.: Administração, EAD"></label>
+  </div>
+  <label class="av-campo">Sua avaliação<textarea name="texto" rows="4" minlength="15" maxlength="600" required placeholder="Como foi usar? O que ajudou e o que poderia ser melhor?"></textarea><small><span data-conta>0</span> de 600 letras · sem links</small></label>
+  <div class="av-armadilha" aria-hidden="true"><label>Deixe em branco<input name="campo_extra" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore></label></div>
+  <label class="av-autorizo"><input type="checkbox" name="autorizo" required><span>Autorizo publicar esta avaliação com o nome que escrevi. Posso pedir para tirá-la quando quiser.</span></label>
+  <button class="btn btn-acento btn-grande" type="submit">Publicar avaliação</button>
+  <p class="av-status" role="status" aria-live="polite"></p>
+  <p class="av-nota-legal">A avaliação aparece na hora, seja boa ou ruim, e fica com a data e o aviso “enviada pelo site”. Não dá para confirmar se quem avalia comprou: avaliações falsas, ofensivas ou com dados pessoais são retiradas. Veja a <a href="/politica-de-privacidade/#opinioes">Política de Privacidade</a>.</p>
+</form>
+<noscript><p class="opinioes-vazio">Para avaliar aqui, ative o JavaScript. Ou escreva para <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>, dizendo que autoriza publicar.</p></noscript>`;
+}
+
+// Bloco completo da seção de avaliações: lista (as do arquivo + as do site, que o JavaScript junta) e o formulário.
+function bloco(produto, itens) {
+  return `<div class="avaliacoes" data-avaliacoes="${produto}"><p class="opinioes-vazio" data-vazio${itens.length ? " hidden" : ""}>${VAZIO[produto]}</p><ul class="opinioes" role="list" data-lista>${itens.map((a) => cartao(a)).join("")}</ul>${formulario(produto)}</div>`;
+}
+
+// Selo logo abaixo do título (primeira tela): estrelas, média e total. Escondido até existir pelo menos uma avaliação.
+const selo = (produto) => `<a class="av-selo" href="#opinioes" data-avaliacoes-selo="${produto}" hidden><span class="estrelas" data-estrelas></span><strong data-media></strong><span data-total></span></a>`;
+// Resumo no topo da página: escondido até existir pelo menos uma avaliação (o JavaScript preenche e mostra).
+const topo = (produto) => `<section class="avaliacoes-topo" data-avaliacoes-topo="${produto}" aria-label="Avaliações" hidden><div class="container"><div class="av-topo-caixa"><div class="av-topo-media"><span class="av-topo-num" data-media></span><span class="estrelas" data-estrelas></span><a href="#opinioes" data-total></a></div><blockquote class="av-topo-citacao"><p data-citacao></p><footer data-autor></footer></blockquote><div class="av-topo-links"><a class="btn" href="#avaliar-${produto}">Avaliar ${NOME_PRODUTO[produto]}</a></div></div></div></section>`;
 
 export function preparaAvaliacoes(kitAtivo, caminho, hoje) {
   const itens = carregaAvaliacoes(caminho, hoje);
@@ -64,13 +100,15 @@ export function preparaAvaliacoes(kitAtivo, caminho, hoje) {
   const home = ordenadas.filter((a) => kitAtivo || a.produto !== "kit").slice(0, 3);
   return {
     total: itens.length,
-    // Página do serviço: a seção só aparece quando houver pelo menos uma opinião real de cliente; sem opiniões, a página fica igual.
-    servicoHtml: doServico.length
-      ? `<section class="secao secao--claro" id="opinioes-clientes" aria-labelledby="opinioes-clientes-titulo"><div class="container"><div class="secao-topo revelar"><span class="etiqueta">Opiniões</span><h2 id="opinioes-clientes-titulo">O que dizem os clientes da formatação</h2></div><ul class="opinioes" role="list">${doServico.map((a) => cartao(a)).join("")}</ul></div></section>
+    // Página do serviço: a seção de avaliações fica sempre (com o formulário); o resumo do topo só aparece com pelo menos uma avaliação.
+    servicoHtml: `<section class="secao secao--claro" id="opinioes" aria-labelledby="opinioes-clientes-titulo"><div class="container"><div class="secao-topo revelar"><span class="etiqueta">Avaliações</span><h2 id="opinioes-clientes-titulo">Avaliações de quem usou a formatação</h2></div>${bloco("servico", doServico)}</div></section>
 
-`
-      : "",
-    kitHtml: doKit.length ? `<ul class="opinioes" role="list">${doKit.map((a) => cartao(a)).join("")}</ul>` : CONVITE,
+`,
+    servicoTopo: topo("servico"),
+    servicoSelo: selo("servico"),
+    kitHtml: bloco("kit", doKit),
+    kitTopo: topo("kit"),
+    kitSelo: selo("kit"),
     homeHtml: home.length
       ? `<section class="secao" id="opinioes-inicio" aria-labelledby="opinioes-inicio-titulo"><div class="container"><div class="secao-topo revelar"><span class="etiqueta">Opiniões</span><h2 id="opinioes-inicio-titulo">O que dizem as pessoas que usaram o site</h2></div><ul class="opinioes" role="list">${home.map((a) => cartao(a, true)).join("")}</ul></div></section>\n\n`
       : "",

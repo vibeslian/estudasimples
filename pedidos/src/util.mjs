@@ -192,8 +192,11 @@ export async function vincularTelegram(env) {
   }
 }
 
-export async function ipHash(request, env) {
-  return hmacHex(env, "ip|" + (request.headers.get("CF-Connecting-IP") || "sem-ip"));
+export async function ipHash(request, env, { rede6 = false } = {}) {
+  let ip = request.headers.get("CF-Connecting-IP") || "sem-ip";
+  // rede6: em IPv6 usa só a rede (/64, os 4 primeiros grupos), porque uma casa recebe milhares de endereços
+  if (rede6 && ip.includes(":")) ip = ip.split(":").slice(0, 4).join(":") + "::/64";
+  return hmacHex(env, "ip|" + ip);
 }
 
 // Leitura de JSON pequeno (o corpo dos pedidos do cliente nunca passa de alguns bytes).

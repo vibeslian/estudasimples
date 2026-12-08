@@ -5,6 +5,7 @@ import * as cliente from "./cliente.mjs";
 import * as admin from "./admin.mjs";
 import * as metricas from "./metricas.mjs";
 import * as hotmart from "./hotmart.mjs";
+import * as avaliacoes from "./avaliacoes.mjs";
 
 function origemValida(request, env) {
   // Defensa contra pedidos enviados desde otro sitio: si el navegador manda «Origin», tiene que ser el nuestro.
@@ -23,6 +24,8 @@ async function rotaAdmin(request, env, partes) {
   if (p[0] === "teste-aviso" && metodo === "POST") return admin.testarAviso(env);
   if (p[0] === "metricas" && metodo === "GET") return metricas.resumo(env, new URL(request.url).searchParams.get("dias"));
   if (p[0] === "limpeza" && metodo === "POST") return json({ ok: true, apagados: await admin.limpezaDiaria(env) }); // o mesmo que a limpeza diária, sob demanda
+  if (p[0] === "avaliacoes" && p.length === 1 && metodo === "GET") return avaliacoes.listaAdmin(env);
+  if (p[0] === "avaliacoes" && p.length === 3 && metodo === "POST") return avaliacoes.muda(env, p[1], p[2]); // /api/admin/avaliacoes/:id/ocultar|mostrar|apagar
   if (p[0] !== "pedidos") return erro(404, "Não encontrado.");
   if (p.length === 1 && metodo === "GET") return admin.listar(env);
   if (p.length === 1 && metodo === "POST") return admin.criarManual(request, env);
@@ -60,8 +63,10 @@ export default {
         if (rota === "mp/webhook") return await cliente.webhookMp(request, env);
         if (rota === "m") return await metricas.registra(request, env);
         if (rota === "hotmart/webhook") return await hotmart.webhook(request, env);
+        if (rota === "avaliacoes") return await avaliacoes.cria(request, env);
       }
       if (metodo === "GET" && rota === "mp/webhook") return await cliente.webhookMp(request, env); // formato antigo do aviso (IPN)
+      if (rota === "avaliacoes" && metodo === "GET") return await avaliacoes.lista(request, env);
       if (rota === "saude" && metodo === "GET") return json({ ok: true });
       return erro(404, "Não encontrado.");
     } catch (e) {

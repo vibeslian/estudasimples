@@ -231,3 +231,54 @@ a.percurso-item:hover { background: var(--salvia-50); border-color: var(--salvia
 .confianca-botoes .btn { white-space: normal; text-align: center; }
 .convite-guia { margin: 36px 0; }
 @media (max-width: 520px) { .caixa-confianca { padding: 20px 16px; } .confianca-titulo { font-size: 1.22rem; } }
+
+/* Avaliações enviadas pelo site (8/12/2026): resumo no topo, lista e formulário com estrelas */
+.avaliacoes { display: grid; gap: 22px; }
+.avaliacoes .opinioes:empty { display: none; }
+.opiniao--nova { outline: 3px solid var(--acento); outline-offset: 3px; }
+.avaliacoes-topo { padding: clamp(18px, 3vw, 28px) 0 0; }
+.av-topo-caixa { display: grid; gap: 14px 28px; align-items: center; padding: 18px 22px; background: var(--superficie); border: 1px solid var(--salvia-200); border-radius: var(--raio); box-shadow: var(--sombra); }
+@media (min-width: 900px) { .av-topo-caixa { grid-template-columns: auto minmax(0, 1fr) auto; } }
+.av-topo-media { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.av-topo-num { font-family: var(--fonte-titulo); font-weight: 900; font-size: 2.2rem; line-height: 1; color: var(--principal-escuro); }
+.av-topo-media .estrelas { display: inline-flex; gap: 2px; color: var(--acento); }
+.av-topo-media .estrelas svg { width: 22px; height: 22px; }
+.av-topo-media a { font-weight: 700; }
+.av-topo-citacao { margin: 0; }
+.av-topo-citacao p { margin: 0; font-size: 1.05rem; line-height: 1.5; color: var(--texto); }
+.av-topo-citacao footer { margin-top: 4px; font-size: .92rem; font-weight: 700; color: var(--texto-suave); }
+.form-avaliacao { display: grid; gap: 16px; max-width: 760px; padding: clamp(20px, 3vw, 30px); background: var(--superficie); border: 1px solid var(--salvia-200); border-radius: var(--raio); box-shadow: var(--sombra); }
+.form-avaliacao h3 { margin: 0; font-size: 1.35rem; color: var(--principal-escuro); }
+.av-estrelas { margin: 0; padding: 0; border: 0; }
+.av-estrelas legend { padding: 0; margin-bottom: 6px; font-weight: 700; }
+.av-estrelas-linha { display: inline-flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
+.av-estrelas input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.av-estrelas label { display: inline-flex; padding: 4px; border-radius: 10px; cursor: pointer; color: var(--acento-texto); }
+.av-estrelas label svg { fill: none; stroke: currentColor; transition: transform .15s ease; }
+.av-estrelas input:checked ~ label svg, .av-estrelas label:hover svg, .av-estrelas label:hover ~ label svg { fill: var(--acento); stroke: var(--acento-texto); }
+.av-estrelas label:hover svg { transform: scale(1.12); }
+.av-estrelas input:focus-visible + label { outline: 3px solid var(--principal); outline-offset: 2px; }
+.av-campos { display: grid; gap: 16px; }
+@media (min-width: 640px) { .av-campos { grid-template-columns: 1fr 1fr; } }
+.av-campo { display: grid; gap: 6px; font-weight: 700; }
+.av-campo input, .av-campo textarea { font: inherit; font-weight: 400; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--salvia-200); border-radius: 12px; background: var(--fundo); color: var(--texto); }
+.av-campo textarea { resize: vertical; min-height: 110px; }
+.av-campo input:focus, .av-campo textarea:focus { outline: 3px solid var(--principal); outline-offset: 1px; border-color: var(--principal); }
+.av-campo small, .av-opcional { font-weight: 400; font-size: .9rem; color: var(--texto-suave); }
+.av-armadilha { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.av-autorizo { display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; cursor: pointer; }
+.av-autorizo input { width: 22px; height: 22px; margin-top: 2px; flex-shrink: 0; accent-color: var(--principal); }
+.form-avaliacao .btn { justify-self: start; }
+.av-status { margin: 0; min-height: 1.5em; font-weight: 700; }
+.av-status--ok { color: var(--principal); }
+.av-status--erro { color: var(--erro-texto); }
+.av-nota-legal { margin: 0; font-size: .9rem; line-height: 1.5; color: var(--texto-suave); }
+@media (prefers-reduced-motion: reduce) { .av-estrelas label svg { transition: none; } .av-estrelas label:hover svg { transform: none; } }
+/* Selo de avaliações logo abaixo do título (só aparece com pelo menos uma avaliação) */
+.av-selo { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 2px 0 14px; padding: 8px 16px; min-height: 44px; box-sizing: border-box; border-radius: 999px; background: var(--superficie); border: 1px solid var(--salvia-200); box-shadow: var(--sombra); color: var(--texto); text-decoration: none; font-size: 1rem; }
+.av-selo[hidden] { display: none; }
+.av-selo .estrelas { display: inline-flex; gap: 2px; color: var(--acento-texto); }
+.av-selo strong { font-family: var(--fonte-titulo); font-size: 1.1rem; color: var(--principal-escuro); }
+.av-selo [data-total] { color: var(--texto-suave); text-decoration: underline; text-underline-offset: 3px; }
+.av-selo:hover [data-total] { color: var(--principal); }
+.av-selo:focus-visible { outline: 3px solid var(--principal); outline-offset: 3px; }
