@@ -58,9 +58,9 @@
     "ferramentas": [
       "capa"
     ],
-    "titulo": "Margem ABNT: 3, 3, 2 e 2 cm e como configurar no Word",
+    "titulo": "Margens ABNT: 3 cm em cima e à esquerda, 2 cm nas outras",
     "h1": "Margens ABNT: quanto medem e como configurar",
-    "descricao": "Margem ABNT: 3 cm à esquerda e em cima, 2 cm à direita e embaixo, em A4. Veja a folha desenhada na escala e configure no Word ou no Google Docs.",
+    "descricao": "Margens ABNT no A4: 3 cm em cima e à esquerda, 2 cm à direita e embaixo. Veja a folha desenhada na escala e como configurar no Word.",
     "lead": "O orientador devolveu por causa das margens? Na folha A4 são 3 cm à esquerda e em cima e 2 cm à direita e embaixo. Veja a folha desenhada e o passo a passo.",
     "resumoIndice": "As quatro medidas, a folha desenhada, o verso das folhas e como ajustar no Word e no Google Docs.",
     "norma": "ABNT NBR 14724:2024",
@@ -522,9 +522,9 @@
     "ferramentas": [
       "sumario"
     ],
-    "titulo": "Numeração de páginas ABNT: onde começa e como fazer",
+    "titulo": "Numeração de páginas ABNT: a partir de qual página aparece",
     "h1": "Numeração de páginas ABNT: de onde conta e onde aparece",
-    "descricao": "Numeração de páginas ABNT: de onde a contagem começa, em que página o número aparece, posição no canto e como fazer no Word.",
+    "descricao": "A contagem começa na folha de rosto, mas o número só aparece a partir da Introdução, no canto superior direito. Veja como fazer no Word.",
     "lead": "As páginas são contadas desde a folha de rosto, mas o número só aparece na parte textual. Veja como fazer no Word.",
     "resumoIndice": "De onde as páginas são contadas, onde o número aparece, a posição no canto e como fazer no Word.",
     "norma": "ABNT NBR 14724:2024",
@@ -565,9 +565,9 @@
     "prioridade": 13,
     "categoria": "Formatação do trabalho",
     "rotulo": "Fonte e espaçamento ABNT",
-    "titulo": "Fonte e espaçamento ABNT: tamanho 12 e entrelinhas 1,5",
+    "titulo": "Fonte ABNT: tamanho 12, espaçamento 1,5 e qual letra usar",
     "h1": "Fonte e espaçamento ABNT: tamanho, entrelinhas e exceções",
-    "descricao": "Fonte e espaçamento ABNT: Arial ou Times 12, entrelinhas 1,5 e as exceções em espaço simples: citações longas, notas, referências e legendas.",
+    "descricao": "Tamanho 12 (Arial ou Times são os mais usados), entrelinhas 1,5 no texto e espaço simples em citações longas, notas, referências e legendas.",
     "lead": "Tamanho 12 e entrelinhas 1,5, e a lista do que usa fonte menor e espaço simples.",
     "resumoIndice": "Tamanho 12, entrelinhas 1,5 e as exceções: citações longas, notas, referências e legendas.",
     "norma": "ABNT NBR 14724:2024",
